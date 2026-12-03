@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>狙击日报｜2026年12月2日 · AI 每日早报</title>
+  <title>狙击日报｜2026年12月3日 · AI 每日早报</title>
   <style>
     :root {
       --primary: #667eea;
@@ -161,15 +161,16 @@
       <div class="kicker">JUJI DAILY</div>
       <h1>狙击日报</h1>
       <p class="sub">AI 每日早报 · 面向 Agent / 本体中台</p>
-      <p class="date">2026年12月2日 星期三（UTC+8）</p>
+      <p class="date">2026年12月3日 星期四（UTC+8）</p>
       <div class="overview">
-        今日概览：AWS re:Invent 当日两条企业 Agent 主线并行落地——其一，AWS 宣布 <strong>AWS Context</strong> 正式商用（GA）：连接现有数据源构建可审计的「上下文图」，经 MCP 工具供 Bedrock AgentCore、Claude Code、Kiro 等 Agent 使用，本体（Ontologies）与 Snowflake / Databricks 等连接处于预览；其二，OpenAI 与 AWS 扩大合作：在 Amazon Bedrock 上提供 Daybreak 网络安全模型、Amazon Bedrock Managed Agents for OpenAI 公共预览，以及最高合计 2,500 万美元的 OpenAI 出资 AWS 积分与联合 Forward Deployed Engineering。补充看点包括：Artificial Analysis 发布 Safety Index、Google 为 Search AI 功能与发布者侧推出 Favorites / Search Console 新指标，以及 DeepMind 开源 CellGemma 与 Biolojic–Lilly 多特异性抗体合作。
+        今日概览：周三至周四早（UTC+8）两条主线并行——其一，AWS 与 Anthropic 扩大合作：Claude 模型首次经 <strong>AWS AI Factories</strong> 在客户自有数据中心、通过 Amazon Bedrock 完成机房内推理；并推出 <strong>Claude Managed Agents for Amazon Bedrock</strong> 预览，把 Anthropic 调优的 Agent harness 做成 AWS 运营的托管服务。其二，Google 发布 <strong>Gemini 4 Live</strong> 与 <strong>Gemini 4 Live Translate</strong>：首音延迟降至约 0.39 秒、Tau Voice v2 升至 79.6%，并把实时语音 Agent 推到 Gemini 应用、Search Live、开发者 Live API 与翻译 / Meet。补充看点包括：OpenAI 将 proactive「dots」扩展至全球 ChatGPT Plus 及 EEA / 英国 / 瑞士，AWS Ops Agent 加深网络 / AI 运维 / FinOps / 架构能力，以及 Genesis–Gilead 合作扩靶与 Talus Bio 融资。
       </div>
     </header>
 
     <div class="archive">
       <strong>归档：</strong>
-      <a href="./issues/ai-daily-briefing-2026-12-02.html">2026-12-02（今日）</a>
+      <a href="./issues/ai-daily-briefing-2026-12-03.html">2026-12-03（今日）</a>
+      · <a href="./issues/ai-daily-briefing-2026-12-02.html">2026-12-02</a>
       · <a href="./issues/ai-daily-briefing-2026-12-01.html">2026-12-01</a>
       · <a href="./issues/ai-daily-briefing-2026-11-30.html">2026-11-30</a>
       · <a href="./issues/ai-daily-briefing-2026-11-27.html">2026-11-27</a>
@@ -187,7 +188,7 @@
 
     <section class="sec" id="s1">
       <h2>⭐ GitHub Trending 日报</h2>
-      <p class="note">以下为 2026 年 12 月 2 日上午约 07:46（UTC+8）读取的 GitHub Trending 日榜（Today），优先保留 AI / Agent 相关项目；非 AI 的 nginx、Ghost-Downloader-3，以及更偏通用知识库的 AFFiNE 未列入主表。星标数为当时页面显示的合计与「stars today」。Claude-BugHunter 当日增幅（+1,590）仍居首；autoclip 回升至表内第五。</p>
+      <p class="note">以下为 2026 年 12 月 3 日上午约 08:09（UTC+8）读取的 GitHub Trending 日榜（Today），优先保留 AI / Agent 相关项目；非 AI 的 nginx、Ghost-Downloader-3，以及更偏通用知识库的 AFFiNE 未列入主表。星标数为当时页面显示的合计与「stars today」。Claude-BugHunter 当日增幅（+1,595）仍居首；autoclip 以 +790 回升至表外补充。</p>
       <table>
         <thead>
           <tr>
@@ -205,7 +206,7 @@
             <td><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></td>
             <td>Python</td>
             <td>面向 Claude Code 的漏洞猎捕与外部红队技能包：说明称含 85 项技能、16 个斜杠命令，以及跨 24 类漏洞的已披露报告模式。</td>
-            <td>31,699 / +1,590</td>
+            <td>33,133 / +1,595</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
@@ -213,103 +214,103 @@
             <td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
             <td>Shell</td>
             <td>智能体技能框架与软件开发方法论。</td>
-            <td>330,554 / +1,020</td>
+            <td>331,418 / +973</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>3</td>
-            <td><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
-            <td>HTML</td>
-            <td>面向 Claude Code、Codex、GitHub Copilot、Cursor 等编码智能体的编辑型图表技能，自称 54 种图表类型，输出自包含 HTML + SVG。</td>
-            <td>77,142 / +893</td>
+            <td><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
+            <td>Python</td>
+            <td>定位为「让所有软件对 Agent 原生可用」，配套站点为 clianything.cc。</td>
+            <td>69,951 / +577</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>4</td>
-            <td><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td>
-            <td>TypeScript</td>
-            <td>为智能体提供检索与抓取的知识基础设施，项目说明称可通过同一 API 接入 Alexandria 等数据源。</td>
-            <td>214,498 / +814</td>
+            <td><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a></td>
+            <td>Python</td>
+            <td>从零训练约 64M 规模大语言模型的开源教程与实现，项目说明称约两小时可完成。</td>
+            <td>74,792 / +557</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>5</td>
-            <td><a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a></td>
-            <td>Python</td>
-            <td>本地优先的开源 AI 剪辑与 MCP 服务。</td>
-            <td>20,176 / +796</td>
+            <td><a href="https://github.com/cursor/plugins">cursor/plugins</a></td>
+            <td>TypeScript</td>
+            <td>Cursor 插件规范与官方插件。</td>
+            <td>21,083 / +232</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>6</td>
-            <td><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
-            <td>Python</td>
-            <td>可跨 Reddit、X、YouTube、Hacker News、Polymarket 与网页检索并综合摘要的 Agent Skill。</td>
-            <td>78,911 / +754</td>
+            <td><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td>
+            <td>TypeScript</td>
+            <td>为智能体提供检索与抓取的知识基础设施，项目说明称可通过同一 API 接入 Alexandria 等数据源。</td>
+            <td>215,394 / +839</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>7</td>
-            <td><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a></td>
-            <td>Python</td>
-            <td>从零训练约 64M 规模大语言模型的开源教程与实现，项目说明称约两小时可完成。</td>
-            <td>74,271 / +696</td>
+            <td><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
+            <td>HTML</td>
+            <td>面向 Claude Code、Codex、GitHub Copilot、Cursor 等编码智能体的编辑型图表技能，自称 54 种图表类型，输出自包含 HTML + SVG。</td>
+            <td>77,878 / +809</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>8</td>
-            <td><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
+            <td><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
             <td>Python</td>
-            <td>定位为「让所有软件对 Agent 原生可用」，配套站点为 clianything.cc。</td>
-            <td>69,411 / +617</td>
+            <td>可跨 Reddit、X、YouTube、Hacker News、Polymarket 与网页检索并综合摘要的 Agent Skill。</td>
+            <td>79,565 / +693</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>9</td>
-            <td><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td>
-            <td>Shell</td>
-            <td>应用商店与合规预检手册及编码智能体技能：说明称收录拒绝模式与修复、隐私清单与 Data safety 检查。</td>
-            <td>10,183 / +569</td>
+            <td><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
+            <td>TypeScript</td>
+            <td>配合 Stitch MCP 的 Agent Skills 库，遵循 Agent Skills 开放标准。</td>
+            <td>15,692 / +400</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
           <tr>
             <td>10</td>
-            <td><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
-            <td>TypeScript</td>
-            <td>配合 Stitch MCP 的 Agent Skills 库，遵循 Agent Skills 开放标准。</td>
-            <td>15,264 / +468</td>
+            <td><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td>
+            <td>Shell</td>
+            <td>应用商店与合规预检手册及编码智能体技能：说明称收录拒绝模式与修复、隐私清单与 Data safety 检查。</td>
+            <td>10,590 / +396</td>
             <td><span class="tag tag-ai">AI 相关</span></td>
           </tr>
         </tbody>
       </table>
-      <p>同榜还出现 <a href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud/opensre</a>（Python，17,313 / +316，开源 CI/CD 可靠性 Agent）、<a href="https://github.com/cursor/plugins">cursor/plugins</a>（TypeScript，20,843 / +231，Cursor 插件规范与官方插件）和 <a href="https://github.com/openvinotoolkit/openvino">openvinotoolkit/openvino</a>（C++，13,468 / +165，AI 推理优化与部署工具包）。</p>
-      <p class="src">来源：<a href="https://github.com/trending?since=daily">GitHub Trending（Today）</a>（2026-12-02 约 07:46 UTC+8 读取）。官方日榜同时列出 nginx、Ghost-Downloader-3、AFFiNE（未计入上表）。</p>
+      <p>同榜还出现 <a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a>（Python，20,961 / +790，本地优先 AI 剪辑与 MCP 服务）、<a href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud/opensre</a>（Python，17,591 / +302，开源 CI/CD 可靠性 Agent）和 <a href="https://github.com/openvinotoolkit/openvino">openvinotoolkit/openvino</a>（C++，13,607 / +157，AI 推理优化与部署工具包）。</p>
+      <p class="src">来源：<a href="https://github.com/trending?since=daily">GitHub Trending（Today）</a>（2026-12-03 约 08:09 UTC+8 读取）。官方日榜同时列出 nginx、Ghost-Downloader-3、AFFiNE（未计入上表）。</p>
     </section>
 
     <section class="sec" id="s2">
       <h2>🤖 AI Agent 前沿洞察</h2>
 
       <div class="item">
-        <h3>AWS Context 正式商用：共享上下文图 + MCP，本体能力进入预览</h3>
-        <p>AWS 于 12 月 1 日宣布 AWS Context 一般可用（GA）。服务连接 Glue Data Catalog、S3、Redshift、Aurora、RDS、DynamoDB，以及 SharePoint、Google Drive、Confluence、Salesforce 等处的数据与知识，构建映射业务术语、计算规则与适用策略的上下文图；任意 Agent 可通过 MCP 工具检索图、跨源取回并直接查询数据，官方点名兼容 Amazon Bedrock AgentCore、AWS Quick、AWS Strands、Claude Code、Kiro 等。产品侧强调：团队可追加数据字典、查询样例与检索说明；策展策略与人工审核决定哪些变更可被 Agent 使用；评估测试用于验证上下文质量；Agent 仅能访问对应用户被授权的信息，且每条回答展示所依据的数据与文档。预览能力包括：Ontologies、从 Agent 反馈中学习，以及连接 Amazon SageMaker AI、AWS Streaming、Databricks、Snowflake 等。现已在美东（N. Virginia）、美西（Oregon）与欧洲（Ireland）区域提供；对符合条件的一等 AWS 数据与分析服务，创建并存储上下文图不另收费。</p>
-        <p>About Amazon 同期稿补充客户早期测试口径：BBVA 称贷款违约风险评估中，Agent 正确率由 54% 升至早期测试 89%，经纠正后可达 97%；3M 称预览中「最重要问题」准确率翻倍，且回答可追溯到经认证来源。上述为客户自述的早期测试结果，不是跨行业基准。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What’s New（2026-12-01）</a>；<a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">About Amazon（2026-12-01）</a>；产品页 <a href="https://aws.amazon.com/data/context">aws.amazon.com/data/context</a>。</p>
+        <h3>AWS × Anthropic：Claude 首次机房内推理 + Claude Managed Agents 预览</h3>
+        <p>About Amazon 于 12 月 2 日发文称，AWS 与 Anthropic 扩大合作：<strong>AWS AI Factories</strong> 现在可通过 Amazon Bedrock 在客户自有数据中心交付 Claude 模型，推理（含提示与补全）在客户机房、安全边界内完成——文中写明这是 Claude 推理首次在客户现场运行。AI Factories 由 AWS 部署并运营（客户提供场地与电力），提供 Trainium / NVIDIA GPU、高速网络与存储等，并沿用与 AWS Region 同类的运营与 SLA；安全侧强调 Nitro v7 对加速器的 Zero Operator Access，以及 Bedrock 推理路径上模型提供商不访问客户内容、不将客户内容用于训练。客户可通过 Bedrock 使用 Claude Opus / Sonnet / Haiku / Fable，也可把 Claude Code、Claude Cowork 与聊天体验配置到经 Bedrock、在 AI Factories 上推理的路径。文中点名 Akbank、Forlex、Petrobras 等机构正在评估或计划将 Claude 以 AI Factories 方式落地（属客户引言，非统一部署清单）。</p>
+        <p>同期推出的 <strong>Claude Managed Agents for Amazon Bedrock</strong>（预览）把 Anthropic 为 Claude 调优的 Agent harness 做成由 AWS 运营的托管服务：开发者定义 Agent 后，Claude 可规划、写代码并运行、调用工具、完成长任务；记忆库可跨会话保留所学。Bedrock 运行 Agent 并保存记忆与会话历史，工具与代码留在客户 AWS 账户；访问由既有 IAM 治理，输入输出数据留在 AWS。AWS What’s New 写明：在北美、南美、欧洲与亚太共 14 个区域提供；托管层本身无额外收费，只按所用 Claude 模型与 AWS 资源计费；该能力属 Anthropic 第三方内容，适用与 Bedrock 上 Anthropic 模型相同的条款。</p>
+        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">About Amazon（2026-12-02）</a>；<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">AWS What’s New：Claude Managed Agents preview</a>。</p>
       </div>
 
       <div class="item">
-        <h3>OpenAI × AWS：Bedrock 上的 Cyber 模型、Managed Agents 与联合 FDE</h3>
-        <p>OpenAI 同日发文称在 re:Invent 扩大与 AWS 的合作：面向企业网络防御与生产落地，在 Amazon Bedrock 上提供 Cyber 模型、积分与联合工程支持；并称 OpenAI 模型上线 Bedrock 未满六个月，增长快于其他提供商。关键产品点包括：符合条件的 AWS 客户可通过 Daybreak Red 使用 GPT‑6 Cyber，通过 Daybreak Blue 使用 GPT‑6 Sol 与 GPT‑6 Luna，用于发现可利用缺陷并测试防御；GPT‑6.2 Cyber 即将登陆 Bedrock。Amazon Bedrock Managed Agents for OpenAI 进入公共预览，帮助团队构建在较长任务中保持上下文的 Agent。对关键服务行业中符合条件的客户，OpenAI 出资最高合计 2,500 万美元 AWS 积分（每位合格客户最高 5 万美元，面向合格 Daybreak 模型，积分于 2027 年 3 月 31 日到期）。文中还宣布 AWS Continuum（代码漏洞）将与 Daybreak 打通以做优先级与修复验证，以及双方首次由云厂商与 AI 实验室联合派驻 Forward Deployed Engineering，在客户自有 AWS 环境中交付。</p>
-        <p class="src">来源：<a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI：OpenAI and AWS expand partnership at re:Invent（2026-12-01）</a>。</p>
+        <h3>Google：Gemini 4 Live / Live Translate——实时语音 Agent 的速度与任务完成</h3>
+        <p>Google 12 月 2 日宣布 Gemini 4 Live 与 Gemini 4 Live Translate。相对 Gemini 3.8 Live，官方称首音延迟降至约 <strong>0.39 秒</strong>（此前逾一秒，超过 3 倍加速）；开发者可按轮次调节 thinking level，简单轮次保速、复杂任务提高推理；多步工具调用时可先应答用户并并行完成后台工作。在 high thinking 档，官方给出 Tau Voice v2（衡量语音对话中任务完成）由 65.1% 升至 <strong>79.6%</strong>，并称其落在速度与推理质量的 Pareto 前沿。新增能力包括：面向开发者的自定义音色复制与 proactive video（可对实时摄像头 / 屏幕画面在场景变化时主动开口）、实时视觉应答，以及 AI Studio / Live API 侧逾 2,000 种预设音色。Gemini 4 Live 已在 Antigravity 与 Gemini 应用可用，并在 Search Live 滚动；企业侧 Gemini for business 标注为即将推出。Gemini 4 Live Translate 覆盖 70+ 语言，官方称初始翻译启动时间由逾三秒压到两秒以内，并在 Translate 应用与合资格 Meet 场景滚动；两模型音频流均带不可感知的 SynthID 水印。</p>
+        <p class="src">来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Blog（2026-12-02）</a>。</p>
       </div>
 
       <div class="item">
-        <h3>Artificial Analysis：发布 Safety Index（安全指数）</h3>
-        <p>Artificial Analysis 12 月 1 日推出 Artificial Analysis Safety Index：衡量模型在拒绝有害请求与应答无害请求之间的平衡，并检验常见对抗手法下拒绝是否仍成立。指数合成四项公开评测改编版（CyberSecEval-AA、FORTRESS-AA、Iris Safety-AA、OR-Bench-AA）与自研 AA-Safety-Adversarial；初始聚焦攻击性网络、CBRNE 武器、儿童安全与自伤等「近乎普遍谴责」的伤害类型，刻意暂不覆盖偏见、操纵、意识形态偏好与强依赖语境的隐私等议题。计分对有害任务拒绝率与无害任务遵从率做拒绝加权平均。变更日志同日记入 Amazon Ergo（Intelligence Index 38）及 Safety Index 发布。具体模型名次与分值以官网实时榜为准；本期不对图表做未核对的数字转写。</p>
-        <p class="src">来源：<a href="https://artificialanalysis.ai/articles/artificial-analysis-safety-index">AA：Toward a safer future: the Artificial Analysis Safety Index（2026-12-01）</a>；<a href="https://artificialanalysis.ai/changelog">Artificial Analysis Changelog</a>；榜单 <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">Safety Index</a>。</p>
+        <h3>OpenAI：dots 扩展至全球 ChatGPT Plus，并覆盖 EEA / 英国 / 瑞士</h3>
+        <p>OpenAI 12 月 2 日宣布：将 proactive 个人助手「dots」带到全球 ChatGPT Plus，并扩展到欧洲经济区（EEA）、英国与瑞士；现已在 Plus、Pro、Business Standard、Business Premium 全球可用，并在 ChatGPT Enterprise 默认开启。文中强调 dots 更擅于按已有授权跟进、重要动作仍先征求确认；新增更顺畅的站点登录 / 结账（可在批准下使用 1Password 或 ChatGPT Password Manager，以及与 Amex / Chase / Mastercard / Visa 合作的 ChatGPT Wallet——每笔购买需用户审阅，Wallet 对 Plus / Pro 美国用户开放）。连接面包括 Google / Microsoft / iCloud 邮件与日历、Google Drive，以及插件目录中 10,000+ 插件。Enterprise 可免费试用至 2027 年 1 月 13 日，自 1 月 14 日起计费（脚注：由 dot 发起的 ChatGPT Work / Codex 线程仍计入既有用量）。</p>
+        <p class="src">来源：<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI：Bringing dots to more people in ChatGPT（2026-12-02）</a>。</p>
       </div>
 
       <div class="insight">
-        <strong>未来方向洞察：</strong>周二把「Agent 能不能可靠做事」从模型分数又往下推了一层：AWS Context 把术语、规则、权限与出处做成共享图，并由人工策展决定哪些学习可进生产；OpenAI / AWS 则把网络攻防 Agent、长任务托管与驻场工程绑在同一云账户里。对本体中台而言，可核对的落地件是：对象定义是否可导入（Ontologies 预览）、回答是否可回溯到对象与文档、高影响动作是否仍有人闸。Safety Index 的出现则提醒选型清单要同时看智力榜与拒绝/过拒平衡，而不是只用一个综合分。
+        <strong>未来方向洞察：</strong>周三把「企业 Agent」又拆成两条可采购路径：一条是主权 / 合规机房里的 frontier 推理 + 托管 harness（AI Factories + Claude Managed Agents），一条是低延迟、可打断、可带视觉的实时语音 Agent（Gemini 4 Live）与可主动跟进的消费 / 工作台助手（dots）。对本体中台而言，可核对的落地件仍是：记忆与会话落在谁的账户、工具代码是否出边界、高影响动作是否仍有人闸；语音与 proactive 形态则额外要求「何时开口」与出处可审计，而不是只比首 token 延迟。
       </div>
     </section>
 
@@ -317,15 +318,15 @@
       <h2>📚 Ontology（本体）生态动态</h2>
 
       <div class="item">
-        <h3>AWS Context：Ontologies 预览与「Context Ontology Accelerator」对接</h3>
-        <p>About Amazon 文写明：Ontologies 预览允许客户把已有本体（命名、含义与关系上的组织约定）带入 AWS Context，由内部专家把领域知识直接写入组织上下文图；若客户已用开源 Context Ontology Accelerator 构建本体，可直接导入。这与「自动建图 + 专家认证」的路径一致：图负责连接与检索，本体负责统一口径。同期预览还包括 Snowflake / Databricks 目录接入，以及基于 Glue Data Catalog 的服务元数据、业务元数据与血缘自动发现。</p>
-        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">About Amazon（2026-12-01）</a>；<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What’s New</a>。</p>
+        <h3>背景延续：AWS Context 本体预览仍是本周可核对的云上本体入口</h3>
+        <p>上期已记录 AWS Context GA：Ontologies 预览允许导入已有本体，并与 Context Ontology Accelerator、Snowflake / Databricks 目录预览并列。近 24 小时未见 AWS 就本体预览发布新的版本号或 GA 时间表变更；About Amazon / What’s New 对 Claude 机房与 Managed Agents 的叙述也未新增独立本体产品线。对本中台读者，增量主要在「推理与 harness 可落在同一信任边界」，本体对象定义仍依赖 Context 预览路径。</p>
+        <p class="src">来源：参见 <a href="./issues/ai-daily-briefing-2026-12-02.html">2026-12-02 期</a>；<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS Context GA</a>。</p>
       </div>
 
       <div class="item">
-        <h3>背景：Neo4j GraphRAG 文、Relate 本体预览与 ODPC 指导仍有效</h3>
-        <p>近 24 小时未见 Relate 新版本号或肯尼亚 ODPC 新修订稿。上期已记录：Neo4j 11 月 30 日关于向量 RAG「上下文断裂」与上下文图的文章；Relate 1.4.0 在 <code>RELATE_PREVIEW=ontology</code> 下提供 <code>db.ontology.*</code>；ODPC 11 月版指导要求高影响 Agent 动作须有书面人工批准。本期不重复展开。另：Microsoft Research 关于 GraphRAG Zero / Foundry IQ 的长文发布时间落在 11 月窗口，不作为今日新事件。</p>
-        <p class="src">来源：参见 <a href="./issues/ai-daily-briefing-2026-12-01.html">2026-12-01 期</a>；<a href="https://neo4j.com/blog/agentic-ai/ai-real-world-context-disconnect/">Neo4j Blog</a>。</p>
+        <h3>FDE 实务文：把本体写成「名词 / 关系 / 动词」给 Agent</h3>
+        <p>FDE Times 12 月 1 日长文以 Palantir 文档为参照，把 Ontology 拆成语义（对象、属性、链接）与动能（动作、函数、动态安全），并强调：动作应是带提交条件的事务、权限继承自用户或项目、写操作初期宜默认人工确认；对外 Agent 宜用窄工具（如 Ontology MCP 暴露的对象 / 动作 / 查询）而非任意 SQL。该文属解读与工作指南，不是厂商同日产品发布；可作为本体驱动执行的对照清单。</p>
+        <p class="src">来源：<a href="https://fdetimes.net/en/guides/ontology-for-ai-agents-fde-guide/">FDE Times：Ontology for AI agents（2026-12-01）</a>；对照 Palantir 文档 <a href="https://www.palantir.com/docs/foundry/ontology-mcp/overview">Ontology MCP Overview</a>。</p>
       </div>
     </section>
 
@@ -333,26 +334,32 @@
       <h2>🏢 AI 公司要闻</h2>
 
       <div class="item">
-        <h3><span class="tag tag-cat">云 / Agent</span> AWS：Context GA；OpenAI 扩大 Bedrock 与 Daybreak 合作</h3>
-        <p>见上文主条。可核对要点：上下文图免费创建存储（符合条件的一等 AWS 数据与分析服务）、三区域 GA、MCP 接入；OpenAI 侧 Cyber / Sol / Luna 经 Daybreak 上 Bedrock、Managed Agents 公共预览、合计最高 2,500 万美元积分与联合 FDE。JPMorgan Chase、Robinhood、Notion 等出现在 OpenAI 文中的客户引言，属公司宣传口径。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS</a>；<a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI</a>。</p>
+        <h3><span class="tag tag-cat">云 / Agent</span> AWS × Anthropic：AI Factories 机房 Claude；Managed Agents 预览</h3>
+        <p>见上文主条。可核对要点：机房内推理、Nitro / Bedrock Zero Operator Access 叙述、Claude Managed Agents 预览与 14 区域、托管层无额外费。上期已覆盖的 OpenAI × AWS Daybreak / Managed Agents for OpenAI 不重复展开。</p>
+        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">About Amazon</a>；<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">AWS What’s New</a>。</p>
       </div>
 
       <div class="item">
-        <h3><span class="tag tag-cat">搜索 / 发布者</span> Google：Favorites 与 Search Console 的 AI 功能指标</h3>
-        <p>Google Search 生态博客（12 月 1 日）宣布：将 Preferred Sources（Search）与 Follows（Discover）合并为 Favorites，用户收藏的发布者/创作者偏好可作用于 Top Stories、Search 中的 AI 功能与 Discover；已有 Follow / Preferred Sources 会自动迁移。Search profiles 向全球合资格创作者与发布者扩展。Search Console 侧自当日起，站点可查看来自 Search AI 功能（含 AI Overviews 与 AI Mode）的点击与点击率（连同展示）；Query groups、AI impression share 等报告将在未来数周陆续放出。官方称：在每日获得 Search AI 功能展示的站点中，50% 来自这些功能的点击率高于整体 Search；Search AI 功能带来的点击中，近三分之一指向用户过去一年未从 Search 访问过的站点。上述为 Google 自述统计。</p>
-        <p class="src">来源：<a href="https://blog.google/products-and-platforms/products/search/discovery-updates-insights/">Google Blog（2026-12-01）</a>。</p>
+        <h3><span class="tag tag-cat">模型 / 语音</span> Google：Gemini 4 Live 与 Live Translate</h3>
+        <p>见洞察节。另：官方称智能眼镜（Gemini 内置）订于 12 月 10 日上架，Live / Live Translate 将用于现场语音与翻译；具体零售区域与库存以 Google 后续通告为准。</p>
+        <p class="src">来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Blog</a>。</p>
       </div>
 
       <div class="item">
-        <h3><span class="tag tag-cat">评测</span> Artificial Analysis：Safety Index 上线；变更日志新增 Amazon Ergo</h3>
-        <p>见洞察节。Intelligence Index 转载快照名次未见结构性变化（见模型比较节）。Safety Index 与 Intelligence Index 相互独立，不计入智力综合分。</p>
-        <p class="src">来源：<a href="https://artificialanalysis.ai/articles/artificial-analysis-safety-index">AA 原文</a>；<a href="https://artificialanalysis.ai/changelog">Changelog</a>。</p>
+        <h3><span class="tag tag-cat">助手</span> OpenAI：dots 进入全球 Plus 与更多欧洲市场</h3>
+        <p>见洞察节。企业侧默认开启与免费试用截止日（2027-01-13）以 OpenAI 原文脚注为准。</p>
+        <p class="src">来源：<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI</a>。</p>
       </div>
 
       <div class="item">
-        <h3>国内及其他主要实验室：周二未见新的官方旗舰模型发布</h3>
-        <p>在可核对的公开来源中，百度、阿里、字节跳动、月之暗面、DeepSeek 等周二至周三早未见新的官方旗舰模型或产品发布稿。上期已记录的 Anthropic / OpenAI「限速」公开信与 Google 搜索历史训练退出设置，本期不重复展开；相关欧陆二次报道（如 Euronews 12 月 1 日综述）属对周一原文的跟进，不构成新的一手声明。</p>
+        <h3><span class="tag tag-cat">运维 Agent</span> AWS Ops Agent：网络 / AI 运维 / FinOps / 架构专长</h3>
+        <p>AWS 12 月 2 日宣布：原 DevOps Agent 现称 Ops Agent，在对话、排查与改进中加深四类专长——网络（预览，跨账户 / 区域连通性与防火墙配置，列明美东 / 美西 / 欧洲 / 亚太若干区域）；AI 工作负载运维（称技能来自逾 30,000 真实支持案例，覆盖 Bedrock、AgentCore、SageMaker 的配置、权限、token 花费、护栏与检索质量，并可生成按影响排序的就绪报告）；FinOps（预览，可面向整个 AWS Organization 一次性配置，目前写明美东 N. Virginia）；架构侧对接 Well-Architected 优化，评估基础设施与 IaC。可在 Agent Space 开启，或从 Ops Agent Tools 仓库下载 AI 运维技能。</p>
+        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/">AWS What’s New（2026-12-02）</a>。</p>
+      </div>
+
+      <div class="item">
+        <h3>国内及其他主要实验室：周三未见新的官方旗舰模型发布</h3>
+        <p>在可核对的公开来源中，百度、阿里、字节跳动、月之暗面、DeepSeek 等周三至周四早未见新的官方旗舰模型或产品发布稿。Artificial Analysis 变更日志 12 月 2 日出现 Kimi K3.1 Pro 与 Databricks 性能结果条目，属评测侧更新，不等于厂商同日新品稿（见模型比较节）。</p>
       </div>
     </section>
 
@@ -360,21 +367,20 @@
       <h2>💊 AI 制药板块</h2>
 
       <div class="item">
-        <h3><span class="tag tag-cat">开源模型</span> Google DeepMind：CellGemma 预测细胞对干预的响应</h3>
-        <p>DeepMind 12 月 1 日发布 CellGemma：面向候选治疗的开源细胞响应预测基础模型，基于 Gemma 4 E4B 架构，强调可在单张现代工作站 GPU 上跑大规模虚拟筛选。官方称训练覆盖逾 5.64 亿细胞状态，可预测小分子药物、细胞因子、CRISPR 遗传扰动以及来自患者肿瘤数据集的真实治疗响应，并可建模多基因组合。学术合作中，团队用其做基因组范围（近 2 万基因）与约 1.5 万药物的虚拟筛选，优先出可提升肿瘤表面 GPNMB 表达的候选药；在低 / 不可测 GPNMB 的甲状腺癌细胞系上，若干优先药物提高了 GPNMB 蛋白表达，预处理后与人源 GPNMB CAR T 共培养可清除肿瘤细胞，而单用 CAR T 不能——此为实验室概念验证，不等于临床试验读出。模型以 Apache 2.0 发布，提供 Hugging Face、Colab 与 Google AI Studio 入口。</p>
-        <p class="src">来源：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">Google DeepMind Blog（2026-12-01）</a>。</p>
+        <h3><span class="tag tag-cat">合作扩靶</span> Genesis Molecular AI × Gilead：再增两靶点，里程碑上限至约 13 亿美元</h3>
+        <p>Genesis Molecular AI 12 月 2 日宣布与吉利德（Gilead Sciences）扩大既有战略合作：在原有基础上再增加两个靶点，合作靶点总数至五个，深化 GEMS AI 平台在吉利德小分子发现组合中的应用。协议条款称：Genesis 获 2,500 万美元预付款；并有资格获得合计最高约 <strong>13 亿美元</strong>的临床前 / 开发 / 监管 / 商业里程碑（覆盖全部五个靶点，含初始协议下靶点），外加按净销售额计的分级特许权使用费。吉利德继续主导临床前试验、临床开发与全球商业化。金额均为潜在里程碑上限结构，不是已确认到账；具体靶点与适应症未披露。</p>
+        <p class="src">来源：<a href="https://www.genesis.ml/news/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery">Genesis Molecular AI（2026-12-02）</a>；报道：<a href="https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal">Fierce Biotech</a>。</p>
       </div>
 
       <div class="item">
-        <h3><span class="tag tag-cat">合作</span> Biolojic Design 与 Eli Lilly：AI 驱动的多特异性「multibody」合作</h3>
-        <p>Biolojic Design 12 月 1 日经 GlobeNewswire 宣布与礼来（Eli Lilly）达成多靶点发现与开发合作，聚焦其 AI 设计平台生成的 multibody 疗法：标准格式的多特异性抗体，每一臂可在两个靶点间择一结合，从而随患者体内条件切换功能。协议条款称：Biolojic 将获得预付款与股权投资，并有资格获得合计可超过 10 亿美元的设计、开发与商业里程碑付款，外加按净销售额计的分级特许权使用费。预付款与股权金额、具体靶点与适应症未披露；金额均为潜在里程碑上限结构，不是已确认到账。</p>
-        <p class="src">来源：<a href="https://www.globenewswire.com/news-release/2026/12/01/3412738/0/en/biolojic-design-announces-multi-target-collaboration-with-lilly-to-discover-and-develop-multibody-therapeutics-using-biolojic-s-ai-driven-design-platform.html">GlobeNewswire / Biolojic Design（2026-12-01）</a>；报道：<a href="https://www.biospace.com/business/lilly-strikes-up-to-1b-ai-partnership-with-biolojic-to-find-new-multi-specifics">BioSpace</a>。</p>
+        <h3><span class="tag tag-cat">融资</span> Talus Bio：再融资 1,400 万美元，扩展「无结构」AI 发现</h3>
+        <p>Talus Bio 12 月 2 日经 PR Newswire 宣布完成由 Two Bear Capital 与 Abstract Ventures 领投的 1,400 万美元融资，用于继续开发结构无关的 Ptarmigan AI 模型并扩展专有蛋白质组学平台 MARMOT。公司称约 40% 人类蛋白质组因缺乏稳定三维结构而被视为「难成药」；10 月发布的 Ptarmigan-1 自称可仅从序列预测小分子结合，并称实验室验证中对多类蛋白识别新结合物的成功率为 80%——此为公司自述实验口径，不是独立多中心试验。产品侧称提供公共门户、API，并经 MCP 接入 agentic 研究环境。融资额与用途以新闻稿为准；里程碑药物管线进度本期未见同步公告。</p>
+        <p class="src">来源：<a href="https://www.prnewswire.com/news-releases/talus-bio-adds-14-million-to-scale-structure-free-ai-drug-discovery-across-the-entire-human-proteome-302954610.html">PR Newswire / Talus Bio（2026-12-02）</a>。</p>
       </div>
 
       <div class="item">
-        <h3>口径提醒：METiS–Biogen 与 Isomorphic 融资传闻</h3>
-        <p>上期已记录的觅投生科（METiS）与 Biogen 肌肉靶向 LNP 合作，属 11 月 30 日公告，本期不重复展开数字。Isomorphic Labs「新一轮融资谈判」仍<strong>待核实</strong>，未见公司同日官方公告；可核对材料仍是 11 月 Series C 与 Merck 合作。</p>
-        <p class="src">来源：参见 <a href="./issues/ai-daily-briefing-2026-12-01.html">2026-12-01 期</a>。</p>
+        <h3>口径提醒：CellGemma 与 Biolojic–Lilly 属上期事件</h3>
+        <p>DeepMind CellGemma 开源与 Biolojic–Lilly multibody 合作已在 <a href="./issues/ai-daily-briefing-2026-12-02.html">2026-12-02 期</a>记录，本期不重复展开数字。Isomorphic Labs「新一轮融资谈判」仍<strong>待核实</strong>，未见公司同日官方公告。</p>
       </div>
     </section>
 
@@ -382,24 +388,24 @@
       <h2>🕸️ 本体生态公司动态</h2>
 
       <div class="item">
-        <h3>企业侧：AWS 把「上下文图 + 本体预览」写成云上标准件</h3>
-        <p>相较上期 Neo4j 的产品叙事，周二可核对的增量主要是 AWS Context GA：自动建图、人工策展、IAM 继承、出处追溯，以及把已有本体导入预览。对本体中台采购而言，问题从「要不要上图」变成「图由谁认证、错误如何回写、第三方目录（Snowflake / Databricks）何时进同一图」。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What’s New</a>；<a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">About Amazon</a>。</p>
+        <h3>企业侧：机房 Claude + 托管 harness，本体仍靠 Context 预览</h3>
+        <p>相对周二 AWS Context「上下文图 + 本体预览」的标准件叙事，周三可核对的增量是 Anthropic 模型与 harness 进入同一 AWS 信任边界（含客户机房）。采购问题从「图由谁认证」延伸到「推理是否必须出园区、Managed Agents 记忆存哪里、工具代码是否仍在客户账户」。Palantir Ontology MCP 等文档能力未见同日新版本公告。</p>
+        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">About Amazon</a>；对照 <a href="./issues/ai-daily-briefing-2026-12-02.html">2026-12-02 期</a>。</p>
       </div>
 
       <div class="item">
         <h3>Web3 + AI 交叉：近 24 小时未见可独立核对的新融资或技术发布</h3>
-        <p>在可核对的公开来源中，本期未发现基于 Ontology 公链或 Web3+AI 交叉领域、且能定位到周二至周三早官方公告的新一轮融资或主要版本发布。若只有行情波动或转载旧闻，不作为今日新事件。</p>
+        <p>在可核对的公开来源中，本期未发现基于 Ontology 公链或 Web3+AI 交叉领域、且能定位到周三至周四早官方公告的新一轮融资或主要版本发布。若只有行情波动或转载旧闻，不作为今日新事件。</p>
       </div>
     </section>
 
     <section class="sec" id="s7">
       <h2>📈 AI 模型比较（Artificial Analysis 能力榜）</h2>
-      <p class="note">Artificial Analysis 综合榜请以官网当前版本为准；不同版本分数不可直接比较。本期打开的第三方转载榜（BenchLeader）仍标注为 <strong>Intelligence Index v5.0.1</strong>，数据截至 2026 年 12 月 1 日（页面 <code>dateModified</code> 约 12-01 23:35 UTC），编码分项仍写 Terminal-Bench 4.0。Artificial Analysis 官网变更日志在 11 月 24 日已发布 <strong>v5.0.2</strong>（Terminal-Bench 更新为 4.1）。官网部分模型页对 Fable 5.2 Max 展示约 65 的叙述分数与下方 v5.0.1 转载快照<strong>不可混比</strong>。阅读时必须同时看推理档位（max / xhigh / high 等）。</p>
+      <p class="note">Artificial Analysis 综合榜请以官网当前版本为准；不同版本分数不可直接比较。本期打开的第三方转载榜（BenchLeader）仍标注为 <strong>Intelligence Index v5.0.1</strong>，数据截至 2026 年 12 月 2 日（页面 <code>dateModified</code> 约 12-02 23:22 UTC），编码分项仍写 Terminal-Bench 4.0。Artificial Analysis 官网变更日志在 11 月 24 日已发布 <strong>v5.0.2</strong>（Terminal-Bench 更新为 4.1）。官网部分模型页叙述分数与下方 v5.0.1 转载快照<strong>不可混比</strong>。阅读时必须同时看推理档位（max / xhigh / high 等）。</p>
 
       <div class="item">
-        <h3>Intelligence Index：Claude Fable 5.2（max）仍居首；变更日志新增 Safety Index 与 Amazon Ergo</h3>
-        <p>BenchLeader 标注为 v5.0.1、数据截至 12 月 1 日的 Top 10 如下，与 12 月 1 日同一来源相比名次与分数未见变动：</p>
+        <h3>Intelligence Index：头部名次未变；变更日志新增 Databricks 性能与 Kimi K3.1 Pro</h3>
+        <p>BenchLeader 标注为 v5.0.1、数据截至 12 月 2 日的 Top 10 如下，与 12 月 1–2 日同一来源相比名次与分数未见变动：</p>
         <table>
           <thead>
             <tr>
@@ -422,8 +428,8 @@
             <tr><td>10</td><td>Claude Opus 5.5（max）</td><td>59.1</td><td>Anthropic</td></tr>
           </tbody>
         </table>
-        <p>同快照中，GPT-6.2 Sol（max）为 57.3；Step 5 约 40.4。Artificial Analysis 变更日志 12 月 1 日新增：Toward a safer future: the Artificial Analysis Safety Index，以及 Amazon Ergo（Intelligence Index 38）。Safety Index 为独立安全榜，不并入智力综合分；具体安全分请直接查 <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index">官网榜</a>，本期不对未在正文给出的图表分数做转写。</p>
-        <p class="src">来源：<a href="https://www.benchleader.com/benchmarks/aa_intelligence_index_v5">BenchLeader v5.0.1 快照（数据截至 2026-12-01）</a>；<a href="https://artificialanalysis.ai/changelog">Artificial Analysis Changelog</a>；<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">Artificial Analysis Intelligence Index</a>。</p>
+        <p>同快照中，GPT-6.2 Sol（max）为 57.3；Step 5 约 40.4。Artificial Analysis 变更日志 12 月 2 日记入：Databricks performance results now available，以及 Kimi K3.1 Pro；12 月 1 日已发布的 Safety Index 与 Amazon Ergo（Intelligence Index 38）仍有效。Safety Index 为独立安全榜，不并入智力综合分；具体安全分与 Kimi 分项请直接查官网，本期不对未在正文给出的图表分数做转写。Gemini 4 Live 的 Tau Voice v2 等为语音 Agent 评测，与 Intelligence Index 不可混比。</p>
+        <p class="src">来源：<a href="https://www.benchleader.com/benchmarks/aa_intelligence_index_v5">BenchLeader v5.0.1 快照（数据截至 2026-12-02）</a>；<a href="https://artificialanalysis.ai/changelog">Artificial Analysis Changelog</a>；<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">Artificial Analysis Intelligence Index</a>。</p>
       </div>
 
       <div class="item">
@@ -457,7 +463,7 @@
       </div>
 
       <div class="insight">
-        <strong>模型能力洞察：</strong>智力榜头部带仍由 Fable 5.2 高推理档与 GPT-6.2 Astra 组成；真正的新品是「第二张表」——Safety Index 把拒绝有害与应答无害拆开计分，并加入对抗手法压力测试。对企业选型，这意味着同一实验室的「最强智力档」与「默认可调用 API + 分类器路径」可能要分开评估；再叠加 AWS Context / Managed Agents 的生产链路，交付节奏会同时受能力档、安全门禁与上下文图完备度约束。
+        <strong>模型能力洞察：</strong>智力榜头部带仍由 Fable 5.2 高推理档与 GPT-6.2 Astra 组成，周三未见换位。真正的产品侧变量在「第二张表」之外又多了一张实时语音表：Gemini 4 Live 用首音延迟与 Tau Voice 任务完成率说话，而 Claude Managed Agents / AI Factories 用部署边界与 harness 说话。对企业选型，这意味着同一实验室的旗舰智力档、默认可调用 API、机房推理路径与语音 Agent API 可能要分成四条评估线，再叠加上下文图 / 记忆落点。
       </div>
     </section>
 
@@ -465,15 +471,15 @@
       <h2>🚀 新兴 AI Agent 产品与产品形态</h2>
 
       <div class="item">
-        <h3>a / b) 产品形态：云上「上下文即产品」与托管 Agent 预览同日出现</h3>
-        <p>AWS Context 把过去散落在 Markdown / steering / 单 Agent 技能里的组织知识，收成可共享、可策展、可审计的上下文图，并以 MCP 对外；OpenAI 的 Bedrock Managed Agents 预览则直接卖「长任务保持上下文」的托管形态。两者叠加后，企业 Agent 产品页的关键词从聊天窗口转向：图是否覆盖核心对象、策展策略是谁批的、托管运行时能否跨工具保上下文。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS</a>；<a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI</a>。</p>
+        <h3>a / b) 产品形态：机房托管 harness × 实时语音 × proactive 助手</h3>
+        <p>Claude Managed Agents 把「长任务 + 记忆库 + 工具在客户账户」做成 Bedrock 预览服务；Gemini 4 Live 把「低延迟应答 + 可调推理 + 主动视觉」做成 Live API / 应用能力；dots 则把「持续责任 + 插件 / Wallet / 多通道触达」卖给全球 Plus。三者分别对应合规机房、电话 / 现场语音、个人与团队工作台——产品页关键词已从单一聊天窗拆成部署边界、开口策略与授权结账。</p>
+        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">About Amazon</a>；<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Blog</a>；<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI</a>。</p>
       </div>
 
       <div class="item">
         <h3>c / d) 开源与工作台：技能包与本地剪辑 Agent 继续占 Trending</h3>
-        <p>今日日榜靠前的开源形态仍以 Agent Skill 与工具链为主：漏洞猎捕、编辑型图表、跨平台检索摘要、本地优先剪辑 + MCP、应用商店合规预检，以及 Stitch Skills。它们共同回答的是「如何把流程写成可安装技能」，而不是再做一个通用聊天机器人。</p>
-        <p class="src">来源：<a href="https://github.com/trending?since=daily">GitHub Trending（2026-12-02）</a>。</p>
+        <p>今日日榜靠前的开源形态仍以 Agent Skill 与工具链为主：漏洞猎捕、CLI-Anything、编辑型图表、跨平台检索摘要、本地优先剪辑 + MCP、应用商店合规预检，以及 Stitch Skills / Cursor plugins。它们共同回答的是「如何把流程写成可安装技能」，而不是再做一个通用聊天机器人。</p>
+        <p class="src">来源：<a href="https://github.com/trending?since=daily">GitHub Trending（2026-12-03）</a>。</p>
       </div>
     </section>
 
@@ -481,21 +487,21 @@
       <h2>⚙️ Agent Harness、运行架构与新技术</h2>
 
       <div class="item">
-        <h3>a / f) 执行与运行质量：上下文图策展 + 托管 Agent 预览</h3>
-        <p>AWS Context 把「Agent 可否使用某次图更新」写成策展策略与人工审核门禁，并用评估测试验证上下文质量；OpenAI Managed Agents 预览面向长任务上下文保持。对中台可落地的是同一原则：改变 Agent 可用知识或行为的变更，要有可审计门槛，而不是静默写入提示词。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What’s New</a>；<a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI</a>。</p>
+        <h3>a / f) 执行与运行质量：Anthropic harness 托管化 + Ops Agent 领域技能</h3>
+        <p>Claude Managed Agents 明确把 Anthropic 调优的 harness（工具调用、上下文处理、重试）做成 AWS 运营服务，并与 IAM / CloudTrail / CloudWatch 对齐。AWS Ops Agent 则把网络推理排查、Bedrock / AgentCore / SageMaker 运维技能、FinOps 与 Well-Architected 评估收进同一 Agent Space。对中台可落地的是：运行时谁负责重试与记忆、运维 Agent 的技能包是否可审计下载，而不是只看应用层提示词。</p>
+        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">Claude Managed Agents What’s New</a>；<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/">Ops Agent What’s New</a>。</p>
       </div>
 
       <div class="item">
-        <h3>b / e) 安全与供应链：Daybreak Cyber + Continuum 证据链</h3>
-        <p>OpenAI 文描述：Daybreak 用于发现可利用缺陷；AWS Continuum 结合客户环境中的网络路径与访问权限，验证漏洞是否真可被利用，再决定是否打断计划中的工程工作；开发者可将 Continuum 发现带入 Codex / Daybreak 以适配补丁并测试。这是把「扫描结果」升级为「带环境证据的优先级与修复回路」——对托管企业 Agent 的组织，是可对标的 Harness 安全形态。</p>
-        <p class="src">来源：<a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI 原文</a>。</p>
+        <h3>b / e) 安全与边界：机房推理与 Zero Operator Access 叙述</h3>
+        <p>AI Factories 文强调：提示与补全在客户机房处理；Nitro v7 对 Trainium / NVIDIA GPU 提供 Zero Operator Access；Bedrock 推理路径上模型提供商不访问客户内容。Managed Agents 侧称客户数据不与 Anthropic 共享、AWS 运营人员无法访问会话数据。上述为厂商安全架构叙述，具体认证范围与合同附件仍需按客户合规清单核对。</p>
+        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">About Amazon</a>。</p>
       </div>
 
       <div class="item">
-        <h3>c / d) 上下文与协作：MCP 成为云厂商默认 Agent 接口之一</h3>
-        <p>AWS Context 明确以 MCP 工具暴露搜图、跨源检索与直查数据能力，并点名兼容多家 Agent 运行时。结合 Trending 上持续高位的技能包 / MCP 服务，运行架构选型越来越像「标准工具协议 + 组织上下文图」，而不是各写一套私有插件。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What’s New</a>；<a href="https://github.com/trending?since=daily">GitHub Trending</a>。</p>
+        <h3>c / d) 上下文与协作：Live API 并行工具调用 + MCP 技能生态</h3>
+        <p>Gemini 4 Live 描述：多步工具调用时可先语音确认、后台并行完成，以降低「沉默等待」。结合 Trending 上持续高位的技能包 / MCP 服务，运行架构选型越来越像「标准工具协议 + 可中断的实时通道 + 组织上下文 / 记忆落点」，而不是各写一套私有插件。</p>
+        <p class="src">来源：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google Blog</a>；<a href="https://github.com/trending?since=daily">GitHub Trending</a>。</p>
       </div>
     </section>
 
@@ -503,21 +509,21 @@
       <h2>🧠 Agent 记忆、企业知识与本体驱动执行</h2>
 
       <div class="item">
-        <h3>a / b) 记忆分层：共享图学习 vs 单 Agent 私货</h3>
-        <p>AWS Context 强调：一次 Agent 消歧或专家纠正可回写组织级上下文图，供其他 Agent 复用。这与「每个 Agent 自带一份过期 Markdown」相对，接近上期 Neo4j 所说的实体 / 会话 / 决策痕迹同图可查——只是实现从研究叙事变成了云服务默认能力。</p>
-        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">About Amazon</a>。</p>
+        <h3>a / b) 记忆分层：Bedrock 会话记忆 vs 组织级上下文图</h3>
+        <p>Claude Managed Agents 写明：Bedrock 保存 Agent 记忆与会话历史，工具与代码在客户账户——这是<strong>会话 / Agent 级</strong>记忆。上期 AWS Context 则强调消歧与专家纠正可回写<strong>组织级</strong>上下文图供其他 Agent 复用。两者互补而非互替：前者解决长任务连贯，后者解决口径共享；采购时应问清记忆是否可导出、是否进入本体 / 图、跨 Agent 是否默认同步。</p>
+        <p class="src">来源：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">About Amazon</a>；对照 <a href="./issues/ai-daily-briefing-2026-12-02.html">2026-12-02 期 AWS Context</a>。</p>
       </div>
 
       <div class="item">
-        <h3>c / d) 动态知识到行动：IAM 继承与出处展示是执行闸门</h3>
-        <p>官方写明 Agent 继承现有 IAM，只看到对应用户被允许的数据，且结果可追溯到源。对企业，这意味着「能读什么」与「能做什么」仍应拆开：上下文图解决口径与检索，高影响动作（支付、披露、停服等）仍需对象级权限与书面批准，不可混成一个总开关。</p>
-        <p class="src">来源：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What’s New</a>；对照前期：<a href="https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf">ODPC Guidance Note</a>。</p>
+        <h3>c / d) 动态知识到行动：dots 的「已授权跟进」与高影响人闸</h3>
+        <p>OpenAI 强调 dots 更少重复索要已给权限，但重要动作仍先确认；Wallet 购买须用户审阅。这与 ODPC 等指导中「高影响动作书面批准」同一原则：记忆与插件扩展的是感知与起草半径，不是自动扩大支付 / 披露 / 停服权限。</p>
+        <p class="src">来源：<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI</a>；对照前期：<a href="https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf">ODPC Guidance Note</a>。</p>
       </div>
 
       <div class="item">
-        <h3>e) 可信交互：客户早期测试数字与协议里程碑要分开标注</h3>
-        <p>BBVA / 3M 的准确率提升、Biolojic「超 10 亿美元」里程碑、OpenAI「2,500 万美元积分」都属于可引用但需限定语境的数字：早期测试 ≠ 生产 SLA；潜在里程碑 ≠ 已到账；积分有资格与到期条件。对本体中台对外解释 Agent 行为时，应同时给出依据来源、是否可独立核对、哪一次结果不能外推到每一次运行。</p>
-        <p class="src">来源：综合本期 AWS / About Amazon、OpenAI 与 Biolojic 公告口径。</p>
+        <h3>e) 可信交互：语音主动开口与实验室自述成功率要分开标注</h3>
+        <p>Gemini 4 Live 的 proactive video、Talus Bio「80% 成功率」、Genesis「最高 13 亿美元里程碑」都属于可引用但需限定语境的表述：基准测试 ≠ 生产 SLA；公司实验成功率 ≠ 监管批准；潜在里程碑 ≠ 已到账。对本体中台对外解释 Agent 行为时，应同时给出依据来源、是否可独立核对、哪一次结果不能外推到每一次运行。</p>
+        <p class="src">来源：综合本期 Google、Talus Bio 与 Genesis 公告口径。</p>
       </div>
     </section>
 
@@ -525,21 +531,21 @@
       <h2>💡 今日推荐阅读</h2>
 
       <div class="item">
-        <h3>1. AWS：AWS Context is now generally available</h3>
-        <p>短公告把 GA 范围、MCP 接入、策展与审计、本体预览和免费建图条件写在一页里，适合当作企业上下文平台的对照清单：你的中台是否具备同等的对象口径、权限继承与出处回溯。</p>
-        <p class="src">推荐阅读：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">aws.amazon.com（2026-12-01）</a>；延伸：<a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">About Amazon</a>。</p>
+        <h3>1. About Amazon：AWS and Anthropic bring Claude on-premises via AI Factories</h3>
+        <p>把机房推理、安全边界与 Claude Managed Agents 预览写在同一叙事里。适合当作「主权 / 合规 Agent」对照清单：推理是否出园区、记忆存哪、工具代码是否仍在客户账户。</p>
+        <p class="src">推荐阅读：<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">aboutamazon.com（2026-12-02）</a>；延伸：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">AWS What’s New</a>。</p>
       </div>
 
       <div class="item">
-        <h3>2. OpenAI：OpenAI and AWS expand partnership at re:Invent</h3>
-        <p>把 Cyber 模型、Managed Agents、积分与联合 FDE 串在同一合作叙事里。和 AWS Context 并读，能看清「有上下文」与「能在客户环境里安全落地」是两条并行产品线。</p>
-        <p class="src">推荐阅读：<a href="https://openai.com/index/openai-aws-reinvent-2026/">openai.com（2026-12-01）</a>。</p>
+        <h3>2. Google：Introducing Gemini 4 Live and Gemini 4 Live Translate</h3>
+        <p>用首音延迟、Tau Voice、proactive video 与 Live Translate 把实时语音 Agent 的产品边界写清楚。和 OpenAI dots 文并读，能看清「低延迟对话」与「持续责任助手」是两条并行形态。</p>
+        <p class="src">推荐阅读：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">blog.google（2026-12-02）</a>；延伸：<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI dots</a>。</p>
       </div>
     </section>
 
     <footer class="foot">
       本早报由狙击日报自动生成<br>
-      生成时间：2026年12月2日 07:55（UTC+8）
+      生成时间：2026年12月3日 08:20（UTC+8）
     </footer>
   </div>
 </body>
