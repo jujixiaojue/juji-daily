@@ -1115,3 +1115,549 @@ input {
     transition: none;
   }
 }
+
+/* ============================================================
+   狙击学堂 · 架构图组件（diagram.css）
+   用途：配合 orca-architect.html 等带架构图的课程页。
+   并入方式：把本文件内容整体追加到 xuetang/css/style.css 末尾
+   （放在 “Responsive” 媒体查询之后即可），不需要改 HTML 引用。
+   依赖：只用 style.css 已有的颜色变量（--color-*）和字体变量，
+   外层沿用已有的 .figure / .figure-frame / .figure-caption。
+   所有类名以 dg- 开头，避免和现有样式冲突。
+   ============================================================ */
+
+.figure-frame.dg-frame {
+  padding: 1.1rem 1rem 1.2rem;
+  background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+}
+
+.dg {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.dg *,
+.dg *::before,
+.dg *::after {
+  box-sizing: border-box;
+}
+
+.dg-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+/* —— 通用盒子 —— */
+.dg-box {
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.dg-box strong,
+.dg-node strong,
+.dg-lane-head strong {
+  display: block;
+  font-weight: 650;
+  color: var(--color-ink);
+}
+
+.dg-box small,
+.dg-node small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.dg-accent { border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line)); background: var(--color-accent-soft); }
+.dg-dark { background: var(--color-featured); border-color: var(--color-featured); color: var(--color-accent-ink); }
+.dg-dark strong { color: var(--color-accent-ink); }
+.dg-dark small { color: color-mix(in srgb, var(--color-accent-ink) 80%, var(--color-featured)); }
+.dg-warn { border-color: color-mix(in srgb, var(--color-warn) 40%, var(--color-line)); background: var(--color-warn-soft); }
+.dg-dash { border-style: dashed; }
+.dg-center { text-align: center; }
+
+/* —— 分层：泳道 —— */
+.dg-stack {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.dg-lane {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: stretch;
+  padding: 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--color-bg) 60%, var(--color-surface));
+}
+
+.dg-lane-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.35rem;
+  background: var(--color-featured);
+  color: var(--color-accent-ink);
+  text-align: center;
+}
+
+.dg-lane-head strong { color: var(--color-accent-ink); font-size: 0.86rem; }
+.dg-lane-head span { font-size: 0.72rem; opacity: 0.85; }
+
+.dg-lane-body {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  align-items: stretch;
+}
+
+.dg-lane-body.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dg-lane-body.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dg-lane-body.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* 层与层之间的箭头 */
+.dg-between {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.dg-between::before {
+  content: "▼";
+  font-size: 0.8rem;
+}
+
+.dg-between.up::before { content: "▲"; }
+.dg-between.both::before { content: "⇅"; font-size: 1rem; }
+
+/* —— 横向流程 —— */
+.dg-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.dg-step {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  column-gap: 0.55rem;
+  align-items: start;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+}
+
+.dg-step .dg-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  grid-row: span 2;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dg-step strong { font-weight: 650; }
+.dg-step small { display: block; margin-top: 0.2rem; color: var(--color-ink-muted); font-size: 0.76rem; line-height: 1.45; }
+.dg-step.accent { background: var(--color-accent-soft); border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line)); }
+.dg-step.warn { background: var(--color-warn-soft); border-color: color-mix(in srgb, var(--color-warn) 40%, var(--color-line)); }
+.dg-step.dark { background: var(--color-featured); border-color: var(--color-featured); color: var(--color-accent-ink); }
+.dg-step.dark strong { color: var(--color-accent-ink); }
+.dg-step.dark small { color: color-mix(in srgb, var(--color-accent-ink) 80%, var(--color-featured)); }
+.dg-step.dark .dg-num { background: var(--color-accent-ink); color: var(--color-featured); }
+
+.dg-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.15rem;
+  color: var(--color-accent);
+  font-size: 1rem;
+}
+
+.dg-arrow::before { content: "▼"; font-size: 0.75rem; }
+
+/* 可选：步骤很少（≤4）且文字很短时，可加 dg-flow-row 保持横向 */
+@media (min-width: 861px) {
+  .dg-flow.dg-flow-row { flex-direction: row; max-width: none; }
+  .dg-flow.dg-flow-row .dg-step { flex: 1 1 0; display: flex; flex-direction: column; }
+  .dg-flow.dg-flow-row .dg-step .dg-num { margin-bottom: 0.3rem; }
+  .dg-flow.dg-flow-row .dg-arrow { flex: 0 0 1.4rem; height: auto; }
+  .dg-flow.dg-flow-row .dg-arrow::before { content: "▶"; }
+}
+
+/* —— 4+1 视图总览 —— */
+.dg-41 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.dg-41 .dg-scene {
+  grid-column: 1 / -1;
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.dg-view-tag {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--color-featured);
+  color: var(--color-accent-ink);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.dg-scene .dg-view-tag { background: var(--color-accent); }
+
+.dg-list {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1em;
+}
+
+.dg-list li { margin: 0.1rem 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-ink); }
+
+/* —— 概念模型（树） —— */
+.dg-tree { display: grid; gap: 0.35rem; justify-items: center; }
+.dg-tree .dg-box { width: min(100%, 26rem); text-align: center; }
+.dg-vline { width: 2px; height: 0.9rem; background: var(--color-accent); }
+
+.dg-branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  padding-top: 0.9rem;
+}
+
+.dg-branch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.dg-branch > div { position: relative; display: grid; gap: 0.35rem; align-content: start; }
+.dg-branch > div::before {
+  content: "";
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 2px;
+  height: 0.9rem;
+  background: var(--color-accent);
+}
+
+.dg-kids { display: grid; gap: 0.35rem; }
+
+/* —— 时序图 —— */
+.dg-seq {
+  --cols: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: 0.3rem;
+  row-gap: 0.55rem;
+  position: relative;
+}
+
+.dg-seq-head {
+  position: relative;
+  z-index: 1;
+  padding: 0.45rem 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+  border-radius: 0.35rem;
+  background: var(--color-accent-soft);
+  text-align: center;
+  font-weight: 650;
+  font-size: 0.82rem;
+}
+
+.dg-seq-head.human { background: var(--color-featured); border-color: var(--color-featured); color: var(--color-accent-ink); }
+
+.dg-lifelines {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: 0.3rem;
+  pointer-events: none;
+}
+
+.dg-lifelines span {
+  justify-self: center;
+  width: 0;
+  border-left: 1px dashed color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+}
+
+.dg-msg {
+  position: relative;
+  z-index: 1;
+  grid-column: var(--a) / span var(--span);
+  padding: 0.15rem 0.2rem 0.35rem;
+}
+
+.dg-msg-text {
+  display: block;
+  margin: 0 0 0.2rem;
+  padding: 0.1rem 0.35rem;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.dg-msg-text b { color: var(--color-accent); font-weight: 700; margin-right: 0.25rem; }
+
+.dg-line {
+  position: relative;
+  height: 0;
+  margin: 0 calc(50% / var(--span));
+  border-top: 2px solid var(--color-accent);
+}
+
+.dg-line::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -1px;
+  border: 5px solid transparent;
+  border-left: 8px solid var(--color-accent);
+  border-right: 0;
+}
+
+.dg-line.rev::after {
+  right: auto;
+  left: -1px;
+  border-left: 0;
+  border-right: 8px solid var(--color-accent);
+}
+
+.dg-line.dashed { border-top-style: dashed; }
+
+.dg-self {
+  position: relative;
+  z-index: 1;
+  grid-column: var(--a);
+  margin: 0 0.3rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px dashed var(--color-accent);
+  border-radius: 0.35rem;
+  background: var(--color-surface);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.dg-self b { color: var(--color-accent); margin-right: 0.25rem; }
+
+.dg-note {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  padding: 0.35rem 0.6rem;
+  border-left: 3px solid var(--color-warn);
+  background: var(--color-warn-soft);
+  font-size: 0.78rem;
+  color: var(--color-ink);
+}
+
+/* —— 一天的时间线 —— */
+.dg-day {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dg-day-row {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.dg-day-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: 0.35rem;
+  background: var(--color-featured);
+  color: var(--color-accent-ink);
+  font-weight: 650;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.dg-day-row .dg-box { font-size: 0.82rem; }
+.dg-day-head { font-size: 0.76rem; color: var(--color-ink-muted); text-align: center; font-weight: 600; }
+
+/* —— 部署图：机器 —— */
+.dg-hosts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.55rem;
+}
+
+.dg-host {
+  padding: 0.55rem;
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+  border-radius: 0.45rem;
+  background: var(--color-surface);
+}
+
+.dg-host.dashed { border-style: dashed; }
+
+.dg-host > strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.84rem;
+}
+
+.dg-chip {
+  display: block;
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.3rem;
+  background: var(--color-accent-soft);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.dg-chip.warn { background: var(--color-warn-soft); }
+
+/* —— 图例与来源角标 —— */
+.dg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--color-line);
+  color: var(--color-ink-muted);
+  font-size: 0.76rem;
+}
+
+.dg-legend i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.3rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.2rem;
+  vertical-align: -0.1rem;
+  background: var(--color-surface);
+}
+
+.dg-legend i.accent { background: var(--color-accent-soft); border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line)); }
+.dg-legend i.dark { background: var(--color-featured); border-color: var(--color-featured); }
+.dg-legend i.warn { background: var(--color-warn-soft); border-color: color-mix(in srgb, var(--color-warn) 40%, var(--color-line)); }
+
+/* —— 正文里的来源标记 —— */
+.article .src-tag {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 0.08em;
+  white-space: nowrap;
+}
+
+.article .src-tag.live { background: var(--color-accent-soft); color: var(--color-accent); border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-line)); }
+.article .src-tag.pub { background: var(--color-warn-soft); color: var(--color-warn); border: 1px solid color-mix(in srgb, var(--color-warn) 30%, var(--color-line)); }
+
+.article .ext-box {
+  margin: 1.2rem 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-warn) 30%, var(--color-line));
+  border-left: 3px solid var(--color-warn);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: color-mix(in srgb, var(--color-warn-soft) 60%, var(--color-surface));
+  font-size: 0.94rem;
+}
+
+.article .ext-box > :last-child { margin-bottom: 0; }
+.article .ext-box p { font-size: 0.94rem; }
+
+.article .arch-note {
+  margin: 1.2rem 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-line));
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: color-mix(in srgb, var(--color-accent-soft) 55%, var(--color-surface));
+  font-size: 0.94rem;
+}
+
+.article .arch-note > :last-child { margin-bottom: 0; }
+
+/* —— 窄屏表格：取消最小宽度，让三列表格完整显示，不必横向滚动 —— */
+@media (max-width: 640px) {
+  .article .table-wrap table { min-width: 0; }
+  .article .table-wrap th { white-space: normal; }
+  .article .table-wrap th,
+  .article .table-wrap td { padding: 0.6rem 0.55rem; }
+}
+
+/* —— 窄屏适配 —— */
+@media (max-width: 860px) {
+  .dg-lane { grid-template-columns: 1fr; }
+  .dg-lane-head { flex-direction: row; gap: 0.4rem; justify-content: flex-start; }
+  .dg-lane-body.cols-3,
+  .dg-lane-body.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dg-day-row { grid-template-columns: 1fr; }
+  .dg-day-head { display: none; }
+}
+
+@media (max-width: 560px) {
+  .figure-frame.dg-frame { padding: 0.8rem 0.6rem 0.9rem; }
+  .dg { font-size: 0.82rem; }
+  .dg-41 { grid-template-columns: 1fr; }
+  .dg-branch { grid-template-columns: 1fr; padding-top: 0; gap: 0.5rem; }
+  .dg-branch::before, .dg-branch > div::before { display: none; }
+  .dg-lane-body.cols-2,
+  .dg-lane-body.cols-3,
+  .dg-lane-body.cols-4 { grid-template-columns: 1fr; }
+  .dg-seq-head { font-size: 0.72rem; padding: 0.35rem 0.15rem; }
+  .dg-msg-text, .dg-self { font-size: 0.72rem; }
+}
