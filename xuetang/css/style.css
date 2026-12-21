@@ -121,15 +121,31 @@ input {
 }
 
 .topnav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-wordmark);
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.topnav .brand-mark {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  border-radius: 0.4rem;
+  object-fit: contain;
+}
+
+.topnav .brand-text {
   background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-decoration: none;
 }
 
 .topnav .brand:hover {
