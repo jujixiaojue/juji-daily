@@ -1,20 +1,28 @@
-/* 狙击学堂 · 暖纸面阅读系统（参考见微学堂的排版语言，非品牌复制） */
+/* 狙击学堂 · 蓝紫无衬线阅读系统（保留见微式布局结构，视觉回到改版前配色） */
 :root {
-  --color-bg: #f7f5f0;
+  --color-bg: #f7f8fc;
   --color-surface: #ffffff;
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #5c5a55;
-  --color-line: #e2ddd3;
-  --color-accent: #2f5d50;
-  --color-accent-soft: #e8f0ed;
-  --color-accent-ink: #f7f5f0;
-  --color-featured: #2a4a40;
+  --color-ink: #1f2937;
+  --color-ink-muted: #5b6472;
+  --color-line: #e6e8ef;
+  --color-line-soft: #eef0f5;
+  --color-muted: #f3f4f8;
+  --color-accent: #667eea;
+  --color-accent-2: #764ba2;
+  --color-accent-soft: #eef2ff;
+  --color-accent-ink: #ffffff;
+  --color-featured: #4f46e5;
+  --color-tag-bg: #eef2ff;
+  --color-tag-fg: #4338ca;
+  --color-theme-bg: #f5eefc;
+  --color-theme-fg: #6d28d9;
+  --color-link: #4f46e5;
   --color-warn: #865418;
   --color-warn-soft: #fbf2e2;
-  --color-selection: #dce8dc;
-  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-  --font-wordmark: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --color-selection: #e0e7ff;
+  --font-body: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-wordmark: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --measure: 42rem;
   --page-max: 72rem;
@@ -25,8 +33,8 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
-  --radius: 0.6rem;
-  --shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
   --header-offset: 1.25rem;
 }
 
@@ -48,7 +56,10 @@ body {
 
 body {
   min-height: 100vh;
-  background: var(--color-bg);
+  background:
+    radial-gradient(1200px 480px at 12% -10%, rgba(102, 126, 234, 0.08), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, rgba(118, 75, 162, 0.06), transparent 55%),
+    var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -63,13 +74,13 @@ body {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--color-ink);
+  color: var(--color-accent-2);
 }
 
 a:focus-visible,
@@ -112,14 +123,17 @@ input {
 .topnav .brand {
   font-family: var(--font-wordmark);
   font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--color-ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   text-decoration: none;
 }
 
 .topnav .brand:hover {
-  color: var(--color-accent);
+  opacity: 0.85;
   text-decoration: none;
 }
 
@@ -165,10 +179,13 @@ input {
   margin: 0 0 var(--space-3);
   font-family: var(--font-wordmark);
   font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1.15;
-  color: var(--color-ink);
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero .sub {
@@ -298,12 +315,12 @@ input {
 .chip,
 .btn {
   appearance: none;
-  border: 0;
-  border-radius: 0.3rem;
-  background: transparent;
-  color: var(--color-ink-muted);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
   font-size: 0.8125rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.85rem;
   cursor: pointer;
   line-height: 1.4;
   min-height: 2.4rem;
@@ -311,14 +328,16 @@ input {
 
 .chip:hover,
 .btn:hover {
-  color: var(--color-ink);
-  background: color-mix(in srgb, var(--color-accent-soft) 55%, transparent);
+  color: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-line));
+  background: var(--color-accent-soft);
 }
 
 .chip.active,
 .btn.active {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .meta-bar {
@@ -352,27 +371,29 @@ input {
   min-height: 16.5rem;
   padding: 1.55rem;
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-line-soft);
   border-radius: var(--radius);
-  box-shadow: none;
+  box-shadow: var(--shadow);
   color: inherit;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .course-card:hover {
   border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
-  background: color-mix(in srgb, var(--color-accent-soft) 22%, var(--color-surface));
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12);
+  transform: translateY(-1px);
 }
 
+/* 首卡保留编号布局，不再使用深绿实心底 */
 .course-card.featured {
-  background: var(--color-featured);
-  border-color: var(--color-featured);
-  color: var(--color-accent-ink);
+  background: var(--color-surface);
+  border-color: var(--color-line-soft);
+  color: var(--color-ink);
 }
 
 .course-card.featured:hover {
-  background: color-mix(in srgb, var(--color-featured) 92%, #000);
-  border-color: color-mix(in srgb, var(--color-featured) 92%, #000);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12);
 }
 
 .course-card .card-top {
@@ -391,16 +412,17 @@ input {
 }
 
 .course-card.featured .card-index {
-  color: color-mix(in srgb, var(--color-accent-ink) 55%, transparent);
+  color: color-mix(in srgb, var(--color-ink-muted) 70%, transparent);
 }
 
 .course-card h2 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.28rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.45;
   text-wrap: pretty;
+  color: var(--color-ink);
 }
 
 .course-card h2 a {
@@ -413,7 +435,7 @@ input {
 }
 
 .course-card.featured h2 a:hover {
-  color: #fff;
+  color: var(--color-accent);
 }
 
 .course-card .summary {
@@ -424,7 +446,7 @@ input {
 }
 
 .course-card.featured .summary {
-  color: color-mix(in srgb, var(--color-accent-ink) 82%, transparent);
+  color: var(--color-ink-muted);
 }
 
 .course-card .card-foot {
@@ -434,12 +456,12 @@ input {
   gap: var(--space-3);
   margin-top: 0.15rem;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line-soft);
   font-size: 0.8125rem;
 }
 
 .course-card.featured .card-foot {
-  border-top-color: color-mix(in srgb, var(--color-accent-ink) 18%, transparent);
+  border-top-color: var(--color-line-soft);
 }
 
 .course-card .pub-date {
@@ -448,31 +470,33 @@ input {
 }
 
 .course-card.featured .pub-date {
-  color: color-mix(in srgb, var(--color-accent-ink) 70%, transparent);
+  color: var(--color-ink-muted);
 }
 
 .btn-read {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--color-accent) !important;
+  color: #fff !important;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none !important;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
+  background: var(--color-accent);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
 }
 
 .btn-read:hover {
-  color: var(--color-ink) !important;
+  background: var(--color-accent-2);
+  color: #fff !important;
 }
 
 .course-card.featured .btn-read {
-  color: var(--color-accent-ink) !important;
+  color: #fff !important;
 }
 
 .course-card.featured .btn-read:hover {
+  background: var(--color-accent-2);
   color: #fff !important;
 }
 
@@ -485,29 +509,29 @@ input {
 .tag {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid var(--color-line);
-  background: transparent;
-  color: var(--color-ink-muted);
+  border: 0;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-fg);
 }
 
 .tag.theme {
-  border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-line));
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+  border: 0;
+  background: var(--color-theme-bg);
+  color: var(--color-theme-fg);
 }
 
 .course-card.featured .tag {
-  border-color: color-mix(in srgb, var(--color-accent-ink) 22%, transparent);
-  background: transparent;
-  color: color-mix(in srgb, var(--color-accent-ink) 85%, transparent);
+  border: 0;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-fg);
 }
 
 .course-card.featured .tag.theme {
-  background: color-mix(in srgb, var(--color-accent-ink) 12%, transparent);
-  color: var(--color-accent-ink);
+  background: var(--color-theme-bg);
+  color: var(--color-theme-fg);
 }
 
 .course-grid.list .course-card {
@@ -525,6 +549,7 @@ input {
   background: transparent;
   border-color: var(--color-line);
   color: var(--color-ink);
+  box-shadow: none;
 }
 
 .course-grid.list .course-card.featured .summary,
@@ -533,27 +558,26 @@ input {
   color: var(--color-ink-muted);
 }
 
-.course-grid.list .course-card.featured .tag,
-.course-grid.list .course-card.featured .tag.theme {
-  border-color: var(--color-line);
-  background: transparent;
-  color: var(--color-ink-muted);
+.course-grid.list .course-card.featured .tag {
+  background: var(--color-tag-bg);
+  color: var(--color-tag-fg);
 }
 
 .course-grid.list .course-card.featured .tag.theme {
-  background: var(--color-accent-soft);
-  border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-line));
-  color: var(--color-accent);
+  background: var(--color-theme-bg);
+  color: var(--color-theme-fg);
 }
 
 .course-grid.list .course-card.featured .btn-read {
-  color: var(--color-accent) !important;
+  color: #fff !important;
 }
 
 .course-grid.list .course-card:hover,
 .course-grid.list .course-card.featured:hover {
   background: var(--color-accent-soft);
   border-color: var(--color-line);
+  box-shadow: none;
+  transform: none;
 }
 
 .course-grid.list .card-main {
@@ -716,11 +740,12 @@ input {
   margin: 0 0 1rem;
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.01em;
   text-wrap: pretty;
   max-width: none;
+  color: var(--color-ink);
 }
 
 .course-hero .summary {
@@ -748,9 +773,10 @@ input {
 .scope {
   margin-top: 1.15rem;
   padding: 1rem 1.2rem;
-  border: 1px solid var(--color-line);
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--color-surface) 55%, var(--color-bg));
+  border: 0;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--color-muted);
   color: var(--color-ink-muted);
   font-size: 0.9rem;
   line-height: 1.75;
@@ -784,7 +810,7 @@ input {
   border-bottom: 1px solid var(--color-line);
   font-family: var(--font-display);
   font-size: 1.45rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.45;
   color: var(--color-ink);
   scroll-margin-top: 1.25rem;
@@ -862,9 +888,9 @@ input {
 .article blockquote {
   margin: 1.35rem 0;
   padding: 1rem 1.2rem;
-  border-left: 2px solid var(--color-accent);
-  border-radius: 0 0.35rem 0.35rem 0;
-  background: var(--color-accent-soft);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--color-muted);
   color: var(--color-ink-muted);
 }
 
@@ -1128,7 +1154,10 @@ input {
 
 .figure-frame.dg-frame {
   padding: 1.1rem 1rem 1.2rem;
-  background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .dg {
@@ -1146,7 +1175,7 @@ input {
 
 .dg-title {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-ink);
@@ -1603,7 +1632,11 @@ input {
   white-space: nowrap;
 }
 
-.article .src-tag.live { background: var(--color-accent-soft); color: var(--color-accent); border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-line)); }
+.article .src-tag.live {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 1px solid var(--color-accent);
+}
 .article .src-tag.pub { background: var(--color-warn-soft); color: var(--color-warn); border: 1px solid color-mix(in srgb, var(--color-warn) 30%, var(--color-line)); }
 
 .article .ext-box {
