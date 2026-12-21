@@ -92,6 +92,15 @@ window.JUJI_XUETANG_COURSES = [
     published: "2026-11-23",
     order: 10,
   },
+  {
+    id: "orca-ceo-live-demo",
+    title: "Orca CEO 梁津晶直播：硅谷 AI 高手怎么调度成百上千个 AI",
+    summary:
+      "Orca CEO 梁津晶在超线性学院直播里现场演示自己怎么用 Orca 管理约 100 个并行智能体：Bot 管 Worker、活动中心集中评审、多订阅自动切换、多机分担负载。她还解释了“400 个 agent”的来历，以及为什么数量后来降到了约 100 个。",
+    tags: ["产品调研", "使用教程"],
+    published: "2026-12-21",
+    order: 11,
+  },
 ];
 
 window.JUJI_XUETANG_ALL_TAGS = [
