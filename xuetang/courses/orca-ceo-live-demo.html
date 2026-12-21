@@ -23,15 +23,19 @@
       <aside class="toc" aria-label="页内目录">
         <h2>目录</h2>
         <ol>
-          <li><a href="#s1">导读</a></li>
-          <li><a href="#s2">Orca 是什么</a></li>
-          <li><a href="#s3">Orca 想解决什么问题</a></li>
-          <li><a href="#s4">演示里看到的调度方式</a></li>
-          <li><a href="#s5">高手怎么用：梁津晶的一天</a></li>
-          <li><a href="#s6">成本和资源</a></li>
-          <li><a href="#s7">给新手的建议</a></li>
-          <li><a href="#s8">值得记住的判断</a></li>
-          <li><a href="#s9">来源与待核实事项</a></li>
+          <li><a href="#s1">架构师导读</a></li>
+          <li><a href="#s2">要解决的问题</a></li>
+          <li><a href="#s3">概念模型</a></li>
+          <li><a href="#s4">4+1 视图总览</a></li>
+          <li><a href="#s5">逻辑视图</a></li>
+          <li><a href="#s6">进程（运行）视图</a></li>
+          <li><a href="#s7">开发视图</a></li>
+          <li><a href="#s8">物理（部署）视图</a></li>
+          <li><a href="#s9">场景视图：一天的工作流</a></li>
+          <li><a href="#s10">评审与活动中心</a></li>
+          <li><a href="#s11">架构取舍与判断</a></li>
+          <li><a href="#s12">扩展阅读</a></li>
+          <li><a href="#s13">来源与待核实事项</a></li>
         </ol>
       </aside>
 
@@ -39,171 +43,701 @@
         <header class="course-hero">
           <a class="back" href="../">← 返回目录</a>
           <h1>Orca CEO 梁津晶直播：硅谷 AI 高手怎么调度成百上千个 AI</h1>
-          <p class="summary">Orca CEO 梁津晶在超线性学院直播里现场演示自己怎么用 Orca 管理约 100 个并行智能体：Bot 管 Worker、活动中心集中评审、多订阅自动切换、多机分担负载。她还解释了“400 个 agent”的来历，以及为什么数量后来降到了约 100 个。</p>
+          <p class="summary">架构师视角重读这场直播：一个人怎么借助 Bot、Worker、Worktree 和活动中心，同时调度约 100 个智能体。本文用 4+1 视图、流程图和时序图拆解 Orca 团队的调度结构、评审链路、一天的工作节奏，以及多订阅、多机器的资源方案，并结合 Orca 官方文档做公开资料扩展。</p>
           <div class="tags">
-        <span class="tag">产品调研</span>
-        <span class="tag">使用教程</span>
+            <span class="tag">产品调研</span>
+            <span class="tag">架构解读</span>
           </div>
           <div class="course-meta">
-        <span>整理日期：2026-12-21（UTC+8）</span>
+            <span>整理日期：2026-12-21（UTC+8）</span>
           </div>
           <div class="scope">
-        <strong>资料范围：</strong>根据直播回放的完整中文转写（faster-whisper 自动转写，带时间戳）和从 720p 画面中截取的演示截图整理。直播聊天记录只用来辅助定位话题，没有当作内容来源。文中“（画面）”表示信息来自屏幕演示，“（口述）”表示来自嘉宾讲话。自动转写有错字和漏段，模型名、产品名等听不清的地方标了“待核实”。本课没有安装或实测 Orca，不写官方定价。
+            <strong>资料范围：</strong>根据直播回放的完整中文转写（自动转写，带时间戳）和演示画面整理，并补充了 Orca 官网与官方文档等公开资料。文中<span class="src-tag live">直播</span>表示来自嘉宾讲话或直播画面，<span class="src-tag pub">公开资料</span>表示来自公开网页，两者分开标注。图中的结构是根据直播描述整理的示意，不是 Orca 官方架构图。自动转写有错字，听不清的模型名标了“待核实”。本课没有安装或实测 Orca，不写官方定价。
           </div>
         </header>
 
-
         <article class="article">
         <section id="s1">
-          <h2>1. 导读</h2>
+          <h2>1. 架构师导读</h2>
           <p>视频：<a href="https://www.youtube.com/watch?v=cNn7L4-tmKs" rel="noopener noreferrer" target="_blank">【直播】Orca CEO梁津晶现场演示：硅谷AI高手如何调度数百个AI为自己工作</a>（时长约 2 小时 15 分）</p>
-          <p>这场直播的主持人一开始就交代了背景：Orca 在 9 月发过一个视频，评论区很多人质疑“怎么可能一下子用几百个 agent”。到 12 月，Orca 的热度反而更高，但大家不理解的地方也还在。所以这次请 CEO 梁津晶（直播中被称为“晶晶”）现场演示，看她眼中的 AI 高手到底怎么用 AI，以及为什么要用 Orca 这样一个看起来很重、很复杂的工具。</p>
-          <p>嘉宾除了梁津晶，还有超线性学院的技术合伙人“鸭哥”，他被主持人定位为“批判性的声音”，因为他认为同时用很多个 agent 并不是用好 AI 的有效方式；另外还有四十二章经的许凯，负责问商业方面的问题。</p>
-          <p>整场直播大致分三段：前半段是演示和产品理念，中段讨论“什么是 100x builder”，后段谈硅谷市场、招聘和 Orca 的商业化。</p>
+          <p><span class="src-tag live">直播</span>主持人开头交代了背景：Orca 在 9 月发过一个视频，评论区很多人质疑“怎么可能一下子用几百个 agent”。这次请 CEO 梁津晶（直播中称“晶晶”）现场演示她怎么用 Orca。嘉宾还有超线性学院的技术合伙人“鸭哥”，他不认为同时用很多 agent 就是用好 AI 的方式，负责提出质疑；四十二章经的许凯负责商业方面的问题。</p>
+          <p>如果只按直播顺序记笔记，会得到一串零散的演示。换一个架构师的角度，这场直播其实在回答一个系统设计问题：<strong>当执行能力（AI）可以大量并行，而决策能力（人）不能并行时，系统应该怎样组织，才能让一个人管住成百上千个执行单元？</strong></p>
+          <p>梁津晶准备的英文提纲“How Orca team builds Orca”本身就很像一份架构说明（画面）：</p>
+          <ol>
+            <li>400 Agents? —— 规模从哪里来，为什么又降下来</li>
+            <li>Ways we work：Bot；Workspaces/worktrees；Start work anywhere（GH、Slack、Mobile、Voice）—— 概念模型和入口</li>
+            <li>How we review AI output：AI reviews it；Human review；Team review —— 评审链路</li>
+            <li>Tokens &amp; machines：多个订阅及订阅间切换；多台机器及按负载切换；把项目本身设置好（tests、oxlint 等）—— 资源与部署</li>
+          </ol>
+          <p>本文按这四个问题重组内容，再用软件架构常用的 <strong>4+1 视图</strong>（Philippe Kruchten 提出：逻辑、进程、开发、物理四个视图，加场景视图）把它们串起来。每一节先看图，再读文字。</p>
         </section>
 
         <section id="s2">
-          <h2>2. Orca 是什么</h2>
-          <ul>
-            <li><strong>名字的来源</strong>：梁津晶说，Orca 这个名字来自“orchestration for agents”，也就是智能体编排，Orca 自带编排工具（口述，约 1:49:57）。</li>
-            <li><strong>定位</strong>：官网写的是“100x builder”，也就是一个人心里想着能顶一个公司的那种厉害的构建者。她说这是他们当时设想的用户画像（口述，约 0:34:37）。</li>
-            <li><strong>开源与插件</strong>：Orca 有插件商店，插件大多由社区编写，经过审核后上线。演示里提到的插件包括 Excalidraw（她说这是最受欢迎的插件之一）、电子表格、文档、视频等，主持人感叹“简直是一个操作系统”（口述加画面，约 0:21:39–0:22:08）。</li>
-            <li><strong>三种基本概念</strong>：她说 Orca 现在有 Bot、Worktree（工作树）和 Thread（线程）三个概念。Thread 和大家在 Codex 里用的单条对话很相似；Bot 可以完全关掉，Worktree 和 Thread 之后也会支持完全关掉，用户可以自己选在哪个层级上交互（口述，约 1:06:48–1:07:18）。评论区有人担心要删掉 Worktree，主持人澄清只是增加隐藏选项。</li>
-          </ul>
+          <h2>2. 要解决的问题</h2>
+          <h3>2.1 并行之前：窗口和内存先撑不住</h3>
+          <p><span class="src-tag live">直播</span>梁津晶回忆，做 Orca 之前他们是 Cursor 和 Claude Code 的用户。同时开三个 Cursor 窗口，每个窗口都带语言服务器，很吃内存，电脑撑不住，三个窗口也看不过来；后来在终端里用 Claude Code，又要自己管理 Worktree 的生命周期（约 1:40）。她说如果要同时推进很多功能，比如同时评审 20 到 100 个 PR、每个 PR 都跑一个开发服务器来验证，没有 Worktree 就做不到。</p>
+
+          <h3>2.2 并行之后：瓶颈转移到人和 AI 的沟通</h3>
+          <p><span class="src-tag live">直播</span>主持人总结：在并行过程中，大约 60% 的情况，瓶颈在人和 Bot 之间的沟通。解决办法是由一个汇总的 agent 把结果变成容易理解的形式，人只和这一个 agent 对话，再由它分派并行修改。梁津晶表示同意（约 0:20:33–0:20:55）。画面上 12 月“100 agents”那一页旁边有一个三档柱状图：20% “Bots + end”、60% “Bots + Human”、20% “Human”，60% 这一档和上面的说法相呼应，但三档的确切含义直播中没有逐一解释（待核实）。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="问题示意：多路输入和大量并行智能体汇聚到一个人，人和 Bot 之间的沟通成为瓶颈">
+                <p class="dg-title">图 1　问题：执行可以并行，人的注意力不能并行</p>
+                <div class="dg-stack">
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>输入</strong><span>需求从哪里来</span></div>
+                    <div class="dg-lane-body cols-2">
+                      <div class="dg-box dg-center">X / Twitter 反馈</div>
+                      <div class="dg-box dg-center">GitHub issue / PR</div>
+                      <div class="dg-box dg-center">Slack 组内反馈</div>
+                      <div class="dg-box dg-center">会议、企业用户</div>
+                    </div>
+                  </div>
+                  <div class="dg-between">每天几百个 P1、几百个 P2</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>执行</strong><span>可以大量并行</span></div>
+                    <div class="dg-lane-body">
+                      <div class="dg-box dg-accent dg-center"><strong>约 100 个智能体同时运行</strong><small>9 月约 400 个；由几个 Bot 和她本人管理</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between">结果需要人看、人决定</div>
+                  <div class="dg-box dg-warn dg-center"><strong>瓶颈：人与 Bot 之间的沟通</strong><small>直播中主持人概括约 60% 的情况卡在这里，梁津晶同意</small></div>
+                  <div class="dg-between">必须收敛成一个人能消化的形式</div>
+                  <div class="dg-box dg-dark dg-center"><strong>一个人（梁津晶）</strong><small>做最终评审和决定；还要处理会议和企业用户沟通</small></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 1　从架构角度看，Orca 要解决的不是“让 AI 写得更快”，而是“让大量并行的结果以人能消化的形式回到一个人手里”。</figcaption>
+          </figure>
+
+          <h3>2.3 跨模型和跨 harness 的协作</h3>
+          <p><span class="src-tag live">直播</span>梁津晶说，Orca 和 Claude Code、Codex 这类产品最大的理念差别，是 Orca 做跨 agent、跨 harness 的协作。比如正在和 Codex 对话，但 Codex 的订阅用完了，可以一键切换到别的工具（约 0:29–0:32）。她认为模型厂商的员工有“无限的 token”，不一定会考虑普通团队或个人怎么最大化利用 AI；而对普通人来说，跨模型协作可能是最大的杠杆。</p>
+          <p><span class="src-tag live">直播</span>被问到和 T3 Code、Multica 等同类工具的区别时，她说 Orca 更适合专业型用户，一开始以 Worktree 为主；T3 Code 比较好上手，以 session 为主。但同时并行管理的功能很多时，就需要把 AI 的工作分区（约 0:34–0:35）。</p>
+
+          <h3>2.4 从架构需求看问题</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>架构关注点</th><th>直播中的表现</th><th>Orca 团队的做法</th></tr></thead>
+              <tbody>
+                <tr><td>隔离</td><td>多个功能、多个 PR 同时推进，互相不能干扰</td><td>每个任务一个 Worktree，Worker 在自己的 Worktree 里干活</td></tr>
+                <tr><td>汇总</td><td>人看不过来几十上百个会话</td><td>Bot 作为汇总者，Worker 的结果先回到 Bot</td></tr>
+                <tr><td>可追踪</td><td>AI 的进展和待办容易丢失</td><td>AI 活动中心像收件箱一样逐条跟踪</td></tr>
+                <tr><td>连续性</td><td>订阅用完，Bot 每一两个小时停一次</td><td>多个订阅，自动切换</td></tr>
+                <tr><td>容量</td><td>Bot 多、起脚本或 Docker 服务时机器变慢</td><td>多台机器相连，按 CPU、内存空闲情况派发 Worker</td></tr>
+                <tr><td>质量</td><td>合并前评审标准因人而异</td><td>release manager Bot 每小时按统一标准扫描</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section id="s3">
-          <h2>3. Orca 想解决什么问题</h2>
-          <p><strong>跨模型和跨 harness 协作。</strong> 梁津晶说，Orca 和 Claude Code、Codex 这类产品最大的理念差别，是 Orca 做跨 agent、跨 harness 的协作。比如你正在和 Codex 对话，但 Codex 的订阅用完了，可以一键切换到别的工具（口述，约 0:29:21–0:32:16）。她认为模型厂商的员工有“无限的 token”，做产品设计时不一定会考虑普通团队或个人怎么最大化利用 AI；而对普通人来说，跨模型协作可能是最大的杠杆（口述，约 0:32:25–0:33:10）。</p>
-          <p><strong>和 Claude Code 的区别：Bot 模式。</strong> 鸭哥提问：在 Claude Code 里手工开十个对话，每个对话完成后弹出来让我决策，表面上看和 Orca 一样，产品理念有什么不同？梁津晶回答，Orca 有两种模式：一种是 Bot 模式，另一种是 workspace 模式，后者和 Claude Code 比较相似，可以直接和一个模型聊，这个模型还能管理子智能体，或者调用别的 harness 的模型。Bot 的不同在于它有自我学习、有 soul（灵魂/使命）和 memory：它不是为某一个任务而生；集中性的任务她也会用 Worktree，做完就删掉，但 Bot 是长期存在的。比如“Jeff Dean”这个 Bot 的使命是把她所有的任务清空、把 Orca 做成最好的产品。Bot 还有主动性（proactivity），会主动去找任务，看你的 GitHub、Slack，问你要不要做这个（口述，约 0:26:29–0:28:53；其中 0:26:53–0:27:23 是补转的片段）。</p>
-          <p><strong>和同类跨 harness 工具的区别。</strong> 被问到和 T3 Code、Multica 等的区别时，她说 Orca 更适合专业型用户，一开始就是以 Worktree 为主；T3 Code（转写里也出现“T3 chat”）比较好上手，以 session 为主，和 Codex 很像。但当同时并行管理的功能很多时，就需要把 AI 的工作分区（口述，约 0:34:10–0:35:23）。她也认为 Orca 可以走向大众：Claude Code 一开始也主要是高级用户在用，后来历史系、经济系、做 UI/UX 设计的朋友也转过来了；Orca 早期非常偏终端，现在两种方式都支持得很好，正在降低上手难度（口述，约 0:35:31–0:37:22）。</p>
-          <p><strong>Worktree 为什么被放在显眼位置。</strong> 鸭哥指出一个看似矛盾的地方：一方面 Orca 想降低人和 Bot 的沟通成本，让人只看 Bot 汇总后的高层结果；另一方面又把 Worktree 这种底层细节当作一等公民放在界面显眼处。梁津晶解释，Orca 最早的版本完全基于 Worktree，因为那是当时并行跑 AI 最好的方式；Bot 是大约一个月前才加的功能。她回忆，做 Orca 之前他们是 Cursor 和 Claude Code 的用户，同时开三个 Cursor 窗口，每个窗口都带语言服务器，很吃内存，电脑就撑不住，而且三个窗口也看不过来；后来在终端里用 Claude Code，也要自己管理 Worktree 的生命周期。如果要同时推进很多功能，比如同时评审 20 到 100 个 PR、每个 PR 都跑一个开发服务器来验证，没有 Worktree 就做不到（口述，约 1:04:08–1:40:55）。</p>
+          <h2>3. 概念模型</h2>
+          <p><span class="src-tag live">直播</span>梁津晶说 Orca 现在有三个概念：Bot、Worktree（工作树）和 Thread（线程）。Thread 和大家在 Codex 里用的单条对话很相似；Bot 可以完全关掉，Worktree 和 Thread 之后也会支持完全关掉，用户可以自己选在哪个层级上交互（约 1:06:48–1:07:18）。评论区有人担心要删掉 Worktree，主持人澄清只是增加隐藏选项。</p>
+          <p><span class="src-tag live">直播</span>她还区分了两种模式：Bot 模式和 workspace 模式。workspace 模式和 Claude Code 比较相似，可以直接和一个模型聊，这个模型还能管理子智能体，或调用别的 harness 的模型。Bot 的不同在于有自我学习、soul（使命）和 memory：它不是为某一个任务而生。集中性的任务她也会用 Worktree，做完就删掉，但 Bot 是长期存在的。例如“Jeff Dean”这个 Bot 的使命是清空她所有的任务、把 Orca 做成最好的产品。Bot 还有主动性（proactivity），会去看她的 GitHub、Slack，问她要不要做某件事（约 0:26:29–0:28:53）。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="概念模型：人可以选择与 Bot、Worktree、Thread 三个层级交互，Bot 把具体工作交给 Worker">
+                <p class="dg-title">图 2　概念模型：人可以选择在哪个层级上交互</p>
+                <div class="dg-tree">
+                  <div class="dg-box dg-dark"><strong>人</strong><small>梁津晶 / 团队成员：提需求、评审、做决定</small></div>
+                  <div class="dg-vline"></div>
+                  <div class="dg-branch">
+                    <div>
+                      <div class="dg-box dg-accent"><strong>Bot</strong><small>长期存在；有 soul、memory、自我学习和主动性；本身就是汇总者</small></div>
+                      <div class="dg-between">派活与汇总</div>
+                      <div class="dg-kids">
+                        <div class="dg-box"><strong>Worker</strong><small>具体干活的智能体，做完后 Worktree 可以删除</small></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="dg-box"><strong>Worktree / Workspace</strong><small>一个任务一份隔离的代码副本；适合集中性任务，做完可删。workspace 模式下模型可管理子智能体，也可调用别的 harness</small></div>
+                    </div>
+                    <div>
+                      <div class="dg-box"><strong>Thread</strong><small>单条对话，和 Codex 的单条对话很相似；上手最简单</small></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="dg-legend">
+                  <span><i class="dark"></i>人</span>
+                  <span><i class="accent"></i>直播重点演示的 Bot 模式</span>
+                  <span><i></i>其他交互层级</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 2　三种概念不是互相替代，而是三个可以分别显示或隐藏的交互层级。Bot 之下还有 Worker 这一执行层。</figcaption>
+          </figure>
+
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>Orca 文档对 Bot 的描述与直播一致：每个 Bot 有名字、用途（purpose）、记忆和自动化，存放在某一台电脑的一个文件夹里；做代码修改时，Bot 把工作交给 Worker，也就是在一个新的工作区（git worktree）里运行的 Claude Code 或 Codex 会话，Worker 会出现在侧边栏该 Bot 的下面，它们的 PR 再回到 Bot。<a href="https://orca.dev/docs/bots" rel="noopener noreferrer" target="_blank">Orca 文档：Bots quickstart</a></p>
+            <p><span class="src-tag pub">公开资料</span>关于 Worktree，文档说 Orca 是“worktree-native”：每个任务通过 <code>git worktree</code> 得到一份独立的磁盘副本，每个 Worktree 有自己的分支、文件和智能体终端，这样并行的智能体不会互相踩到对方的文件。<a href="https://orca.dev/docs/model/worktrees" rel="noopener noreferrer" target="_blank">Orca 文档：Worktrees</a></p>
+          </div>
+
+          <h3>3.1 Bot 的 soul</h3>
+          <p><span class="src-tag live">直播</span>观众想看她 Bot 的 soul。她展示了一个负责 UI/UX 设计的 Bot，说这是自己第一次看它的 soul 文件，平时都是在对话里、以及它每天“dream”时和它交互（约 1:16）。画面中打开了一个名为 “UX Designer” 的文件，写着它负责设计 Orca 的 UI，并评审用户可见的工程改动；规则包括先读设计规范，每个方案给出几种变体（通常 3 到 4 个，含现状）供她选择，不要只给一个方案。这个文件是否就是 soul.md，待核实。</p>
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>文档提到 Bot 会把自己的用途写下来，让之后每次对话都从同一个出发点开始，并把学到的东西保存在记忆里。Bot 还有两项自己做的小事：一是“Look around”，工作日默认每 4 小时只读地查看 Slack、Linear、GitHub 和项目里等着你的事，列出建议；二是“Memory upkeep”，默认在有新对话的那天夜里 3 点后整理记忆。这和直播里说的 Bot “主动去找任务”、每天“dream”方向相近，但文档没有使用 soul 或 dream 这两个词。<a href="https://orca.dev/docs/bots" rel="noopener noreferrer" target="_blank">Orca 文档：Bots quickstart</a></p>
+          </div>
+
+          <h3>3.2 名字与定位</h3>
+          <ul>
+            <li><span class="src-tag live">直播</span><strong>名字来源</strong>：梁津晶说 Orca 这个名字来自“orchestration for agents”，即智能体编排，Orca 自带编排工具（约 1:49:57）。</li>
+            <li><span class="src-tag live">直播</span><strong>定位</strong>：官网写的是“100x builder”，指一个人心里想着能顶一个公司的那种厉害的构建者，这是他们当时设想的用户画像（约 0:34:37）。</li>
+            <li><span class="src-tag live">直播</span><strong>插件</strong>：Orca 有插件商店，插件大多由社区编写，经审核后上线。演示中提到 Excalidraw（她说是最受欢迎的插件之一）、电子表格、文档、视频等，主持人感叹“简直是一个操作系统”（约 0:21:39–0:22:08）。</li>
+            <li><span class="src-tag pub">公开资料</span>官网现在的标题是“The Agent IDE for Parallel Coding Agents”，副标题写着可以并行运行 Claude Code、Codex 和其他编码智能体，每个在自己的 Worktree 里；“Now with bots：从 Slack、Linear 或 GitHub 把任务交给它们，在它们需要你时再介入”。官网还写明开源，自带 Claude Code 或 Codex、自己的机器和工具。<a href="https://orca.dev/" rel="noopener noreferrer" target="_blank">Orca 官网</a></li>
+          </ul>
         </section>
 
         <section id="s4">
-          <h2>4. 演示里看到的调度方式</h2>
-          <p>梁津晶准备了一份英文提纲，题目是“Orca team 是怎么构建 Orca 的”，并说会用中文把每个流程走一遍（口述，约 0:11:45）。画面上这份提纲的结构如下（画面，约 0:49、1:16–1:25）：</p>
+          <h2>4. 4+1 视图总览</h2>
+          <p>4+1 视图是从不同角度描述同一个系统的方法。放在这场直播上，可以这样对应：</p>
           <ul>
-            <li>1. 400 agents（在 September / Dec 两个时间点下有说明）</li>
-            <li>2. Ways we work：Bot；Workspaces/worktrees；Start work anywhere（GH、Slack、Mobile、Voice）</li>
-            <li>3. How we review AI output：AI reviews it；Human review；Team review</li>
-            <li>4. Tokens &amp; machines：Use multiple subs（Switch between subs）；Use multiple machines（Switch between machines，based on load）；Make sure your project is set up the right way（下面列了 tests、oxlint 等）</li>
+            <li><strong>逻辑视图</strong>：系统由哪些角色和组件组成，谁负责什么。</li>
+            <li><strong>进程（运行）视图</strong>：一个任务从提出到交付，各个角色之间怎样流转、怎样并行。</li>
+            <li><strong>开发视图</strong>：代码和工作怎样分区，Worktree、Bot、插件各自处在什么位置。</li>
+            <li><strong>物理（部署）视图</strong>：这些工作跑在哪些机器上，用哪些订阅。</li>
+            <li><strong>场景视图（+1）</strong>：用真实的使用场景把前四个视图串起来，本文用梁津晶的一天。</li>
           </ul>
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="4+1 视图总览：场景视图居中，周围是逻辑、进程、开发、物理四个视图">
+                <p class="dg-title">图 3　4+1 视图总览</p>
+                <div class="dg-41">
+                  <div class="dg-box dg-scene">
+                    <span class="dg-view-tag">+1 场景视图</span>
+                    <strong>梁津晶的一天</strong>
+                    <ul class="dg-list">
+                      <li>早上站会前 team triage Bot 排 P0；站会讨论发布计划</li>
+                      <li>白天小问题丢给 Bot，结构性问题深度介入</li>
+                      <li>release manager Bot 每小时巡检；在活动中心里逐条评审</li>
+                    </ul>
+                  </div>
+                  <div class="dg-box">
+                    <span class="dg-view-tag">逻辑视图</span>
+                    <strong>角色与组件</strong>
+                    <ul class="dg-list">
+                      <li>入口：GitHub、Slack、手机、语音、Orca 界面</li>
+                      <li>Bot 层：个人 Bot、团队 Bot、职能 Bot</li>
+                      <li>Worker 层与 Worktree；活动中心</li>
+                    </ul>
+                  </div>
+                  <div class="dg-box">
+                    <span class="dg-view-tag">进程（运行）视图</span>
+                    <strong>任务怎样流动</strong>
+                    <ul class="dg-list">
+                      <li>设计 → 实现 → 评审 → 提交 PR 前 Council</li>
+                      <li>Bot 派 Worker、汇总、需要时交给人</li>
+                      <li>人不合格就打回，Bot 重新管理</li>
+                    </ul>
+                  </div>
+                  <div class="dg-box">
+                    <span class="dg-view-tag">开发视图</span>
+                    <strong>工作怎样分区</strong>
+                    <ul class="dg-list">
+                      <li>从 Worktree 为主过渡到 Bot 为主</li>
+                      <li>一个 PR / 功能一个 Worktree</li>
+                      <li>社区插件扩展；项目本身要优化</li>
+                    </ul>
+                  </div>
+                  <div class="dg-box">
+                    <span class="dg-view-tag">物理（部署）视图</span>
+                    <strong>跑在哪里、用什么额度</strong>
+                    <ul class="dg-list">
+                      <li>多个订阅，额度用完自动切换</li>
+                      <li>多台机器相连，按负载派 Worker</li>
+                      <li>远程电脑、远程云虚拟机</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 3　场景视图放在中间，因为它同时用到其他四个视图：一天的工作里既有角色分工，也有任务流转、代码分区和机器资源。</figcaption>
+          </figure>
+        </section>
 
-          <h3>4.1 “400 个 agent”是怎么来的</h3>
-          <ul>
-            <li>9 月视频发出时，她确实同时跑 400 个 agent，原因是她非常喜欢一种叫 LLM Council 的流程，由 Andrej Karpathy 提出（转写为“andrew capacity”，待核实拼写）：让 3 到 5 个模型做同一件事，互不干扰；再由一个“主席”收集这些方案，让它们互相匿名打分；主席自己不做评判，只根据打分结果告诉你哪个最好（口述，约 0:12:42–0:13:46）。</li>
-            <li>她的理由是：假设每个顶尖模型平均准确率约 80%，加上 Council 之后每一步能提高到约 90%，因为不同模型、同一模型的不同次运行，盲点都不一样。但这种方式很“吃 agent”（口述，约 0:13:52–0:14:34）。</li>
-            <li>算法：每一步平均跑 3 到 5 个 Council 成员；Orca 功能多，一个功能还要检查多个区域，比如 Windows 是否兼容、Linux 是否兼容，所以每个功能大约要 15 到 25 个 agent 同时跑，400 个平摊下来大约是 16 个功能。她说看 Orca 的更新日志会发现每天也有几十个功能发布（口述，约 0:14:37–0:15:08）。</li>
-            <li><strong>到 12 月，同时跑的 agent 降到了大约 100 个。</strong> 原因是最近更前沿的模型性价比和准确率都很高（转写为“6.3 astro”，具体模型名待核实），大多数任务不需要每一步都跑 Council，一个就够；以前可能要跑五轮才收敛，现在一两轮就能收敛。她现在只在最后提交 PR 时还跑一次 Council，用几个不同的模型一起评审（模型名转写为 fable、astro、leon、opus，待核实）（口述，约 0:15:08–0:16:30）。另外，现在的模型自己就知道改动会影响哪些区域，不像以前要她手动指定必须检查哪些区域（口述，约 0:16:30–0:17:08）。</li>
-            <li>后面她又提到，现在正处于“训练 Bot”的阶段，如果 Bot 能更好地理解他们想做的事，他们相信能回到管理更多 agent 的状态，这是一月份的目标（口述，约 1:20:38–1:20:57）。画面上 100 个 agent 那一页旁边有一个分为三档的柱状图：20% “Bots + end”、60% “Bots + Human”、20% “Human”（画面，约 0:20）。60% 那一档和她说的“人和 Bot 之间的沟通是很大的瓶颈”相呼应，但三档的确切含义直播里没有逐一解释（待核实）。</li>
-          </ul>
+        <section id="s5">
+          <h2>5. 逻辑视图：角色与组件</h2>
+          <p><span class="src-tag live">直播</span>被问到 100 个 agent 怎么分类时，梁津晶说这 100 个 agent 由几个 Bot 和她自己管理：大部分由 Bot 先管理所有 agent，到最后一步交给她评审；如果她觉得不合格，Bot 再接过去重新管理（约 0:17:28–0:17:51）。</p>
+          <p><span class="src-tag live">直播</span>她演示自己的 Bot，其中一个叫“Jeff Dean”（画面左侧列表可见 Jinjing's CoS、Jinjing YA、Eng - Jeff Dean 等）。她说每个 Bot 在 Orca 里本身就是一个汇总者：Bot 不直接干活，比如 Jeff Dean 掌控全局，具体工作交给下面的 Worker；Worker 做完后 Bot 自己做汇总，需要她时会汇总到一个信息中心。结果以什么形式给她，可以写在 Bot 的指令里，比如她经常要求 HTML 格式的改前/改后对比（约 0:21:10–0:23:40）。</p>
 
-          <h3>4.2 这 100 个 agent 怎么分工</h3>
-          <p>被问到 100 个 agent 是不是都一样、怎么分类时，她说这 100 个 agent 由几个 Bot 和她自己管理：大部分由 Bot 先管理所有 agent，到最后一步交给她评审；如果她觉得不合格，Bot 再接过去重新管理（口述，约 0:17:28–0:17:51）。按流程分：</p>
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="逻辑视图分层：入口层、Bot 协调层、Worker 执行层、harness 与模型层、隔离与资源层，右侧是活动中心">
+                <p class="dg-title">图 4　逻辑视图：从入口到执行的分层</p>
+                <div class="dg-stack">
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>人</strong><span>决策者</span></div>
+                    <div class="dg-lane-body cols-2">
+                      <div class="dg-box dg-dark dg-center"><strong>梁津晶 / 团队成员</strong><small>最终评审、批准、打回</small></div>
+                      <div class="dg-box dg-warn dg-center"><strong>AI 活动中心</strong><small>像收件箱，汇总各 AI 的进展和需要人处理的事项</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between both">人提出需求 ↑　需要人的事项进入活动中心 ↓</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>入口层</strong><span>随处开工</span></div>
+                    <div class="dg-lane-body">
+                      <div class="dg-box dg-center">GitHub</div>
+                      <div class="dg-box dg-center">Slack（@Bot）</div>
+                      <div class="dg-box dg-center">手机</div>
+                      <div class="dg-box dg-center">语音</div>
+                      <div class="dg-box dg-center">Orca 界面</div>
+                    </div>
+                  </div>
+                  <div class="dg-between">任务进入</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>Bot 层</strong><span>协调与汇总</span></div>
+                    <div class="dg-lane-body cols-3">
+                      <div class="dg-box dg-accent"><strong>个人 Bot</strong><small>如 Eng - Jeff Dean、Jinjing's CoS；长期存在，有 soul 和 memory</small></div>
+                      <div class="dg-box dg-accent"><strong>团队 Bot</strong><small>如 team triage Bot：汇总反馈、排 P0</small></div>
+                      <div class="dg-box dg-accent"><strong>职能 Bot</strong><small>如 release manager Bot、Linear 监听 Bot、删测试的 Bot、UI/UX 设计 Bot</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between">Bot 不直接干活，派给 Worker</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>Worker 层</strong><span>并行执行</span></div>
+                    <div class="dg-lane-body cols-4">
+                      <div class="dg-box dg-center">设计 Worker</div>
+                      <div class="dg-box dg-center">实现 Worker</div>
+                      <div class="dg-box dg-center">评审 Worker</div>
+                      <div class="dg-box dg-center">Council 成员</div>
+                    </div>
+                  </div>
+                  <div class="dg-between">调用</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>harness 与模型</strong><span>跨厂商</span></div>
+                    <div class="dg-lane-body cols-3">
+                      <div class="dg-box dg-center">Claude Code<small>等编码智能体</small></div>
+                      <div class="dg-box dg-center">Codex<small>订阅用完可切到别的工具</small></div>
+                      <div class="dg-box dg-center">其他 harness<small>Antigravity 等</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between">运行在</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>隔离与资源</strong><span>底层</span></div>
+                    <div class="dg-lane-body cols-3">
+                      <div class="dg-box dg-center">Worktree<small>每个任务一份隔离副本</small></div>
+                      <div class="dg-box dg-center">多个订阅<small>自动切换</small></div>
+                      <div class="dg-box dg-center">多台机器<small>本机、远程电脑、云虚拟机</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 4　逻辑视图。Bot 层按用途分成个人、团队和职能三类，是根据直播中出现的 Bot 归纳的，不是 Orca 的官方分类。活动中心画在人这一层旁边，表示它是人接收“需要我处理”的事项的地方。</figcaption>
+          </figure>
+
+          <h3>5.1 随处开工</h3>
+          <p><span class="src-tag live">直播</span>她总结工作方式时说：用 Bot，比较集中的活也会用 workspace 和 Worktree；工作可以从各个地方触发，比如经常在 Slack 里 @ 一个 Bot 它就开始干活，有时也用语音。她举的英文语音指令大意是：“给我一个 HTML 文件，解释整个 PR 发生了什么，要有很清楚的可视化指示，展示整体设计和用户会看到什么”（约 1:21）。</p>
+          <p><span class="src-tag live">直播</span>她说用上活动中心后，团队用 Linear 少了很多；现在更多直接在 Slack 里发消息，有 Bot 通过 webhook 监听并马上接手，团队可以在 team bot 里观察进展（约 0:30–0:31）。主持人把 Orca 分成两代：第一代以 session 为主，优势是跨 harness；第二代以 Bot 为主，优势是主动性和常驻，加上 Slack 协作和项目管理。梁津晶表示认同。</p>
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>官网列出 Bot 可以连接 Slack、Linear、GitHub、Gmail、Google Calendar、Sentry、Vercel、Notion 和 Webhooks。文档说明可以从 Slack 里 @Bot、在 GitHub 的 issue 或 PR 上提及 Bot、在 Linear 的 issue 上 @Bot 来给它派活；Bot 需要人做决定、登录或批准时，会把请求放在 Bot 主页的 “Needs you” 下等你回答。<a href="https://orca.dev/" rel="noopener noreferrer" target="_blank">Orca 官网</a> · <a href="https://orca.dev/docs/bots" rel="noopener noreferrer" target="_blank">Orca 文档：Bots quickstart</a></p>
+          </div>
+        </section>
+
+        <section id="s6">
+          <h2>6. 进程（运行）视图：任务怎样流动</h2>
+          <h3>6.1 “400 个 agent”的来历与 LLM Council</h3>
+          <p><span class="src-tag live">直播</span>9 月视频发出时，她确实同时跑 400 个 agent，原因是她非常喜欢一种叫 LLM Council 的流程，由 Andrej Karpathy 提出（转写为“andrew capacity”，待核实）：让 3 到 5 个模型做同一件事，互不干扰；再由一个“主席”收集这些方案，让它们互相匿名打分；主席自己不做评判，只根据打分结果告诉你哪个最好（约 0:12:42–0:13:46）。</p>
+          <p><span class="src-tag live">直播</span>她的理由是：假设每个顶尖模型平均准确率约 80%，加上 Council 之后每一步能提高到约 90%，因为不同模型、同一模型的不同次运行，盲点都不一样。但这种方式很“吃 agent”。每一步平均跑 3 到 5 个 Council 成员；Orca 功能多，一个功能还要检查多个区域，比如 Windows、Linux 是否兼容，所以每个功能大约要 15 到 25 个 agent 同时跑，400 个平摊下来大约是 16 个功能（约 0:13:52–0:15:08）。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="LLM Council 流程：同一任务交给 3 到 5 个模型，主席收集方案并让它们匿名互评，最后按打分给出最好结果">
+                <p class="dg-title">图 5　LLM Council 流程（按直播描述）</p>
+                <div class="dg-flow">
+                  <div class="dg-step"><span class="dg-num">1</span><strong>同一个任务</strong><small>交给 3 到 5 个模型</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step accent"><span class="dg-num">2</span><strong>并行作答</strong><small>各自做同一件事，互不干扰</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step"><span class="dg-num">3</span><strong>主席收集方案</strong><small>汇总各模型的答案</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step warn"><span class="dg-num">4</span><strong>匿名互相打分</strong><small>模型之间互相盲评</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step dark"><span class="dg-num">5</span><strong>按打分给出结果</strong><small>主席自己不做评判，只报告打分选出的最好结果</small></div>
+                </div>
+                <div class="dg-legend"><span>代价：每一步 3–5 个成员 × 多个检查区域 → 每个功能约 15–25 个 agent</span></div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 5　Council 用多个模型互相校验来提高准确率，代价是智能体数量成倍增加，这是 9 月“400 个 agent”的直接来源。</figcaption>
+          </figure>
+
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>Karpathy 的 llm-council 仓库描述了三步：第一步，把问题分别交给多个 LLM，收集各自的回答；第二步，每个 LLM 看到其他 LLM 的回答（身份匿名，避免偏袒），按准确性和洞察力排序；第三步，由指定的“主席”LLM 把所有回答汇总成一个最终答案。注意第三步与直播说法略有不同：直播中梁津晶说主席自己不做评判，只根据打分结果告诉你哪个最好，而仓库描述的是主席汇总生成最终回答。<a href="https://github.com/karpathy/llm-council" rel="noopener noreferrer" target="_blank">GitHub：karpathy/llm-council</a></p>
+          </div>
+
+          <h3>6.2 到 12 月：从约 400 个降到约 100 个</h3>
+          <p><span class="src-tag live">直播</span>到 12 月，同时跑的 agent 降到了大约 100 个。原因是最近更前沿的模型性价比和准确率都很高（转写为“6.3 astro”，具体模型名待核实），大多数任务不需要每一步都跑 Council，一个就够；以前可能要跑五轮才收敛，现在一两轮就能收敛。她现在只在最后提交 PR 时还跑一次 Council，用几个不同的模型一起评审（模型名转写为 fable、astro、leon、opus，待核实）（约 0:15:08–0:16:30）。另外，现在的模型自己就知道改动会影响哪些区域，不像以前要她手动指定必须检查哪些区域。</p>
+          <p><span class="src-tag live">直播</span>后面她又提到，现在正处于“训练 Bot”的阶段，如果 Bot 能更好地理解他们想做的事，他们相信能回到管理更多 agent 的状态，这是一月份的目标（约 1:20:38–1:20:57）。</p>
+
+          <h3>6.3 一个功能的流水线：按阶段决定要不要用 Council</h3>
+          <p><span class="src-tag live">直播</span>她按流程给这 100 个 agent 分类（约 0:18:47–0:19:40）：</p>
           <ol>
             <li><strong>设计</strong>：一般用最聪明的模型，看哪个还有额度就用哪个；非常难的设计会让两个强模型用 Council 方式同时设计。</li>
             <li><strong>实现</strong>：一般用 Opus 等模型来实现。</li>
             <li><strong>评审</strong>：现在评审基本不用 Council，一个强模型就能完成大部分评审。</li>
             <li><strong>最后提交 PR 前</strong>：再回到 Council 方式，几个模型同时评审后给她 PR。</li>
           </ol>
-          <p>（口述，约 0:18:47–0:19:40）</p>
-          <p>她补充，现在 AI 写代码基本没问题，但让它设计好的系统或 UI/UX、做出符合产品品味的东西，AI 仍然吃力，所以这些环节会用 Council（口述，约 0:20:07–0:20:30）。</p>
+          <p><span class="src-tag live">直播</span>她补充，现在 AI 写代码基本没问题，但让它设计好的系统或 UI/UX、做出符合产品品味的东西，AI 仍然吃力，所以这些环节会用 Council（约 0:20:07–0:20:30）。</p>
 
-          <h3>4.3 Bot 管 Worker：人只和汇总者对话</h3>
-          <ul>
-            <li>主持人总结：并行过程中大约 60% 的情况，瓶颈在人和 Bot 之间的沟通，解决办法是有一个汇总的 agent 把结果变成容易理解的形式，人只和这一个 agent 对话，再由它分派并行修改。梁津晶表示同意（口述，约 0:20:33–0:20:55）。</li>
-            <li>她演示了自己的 Bot，其中一个叫“Jeff Dean”（转写为“jeff定”，画面左侧列表可见 Jinjing's CoS、Jinjing YA、Eng - Jeff Dean 等）。她说每个 Bot 在 Orca 里本身就是一个汇总者：Bot 不直接干活，比如 Jeff Dean 掌控全局，具体工作交给下面的 Worker；Worker 做完后 Bot 自己做汇总，需要她时会汇总到一个信息中心。结果以什么形式给她，可以写在 Bot 的指令里，比如她经常要求给 HTML 格式的改前/改后对比（口述，约 0:21:10–0:23:40）。</li>
-            <li>例子：她觉得某个功能不够明显，让 AI 做好效果图，她直接评审；AI 问要不要直接实现，她发现缺少某个方案，就把活打回去了（口述，约 0:23:54–0:24:36）。</li>
-            <li>画面：约 0:26 的截图里，Orca 左侧是 Bot/会话列表，中间并排打开多个 “Eng - Agent Integration” 会话，其中一个显示 Community #42092 的 PR 内容、CI 检查结果和待回答的问题，右侧是另一个会话的详情（画面）。</li>
-          </ul>
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="功能流水线：设计、实现、评审、提交 PR 前 Council、人评审，不合格打回 Bot">
+                <p class="dg-title">图 6　流程图：一个功能从设计到人评审</p>
+                <div class="dg-flow">
+                  <div class="dg-step warn"><span class="dg-num">1</span><strong>设计</strong><small>用最强的模型；很难的设计用两个强模型 Council</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step"><span class="dg-num">2</span><strong>实现</strong><small>一般用 Opus 等模型</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step"><span class="dg-num">3</span><strong>评审</strong><small>基本不用 Council，一个强模型完成大部分评审</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step warn"><span class="dg-num">4</span><strong>提交 PR 前</strong><small>回到 Council，几个不同模型同时评审</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step dark"><span class="dg-num">5</span><strong>人评审</strong><small>合格则通过；不合格打回 Bot 重新管理</small></div>
+                </div>
+                <div class="dg-legend">
+                  <span><i class="warn"></i>会用 Council 的环节（设计难、品味相关、最后关口）</span>
+                  <span><i></i>单个模型即可的环节</span>
+                  <span><i class="dark"></i>人</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 6　模型变强后，Council 从“每一步都用”收缩到“难设计和最后提交前”两个关口，这是 agent 数量下降的原因之一。</figcaption>
+          </figure>
 
-          <h3>4.4 AI 活动中心</h3>
-          <ul>
-            <li>她介绍了一个“AI 活动中心”（activity center），像消息收件箱一样，每个 AI 的进展和需要人处理的事项都在这里，可以一个接一个地看下一个（口述，约 0:24:40–0:25:13）。她说这是她自己的真实未读信息，当天已经扫了一轮但还没扫完；她还有企业用户沟通和会议，所以清理速度不如团队其他人（口述，约 0:25:13–0:26:15）。</li>
-            <li>被问到活动中心和 Claude Code 的小圆点有什么区别时，她说每一件事都在这里被跟踪，不会丢失；主持人把它类比为 Codex 内部用 Linear 做项目管理。她说用上活动中心后，团队用 Linear 少了很多；现在更多直接在 Slack 里发消息，有 Bot 通过 webhook 监听并马上接手，团队可以在 team bot 里观察进展（口述，约 0:29:57–0:31:18）。</li>
-            <li>主持人把 Orca 分成两代：第一代以 session 为主，优势是跨 harness；第二代以 Bot 为主，优势是主动性和常驻，加上 Slack 协作和项目管理。梁津晶表示认同（口述，约 0:31:20–0:31:42）。</li>
-          </ul>
+          <h3>6.4 Bot 管 Worker 的时序</h3>
+          <p><span class="src-tag live">直播</span>她举了一个例子：她觉得某个功能不够明显，让 AI 做好效果图，她直接评审；AI 问要不要直接实现，她发现缺少某个方案，就把活打回去了（约 0:23:54–0:24:36）。下面的时序图把直播中描述的“Bot 派 Worker → 汇总 → 需要人 → 人评审 → 打回”串成一次完整交互。</p>
 
-          <h3>4.5 随处开工：GitHub、Slack、手机、语音</h3>
-          <p>她总结工作方式时说：用 Bot，比较集中的活也会用 workspace 和 Worktree；工作可以从各个地方触发，比如经常在 Slack 里 @ 一个 Bot 它就开始干活，有时也用语音。她举了一个英文语音指令的例子，大意是“给我一个 HTML 文件，解释整个 PR 发生了什么，要有很清楚的可视化指示，展示整体设计和用户会看到什么”（口述，约 1:21:02–1:22:00）。</p>
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="时序图：人向 Bot 提需求，Bot 派 Worker，Worker 交回结果，Bot 汇总并送入活动中心，人评审，不合格打回">
+                <p class="dg-title">图 7　时序图：人、Bot、Worker 与活动中心</p>
+                <div class="dg-seq" style="--cols:4">
+                  <div class="dg-lifelines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="dg-seq-head human">人</div>
+                  <div class="dg-seq-head">Bot</div>
+                  <div class="dg-seq-head">Worker</div>
+                  <div class="dg-seq-head">活动中心</div>
 
-          <h3>4.6 评审 AI 的产出</h3>
-          <ul>
-            <li>三种评审：在活动中心里评审；让 AI 自己评审；以及团队一起评审（画面提纲第 3 部分；口述，约 1:22:05）。</li>
-            <li>UI 评审：他们有团队共享的、带界面的评审技能（review skill）。比如她给 AI 一个提示：大家说 UI 不够精致，请看某个区域（比如 Bots 界面），想办法让它更精致；AI 会汇总结果，她可以直接在上面标注决定，直观看到是不是更好。团队开会时也会一起过 AI 提出的方案，不好的直接跳过（口述，约 1:22:28–1:23:51）。画面约 1:20 出现一个标题为 “Add a bot, group, template, link or import” 的界面（画面）。</li>
-            <li>她认为人是偏视觉的，前端可以用这种 UI 评审方式，后端可以评审架构图等（口述，约 1:23:51–1:24:16）。</li>
-          </ul>
-        </section>
+                  <div class="dg-msg" style="--a:1;--span:2"><span class="dg-msg-text"><b>1</b>提需求（对话 / Slack @Bot / 语音）</span><div class="dg-line"></div></div>
+                  <div class="dg-self" style="--a:2"><b>2</b>Bot 掌控全局，拆分工作</div>
+                  <div class="dg-msg" style="--a:2;--span:2"><span class="dg-msg-text"><b>3</b>派给下面的 Worker（各自的 Worktree）</span><div class="dg-line"></div></div>
+                  <div class="dg-msg" style="--a:2;--span:2"><span class="dg-msg-text"><b>4</b>Worker 完成，交回结果</span><div class="dg-line rev dashed"></div></div>
+                  <div class="dg-self" style="--a:2"><b>5</b>Bot 自己做汇总，按指令整理成易读形式（如 HTML 改前/改后对比）</div>
+                  <div class="dg-msg" style="--a:2;--span:3"><span class="dg-msg-text"><b>6</b>需要人时，汇总到活动中心</span><div class="dg-line"></div></div>
+                  <div class="dg-msg" style="--a:1;--span:4"><span class="dg-msg-text"><b>7</b>人在活动中心里一个接一个地看、评审</span><div class="dg-line rev"></div></div>
+                  <div class="dg-note">分支：合格 → 继续推进或合并；不合格 → 走第 8 步</div>
+                  <div class="dg-msg" style="--a:1;--span:2"><span class="dg-msg-text"><b>8</b>不合格：打回（如“缺少某个方案”）</span><div class="dg-line"></div></div>
+                  <div class="dg-self" style="--a:2"><b>9</b>Bot 接过去，重新管理 Worker，回到第 3 步</div>
+                </div>
+                <div class="dg-legend">
+                  <span>实线：请求或交付</span>
+                  <span>虚线：返回结果</span>
+                  <span>黄色条：判断分支</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 7　人只在第 1 步和第 7、8 步出现，中间的派活、等待和汇总都由 Bot 承担。这就是“降低人和 Bot 之间沟通成本”的具体含义。</figcaption>
+          </figure>
 
-        <section id="s5">
-          <h2>5. 高手怎么用：梁津晶的一天</h2>
-          <p><strong>团队与节奏。</strong> 团队最近刚招了一个人，从四人变成五人。早上 10 点开站会，她笑称“我们 996”，前一天晚上工作到 2 点（口述，约 0:48:05–0:48:55）。</p>
-          <p><strong>早上：team triage Bot 排优先级。</strong> 有一个叫 team triage 的 Bot，每天早上站会前会汇总反馈：用 Grok 监听 Twitter/X 上的反馈，加上 GitHub issue、Slack 里组员互相反馈的 bug，然后排序，标出哪些是 P0、必须在下一次发布前解决，站会先讨论当天的 P0。她举例，Antigravity 刚火起来时，每天的 P0 就是怎么更好地支持 Antigravity（口述，约 0:49:25–0:50:31）。P0 由这个团队 Bot 给出，但她会和它反复沟通；一开始它的优先级定得很差，会把几个月前加的、几乎没用的功能列为当天 P0，盖住真正的 Antigravity 问题，经过全组不断反馈后才沉淀出对业务场景的理解（口述，约 0:50:35–0:52:52）。P0 之外，每天大约有几百个 P1、另外几百个 P2（口述，约 0:52:53）。</p>
-          <p>画面：约 0:52 的截图是 Slack 中 “team-triage-bot” 发出的 “Daily Feedback Triage — 2026-12-18”，写着 “P0 6 problems (6 open Urgent tickets)”，并按负责人列出问题，例如 Linux 上 Antigravity 显示未登录、Codex 登录报错、macOS 主进程卡死、Windows 主线程卡住、Orca 网页终端面板空白等（画面）。</p>
-          <p><strong>白天：小问题随手丢给 Bot，结构性问题深度介入。</strong> 她说每天做的事很不一样。随手看到的小问题，马上丢给 Bot 去做；如果是 Orca 本身结构性的大改动，还是会做很深的人工介入。比如移动端分区混乱的问题，她把手机连上，在手机上给 AI 口头反馈（口述，约 0:56:09–0:57:13）。如果一段时间大家反馈 GitHub PR 积压，当天就变成一起清 PR，她会开很多 Bot 或很多并行的 Worktree，让它们用同样的方式给出 PR 的改前/改后对比，供她评审（口述，约 0:57:13–0:57:38）。</p>
-          <p><strong>发布：release manager Bot 定时巡检。</strong> 站会第二个讨论的是当天的发布计划。团队成员轮流当发布负责人，另外有一个 Bot 充当团队的 release manager：每小时对这一小时合入的 PR 做一次详细扫描，包括跑测试和非常细致的代码评审，标准与合并前的代码评审一样，但因为每个人用 AI 的方式不同，需要一个全组统一的标准。它会检查是否导致移动端和电脑端不兼容、是否影响 Claude 或 Codex 的兼容性。发现阻塞发布的问题，就通知对应的人；团队每个人都有一个 Linear 监听器，也是一个 Orca Bot，比如她的 Jeff Dean Bot 会收到告警“你这个 PR 不行，赶紧修”，然后马上开始修复。这样到要发布时，可以随时从一个健康的分支切出发布版本（口述，约 0:58:08–1:01:18）。</p>
-          <p><strong>盯进度：给 Bot 设定时。</strong> 对于今天必须进入发布的事项，她经常让 Bot 去盯，比如“设一个定时，一小时后 ping 一下这个人、ping 一下你自己或者 ping 一下我”。不紧急的 issue 可以让 Bot 自由推进，真正紧急的才需要盯（口述，约 1:01:21–1:02:00）。</p>
-          <p><strong>设计原则：把体力活从人脑里移走。</strong> 鸭哥总结出两个手段：一是定时巡检，以前要人记得去催，现在由 Bot 每小时自动做；二是 agent 之间、Bot 之间可以直接沟通，比如 release Bot 发现问题可以直接告诉她的 Bot，不用先经过她再转告 Bot。这样很多体力活从脑子里移出去，人只做最后审批（口述，约 1:02:35–1:03:22）。梁津晶同意，并说这和带团队一样：用人不疑，开始用 AI 或 Bot 就要学会完全信任它；如果有理由不能信任，就找到那个理由并解决掉，然后再信任它（口述，约 1:03:27–1:03:49）。</p>
-          <p><strong>Bot 的 soul。</strong> 观众想看她 Bot 的 soul。她展示了一个负责 UI/UX 设计的 Bot，说自己这是第一次看它的 soul 文件，平时都是在对话里、以及它每天“dream”时和它交互。她说大家反馈 Orca 的 UI/UX 以前不够好，那时还没有这个 Bot，它是最近才有的（口述，约 1:16:10–1:16:53）。画面约 1:06 打开了一个名为 “UX Designer” 的文件，开头写着它负责设计 Orca 的 UI 并评审用户可见的工程改动，包括它自己的设计；规则包括：先读设计规范再设计或评审；每个方案给出几种变体（通常 3 到 4 个，含现状）供她选择；不要只给一个方案（画面，具体文件名是否就是 soul.md 待核实）。</p>
-          <p><strong>多方案原则。</strong> 她说自己一般不相信 AI 只提出一种方案：不管是 UI/UX 还是后端，都必须给出几种方案，并说明为什么最后选了这个；否则她没有信心它做了全面的搜集。她说这是她个人绝对不让步的事情，对人和对组员也一样（口述，约 1:16:53–1:17:52）。</p>
-        </section>
-
-        <section id="s6">
-          <h2>6. 成本和资源</h2>
-          <p>这是她提纲的最后一部分：“让 AI 这么狂奔，token 和机器怎么解决”。</p>
-          <ul>
-            <li><strong>多个订阅。</strong> token 方面，他们有多种不同的订阅，具体多少个她没有说，只说在允许的情况下尽量多。她说如果有足够多的订阅，相当于每月至少几万美元的 API 成本，这可能是最大的杠杆之一（口述，约 1:24:16–1:25:06）。</li>
-            <li><strong>订阅自动切换。</strong> Orca 有自动切换：一个订阅用完会切到另一个，也可以在不同订阅之间切换，比如 Codex 用完了切换到别的。她说在有自动切换之前，她的 Bot 基本上每一两个小时就会停一次，要她手动切换再让它继续；现在它能一直自己跑（口述，约 1:25:08–1:25:45）。</li>
-            <li><strong>多台机器分担负载。</strong> Bot 跑得多时，尤其是要起脚本服务或 Docker 服务，会让整台机器变慢。她把几台机器连在一起，社区有人做了插件，可以看到各台远程机器的实时资源情况。她让 AI 监测机器的 CPU 和内存，因为每个 Orca Bot 的 Worker 可以跑在任意一台相连的机器上，就让 Bot 把 Worker 派到内存和 CPU 空闲的机器上（口述，约 1:25:45–1:26:37）。</li>
-            <li><strong>远程云主机。</strong> 新建主机/工作树时，不仅可以添加远程电脑，也可以添加远程虚拟机；云服务商写了和 Orca 衔接的配置，有它们的账号后，每个 Worktree 可以跑在不同的云机器上，用完后云机器可以自动关闭。她说这是比较高阶的用法，不少企业用户这样用（口述，约 1:30:17–1:31:33）。</li>
-            <li><strong>优化项目本身，避免浪费。</strong> 即使 token 和机器够多，项目代码也要优化。AI 特别喜欢加测试，即使告诉它不要加也会加；有评测显示大部分测试其实没有作用，所以他们有一个 Bot，功能不是加测试而是删测试。他们还把 lint 换成了 oxlint，减轻对机器内存的压力（口述，约 1:27:07–1:28:09）。她也提到有人分享过定期检查项目里是否有多余的说明文件、不需要的脚本的提示词（口述，约 1:28:14–1:28:30）。主持人补充了自己的经历：一次项目总共花了不到 200 美元，其中 100 多美元是一次测试花掉的（口述，约 1:28:53–1:29:06）。</li>
-            <li><strong>她推荐的功能。</strong> 被问到新用户可能不知道的重要功能时，她提到：插件商店里的主题和语言；账号管理和切换，她说“有它之后，你有一种实现了 AI 自由的错觉”；Orca 的 artifacts，可以把 HTML 通过链接分享给没有 Claude 账号的同事；内置浏览器可以加载自己的 Chrome 插件，做 UI 设计时可以直接抓取本地或远程网页的元素交给 AI，还能在上面画图；以及视频标注，可以在视频的每一帧上标注要求再发给 AI（口述，约 1:29:42–1:33:56）。</li>
-            <li><strong>商业化。</strong> 被问到开源路线未来怎么盈利时，她说：第一是企业版授权，企业在合规和管理上要求更高，比如要管理每个人用哪些 agent harness、移动端要通过企业设备管理开通；第二是计划上线 Orca Cloud，把多家云虚拟机集成起来，但这是可选的。她说无论如何开源都不会改变，大部分功能来自开源贡献者的点子（口述，约 2:08:45–2:12:42）。</li>
-          </ul>
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>Orca 文档把编排（Orchestration）描述为结构化的多智能体层，包含 Run（命名空间和协调者收件箱）、Task、Dispatch、受监督的 Worker、消息和决策关卡（decision gate，即协调者提出、在解决前阻塞任务的问题）；Worker 还可以再启动辅助 Worker，默认嵌套深度为 4。文档注明编排目前是实验功能。这说明 Orca 在底层提供了协调者与 Worker 之间的任务、消息机制，但直播没有说明 Bot 内部是否直接使用这套机制。<a href="https://orca.dev/docs/cli/orchestration" rel="noopener noreferrer" target="_blank">Orca 文档：Orchestration</a></p>
+          </div>
         </section>
 
         <section id="s7">
-          <h2>7. 给新手的建议</h2>
-          <p>直播里没有单独的新手教学环节。主持人一开始希望先演示“第一次使用 Orca 的人怎么用”，但后来从解释 400 个 agent 开始，新手体验没有被单独演示。下面几条来自直播中和上手有关的讨论：</p>
-          <ul>
-            <li><strong>不必一开始就学 Worktree。</strong> 有嘉宾说，自己 90% 的时间在用对话式工具，不了解 Worktree，要先学习才能判断是不是用错了。梁津晶说，现在很多人说已经很久没看过 Worktree 了，她自己某些天也会把 Worktree 那部分折叠起来；Bot、Worktree、Thread 三种方式可以自由选择（口述，约 1:06:18–1:07:18）。</li>
-            <li><strong>教程不够是已知问题。</strong> 观众抱怨教程做得不好。她认为最好是产品本身足够简单直白，以至于不需要教程；团队精力有限时，大约 90% 放在让产品更好用，剩下 10% 去分享社区里写得好的教程，并承认中文社区有很多好教程值得整理（口述，约 0:53:05–0:55:09）。</li>
-            <li><strong>新用户上手被承认做得不好。</strong> 鸭哥说自己花了很长时间调研才大致理解 Orca，希望有直观的方式告诉他：什么情况下好用、能怎样提升效率、和竞品的差异在哪里。梁津晶认同，说因为一直优先服务已有用户，新用户上手被耽搁了很久，希望尽快把新用户上手做简单（口述，约 1:52:51–1:55:53）。</li>
-            <li><strong>先有足够多的事要做。</strong> 主持人补充：大多数人没有那么多事要做，拿着 AI 不知道干什么；想提高生产力 100 倍，前提是先有 100 个要处理的输入。生产力工具不能无中生有地帮你造出需求。如果你本来就忙不过来，Orca 能帮你解决很多小摩擦；如果每天打开 Codex 不知道干什么，就要先解决前面这一步（口述，约 1:48:34–1:49:40）。</li>
-          </ul>
+          <h2>7. 开发视图：工作怎样分区</h2>
+          <h3>7.1 从 Worktree 为主到 Bot 为主</h3>
+          <p><span class="src-tag live">直播</span>鸭哥指出一个看似矛盾的地方：一方面 Orca 想降低人和 Bot 的沟通成本，让人只看 Bot 汇总后的高层结果；另一方面又把 Worktree 这种底层细节放在界面显眼处。梁津晶解释，Orca 最早的版本完全基于 Worktree，因为那是当时并行跑 AI 最好的方式；Bot 是大约一个月前才加的功能（约 1:04–1:05）。她还说，他们正处于从 Worktree 向 Bot 过渡的阶段（约 1:41–1:42）。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="开发视图：左边以 Worktree 为并行单位，右边以 Bot 管理 Worker 和 Worktree；下方是项目、插件和工程优化">
+                <p class="dg-title">图 8　开发视图：并行的基本单位从 Worktree 过渡到 Bot</p>
+                <div class="dg-stack">
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>早期</strong><span>Worktree 为主</span></div>
+                    <div class="dg-lane-body cols-3">
+                      <div class="dg-box dg-center"><strong>Worktree A</strong><small>功能 / PR 1 + 开发服务器</small></div>
+                      <div class="dg-box dg-center"><strong>Worktree B</strong><small>功能 / PR 2 + 开发服务器</small></div>
+                      <div class="dg-box dg-center"><strong>Worktree …</strong><small>同时评审 20–100 个 PR</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between">人直接面对每个 Worktree，自己管理它的生命周期　→　加入 Bot（约一个月前）</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>现在</strong><span>Bot 为主</span></div>
+                    <div class="dg-lane-body cols-2">
+                      <div class="dg-box dg-accent"><strong>Bot：Eng - Jeff Dean</strong><small>长期存在，管理下面的 Worker</small>
+                        <div class="dg-chip">Worker → Worktree</div>
+                        <div class="dg-chip">Worker → Worktree</div>
+                      </div>
+                      <div class="dg-box"><strong>集中性任务仍用 Worktree</strong><small>比如清一批积压 PR 时开很多并行 Worktree，做完就删</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between both">三种层级可分别显示或隐藏</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>扩展与工程</strong><span>围绕项目</span></div>
+                    <div class="dg-lane-body cols-3">
+                      <div class="dg-box dg-center"><strong>社区插件</strong><small>Excalidraw、电子表格、文档、视频等，审核后上线</small></div>
+                      <div class="dg-box dg-center"><strong>删测试的 Bot</strong><small>AI 爱加测试，专门有 Bot 负责删</small></div>
+                      <div class="dg-box dg-center"><strong>oxlint</strong><small>替换原来的 lint，减轻内存压力</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 8　Worktree 解决的是“多个任务互不干扰”，Bot 解决的是“谁来替人管理这些任务”。两者叠加，而不是后者取代前者。</figcaption>
+          </figure>
+
+          <h3>7.2 为什么 Worktree 仍然重要</h3>
+          <p><span class="src-tag live">直播</span>她说，同时推进很多功能，比如同时评审 20 到 100 个 PR、每个 PR 跑一个开发服务器来验证，没有 Worktree 就做不到。对一个要把 GitHub、Jira 或工单清空的工程师来说，高效地把这些变成 PR，就是一种 100x 的方式；但如果工作偏设计，可能一天就专注做一件事（约 1:40–1:43）。</p>
+          <p><span class="src-tag live">直播</span>她也提到，很多人说已经很久没看过 Worktree 了，她自己某些天也会把 Worktree 那部分折叠起来；Bot、Worktree、Thread 三种方式可以自由选择（约 1:06）。</p>
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>Orca 文档把一个 Worktree 的生命周期概括为：创建（任务名、起始分支，可关联 GitHub / Linear / Jira / GitLab）→ 工作（智能体终端、编辑器、浏览器都限定在这个 Worktree 内）→ 评审（对比起始分支的 diff）→ 交付（提交、推送、开 PR、等检查）→ 归档或删除。<a href="https://orca.dev/docs/model/worktrees" rel="noopener noreferrer" target="_blank">Orca 文档：Worktrees</a></p>
+          </div>
         </section>
 
         <section id="s8">
-          <h2>8. 值得记住的判断</h2>
+          <h2>8. 物理（部署）视图：多订阅与多机器</h2>
+          <p><span class="src-tag live">直播</span>提纲最后一部分是“让 AI 这么狂奔，token 和机器怎么解决”。</p>
           <ul>
-            <li><strong>100x 首先是做正确的决定。</strong> 被问到什么是 100x builder，她说第一个要素是做正确的决定：资源总是有限的，比如同样有几个不同 AI 服务商的订阅，怎么最大化回报（口述，约 0:46:38–0:47:19）。</li>
-            <li><strong>agent 数量不是越多越好。</strong> 从 9 月的约 400 个降到 12 月的约 100 个，她归因于模型变强，多数任务不再需要每步都跑 Council（口述，约 0:15:08–0:17:08）。</li>
-            <li><strong>瓶颈常在验收。</strong> 鸭哥认为瓶颈不在开发而在验收，质疑为什么不把验证做好。梁津晶说，让 AI 本身做得更好应该是模型实验室的事；他们之前做另一家公司时花一两年调提示词甚至微调模型，结果下一个模型一出来就更好了，所以做 Orca 时刻意选择了看起来很小、很机械的细节（口述，约 1:43:29–1:45:25）。主持人总结，Orca 的设计哲学非常实用主义：三个 Cursor 窗口卡死、十个会话管不过来，就把它们放进一个窗口（口述，约 1:45:55–1:48:28）。</li>
-            <li><strong>验证没有通用方案。</strong> 她补充，Orca 其实已经提供了底层编排工具，用户可以用不同 harness 写自己的评测流程；不做统一评测，是因为每个团队的业务需求和技术流程不一样，用户遍布各行各业（口述，约 1:49:44–1:51:27）。</li>
-            <li><strong>未来仍然需要很多人。</strong> 被问到未来公司应该几个人时，她说未来还是人越多越好：AI 能替代繁琐的事，但需要很多人给其他人和 AI 指明方向；大家都在同一条传送带上越跑越快，对每个人的期待也会变高（口述，约 1:12:50–1:14:53）。</li>
-            <li><strong>难用也可能说明有产品市场契合。</strong> 主持人认为，产品特别难用但大家还求着用，是早期有产品市场契合的特征，难用反而让他对 Orca 更有信心（口述，约 1:55:58–1:56:38）。</li>
-            <li><strong>招聘看“能当 CEO 的人”。</strong> 她说硅谷小公司现在流行试用（trial）：在 GitHub、X 等渠道找人，聊得来就试两周；现在要找的每个人都应该能独当一面，比如做营销就要把追踪、广告转化、创意到实现整套自己做好，并能主动去外面找点子（口述，约 2:06:18–2:08:27）。</li>
-            <li><strong>明年的方向。</strong> 她观察到 Anthropic 和 OpenAI 的方向在分化，Anthropic 近期更偏向生物医药；她认为小公司或 builder 明年的机会更偏向软硬件结合，如果 AI 的成本和延迟降下来，可穿戴等新形态会更多（口述，约 1:57:56–2:05:47）。</li>
+            <li><strong>多个订阅。</strong> 他们有多种不同的订阅，具体多少个她没有说，只说在允许的情况下尽量多。她说如果有足够多的订阅，相当于每月至少几万美元的 API 成本，这可能是最大的杠杆之一（约 1:24:16–1:25:06）。</li>
+            <li><strong>订阅自动切换。</strong> 一个订阅用完会切到另一个，也可以在不同订阅之间切换，比如 Codex 用完了切换到别的。在有自动切换之前，她的 Bot 基本上每一两个小时就会停一次，要她手动切换再让它继续；现在它能一直自己跑（约 1:25:08–1:25:45）。</li>
+            <li><strong>多台机器分担负载。</strong> Bot 跑得多时，尤其是要起脚本服务或 Docker 服务，会让整台机器变慢。她把几台机器连在一起，社区有人做了插件，可以看到各台远程机器的实时资源情况。她让 AI 监测机器的 CPU 和内存，因为每个 Orca Bot 的 Worker 可以跑在任意一台相连的机器上，就让 Bot 把 Worker 派到内存和 CPU 空闲的机器上（约 1:25:45–1:26:37）。</li>
+            <li><strong>远程云主机。</strong> 新建主机或工作树时，不仅可以添加远程电脑，也可以添加远程虚拟机；云服务商写了和 Orca 衔接的配置，有它们的账号后，每个 Worktree 可以跑在不同的云机器上，用完后云机器可以自动关闭。她说这是比较高阶的用法，不少企业用户这样用（约 1:30:17–1:31:33）。</li>
+            <li><strong>优化项目本身。</strong> 即使 token 和机器够多，项目代码也要优化。AI 特别喜欢加测试，有评测显示大部分测试其实没有作用，所以他们有一个 Bot，功能不是加测试而是删测试。他们还把 lint 换成了 oxlint，减轻对机器内存的压力（约 1:27:07–1:28:09）。</li>
+          </ul>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="部署视图：上方是订阅池及自动切换，中间是 Bot 按负载派发 Worker，下方是本机、相连的远程机器和按 Worktree 分配的云虚拟机">
+                <p class="dg-title">图 9　物理（部署）视图：订阅池 + 机器池</p>
+                <div class="dg-stack">
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>订阅池</strong><span>token</span></div>
+                    <div class="dg-lane-body cols-3">
+                      <div class="dg-box dg-center">订阅 A<small>如 Codex</small></div>
+                      <div class="dg-box dg-center">订阅 B<small>如 Claude</small></div>
+                      <div class="dg-box dg-center">其他订阅<small>数量未说明</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between">一个订阅用完 → 自动切到另一个订阅，或切到别的工具；Bot 不再每一两个小时停一次</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>调度</strong><span>按负载</span></div>
+                    <div class="dg-lane-body">
+                      <div class="dg-box dg-accent dg-center"><strong>Bot 监测各台机器的 CPU 和内存</strong><small>把 Worker 派到内存和 CPU 空闲的机器上</small></div>
+                    </div>
+                  </div>
+                  <div class="dg-between">Worker 可跑在任意一台相连的机器上</div>
+                  <div class="dg-hosts">
+                    <div class="dg-host"><strong>本机（Orca 界面）</strong><span class="dg-chip">Bot 与部分 Worker</span><span class="dg-chip warn">Bot 多、起脚本或 Docker 服务时会变慢</span></div>
+                    <div class="dg-host"><strong>相连的远程机器</strong><span class="dg-chip">Worker / Worktree</span><span class="dg-chip">社区插件显示实时资源</span></div>
+                    <div class="dg-host"><strong>另一台相连机器</strong><span class="dg-chip">Worker / Worktree</span></div>
+                    <div class="dg-host dashed"><strong>远程云虚拟机</strong><span class="dg-chip">每个 Worktree 一台</span><span class="dg-chip">用完自动关闭</span><span class="dg-chip">高阶用法，不少企业用户在用</span></div>
+                  </div>
+                </div>
+                <div class="dg-legend">
+                  <span><i class="accent"></i>Bot 的调度职责</span>
+                  <span><i class="warn"></i>瓶颈</span>
+                  <span>虚线框：按需创建的云机器</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 9　资源分成两类来扩展：订阅解决“token 不够、会中断”，机器解决“算力不够、会变慢”。机器之间怎样连接、插件怎样读取资源，直播没有展开。</figcaption>
+          </figure>
+
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>文档列出 Orca 的四种运行方式：本机桌面；通过 SSH 连接的远程主机；远程 Orca Server（一台一直开着的、运行 Orca 的机器）；以及按工作区创建的云虚拟机。云虚拟机由用户自带云服务商，Orca 执行配置里的创建、挂起、恢复、销毁脚本；文档也说明 Orca 不提供托管的 VPS。<a href="https://orca.dev/docs/ways-to-run" rel="noopener noreferrer" target="_blank">Orca 文档：Ways to run Orca</a></p>
+            <p><span class="src-tag pub">公开资料</span>关于账号切换，文档说可以添加多个 Codex 或 Claude Code 账号并一键切换；打开“Switch accounts automatically”后，当某个账号确认达到用量上限时，Orca 可以在当前回合结束后，把符合条件的 Codex 终端和 Worker 重启到下一个保存的账号。文档同时说明 Orca 不会把多个账号的额度合并。<a href="https://orca.dev/docs/agents/codex-hot-swap" rel="noopener noreferrer" target="_blank">Orca 文档：Hot-swap Codex accounts</a>。另外，Orca 会在状态栏显示多家智能体的用量和重置时间。<a href="https://orca.dev/docs/agents/usage-tracking" rel="noopener noreferrer" target="_blank">Orca 文档：Usage &amp; rate-limit tracking</a></p>
+          </div>
+        </section>
+
+        <section id="s9">
+          <h2>9. 场景视图：一天的工作流</h2>
+          <p><span class="src-tag live">直播</span>团队最近刚招了一个人，从四人变成五人。早上 10 点开站会，她笑称“我们 996”，前一天晚上工作到 2 点（约 0:48）。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="一天的时间线：站会前、站会、白天、每小时、随时，分别列出 Bot 做什么、人做什么">
+                <p class="dg-title">图 10　场景视图：Orca 团队的一天</p>
+                <div class="dg-day">
+                  <div class="dg-day-row">
+                    <div></div>
+                    <div class="dg-day-head">Bot 做什么</div>
+                    <div class="dg-day-head">人做什么</div>
+                  </div>
+                  <div class="dg-day-row">
+                    <div class="dg-day-time">站会前</div>
+                    <div class="dg-box dg-accent"><strong>team triage Bot</strong>用 Grok 监听 X 上的反馈，加上 GitHub issue、Slack 里的 bug 反馈，排序并标出 P0</div>
+                    <div class="dg-box">和 Bot 反复沟通优先级；Bot 早期定得很差，靠全组反馈才沉淀出业务理解</div>
+                  </div>
+                  <div class="dg-day-row">
+                    <div class="dg-day-time">10:00 站会</div>
+                    <div class="dg-box dg-accent">提供当天 P0 清单；Slack 中的日报示例：“P0 6 problems”</div>
+                    <div class="dg-box">先讨论当天 P0；再讨论当天发布计划，以及今天必须进入发布的事项</div>
+                  </div>
+                  <div class="dg-day-row">
+                    <div class="dg-day-time">白天</div>
+                    <div class="dg-box dg-accent">接手随手丢来的小问题；清 PR 时多个 Bot 或并行 Worktree 给出改前/改后对比</div>
+                    <div class="dg-box">小问题丢给 Bot；结构性大改动深度介入，如连上手机口头反馈移动端问题</div>
+                  </div>
+                  <div class="dg-day-row">
+                    <div class="dg-day-time">每小时</div>
+                    <div class="dg-box dg-accent"><strong>release manager Bot</strong>扫描这一小时合入的 PR：跑测试、详细代码评审；发现问题通知对应的人的 Bot</div>
+                    <div class="dg-box">团队成员轮流当发布负责人；Bot 负责全组统一的检查标准</div>
+                  </div>
+                  <div class="dg-day-row">
+                    <div class="dg-day-time">随时</div>
+                    <div class="dg-box dg-accent">Slack 里被 @ 就开始干活；监听 Slack 消息并接手；按定时去“ping”人或自己</div>
+                    <div class="dg-box">在活动中心里逐条评审；给紧急事项设定时跟进；团队一起过 UI 方案</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 10　把一天按时间排开，可以看到 Bot 承担的多是定时、汇总、巡检这类重复工作，人集中在定优先级、评审和结构性改动上。</figcaption>
+          </figure>
+
+          <h3>9.1 早上：team triage Bot 排优先级</h3>
+          <p><span class="src-tag live">直播</span>team triage Bot 每天早上站会前汇总反馈并排序，标出哪些是 P0、必须在下一次发布前解决。她举例，Antigravity 刚火起来时，每天的 P0 就是怎么更好地支持 Antigravity（约 0:49–0:50）。P0 由这个团队 Bot 给出，但她会和它反复沟通；一开始它会把几个月前加的、几乎没用的功能列为当天 P0，盖住真正的问题，经过全组不断反馈后才沉淀出对业务场景的理解（约 0:50–0:52）。P0 之外，每天大约有几百个 P1、另外几百个 P2。</p>
+          <p><span class="src-tag live">直播</span>画面约 0:52 是 Slack 中 “team-triage-bot” 发出的 “Daily Feedback Triage — 2026-12-18”，写着 “P0 6 problems (6 open Urgent tickets)”，并按负责人列出问题，例如 Linux 上 Antigravity 显示未登录、Codex 登录报错、macOS 主进程卡死等。</p>
+
+          <h3>9.2 白天：小问题随手丢给 Bot</h3>
+          <p><span class="src-tag live">直播</span>她说每天做的事很不一样。随手看到的小问题，马上丢给 Bot 去做；如果是 Orca 本身结构性的大改动，还是会做很深的人工介入，比如移动端分区混乱的问题，她把手机连上，在手机上给 AI 口头反馈（约 0:56–0:57）。如果一段时间大家反馈 GitHub PR 积压，当天就变成一起清 PR，她会开很多 Bot 或很多并行的 Worktree，让它们用同样的方式给出 PR 的改前/改后对比，供她评审。</p>
+
+          <h3>9.3 发布：release manager Bot 定时巡检</h3>
+          <p><span class="src-tag live">直播</span>站会第二个讨论的是当天的发布计划。团队成员轮流当发布负责人，另外有一个 Bot 充当团队的 release manager：每小时对这一小时合入的 PR 做一次详细扫描，包括跑测试和非常细致的代码评审。它的标准和合并前的代码评审一样，但因为每个人用 AI 的方式不同，需要一个全组统一的标准。它会检查是否导致移动端和电脑端不兼容、是否影响 Claude 或 Codex 的兼容性。发现阻塞发布的问题，就通知对应的人；团队每个人都有一个 Linear 监听器，也是一个 Orca Bot，比如她的 Jeff Dean Bot 会收到告警“你这个 PR 不行，赶紧修”，然后马上开始修复。这样到要发布时，可以随时从一个健康的分支切出发布版本（约 0:58–1:01）。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="发布巡检闭环：PR 合入，release manager Bot 每小时扫描，发现阻塞则经 Linear 通知负责人的 Bot，负责人的 Bot 修复，保持分支健康">
+                <p class="dg-title">图 11　流程图：发布巡检闭环</p>
+                <div class="dg-flow">
+                  <div class="dg-step"><span class="dg-num">1</span><strong>PR 合入</strong><small>团队成员这一小时合入的 PR</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step accent"><span class="dg-num">2</span><strong>每小时扫描</strong><small>release manager Bot：跑测试 + 详细代码评审，全组统一标准</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step warn"><span class="dg-num">3</span><strong>是否阻塞发布？</strong><small>移动端/电脑端兼容、Claude 或 Codex 兼容等</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step accent"><span class="dg-num">4</span><strong>通知负责人的 Bot</strong><small>经 Linear 监听 Bot，如 Jeff Dean 收到“你这个 PR 不行，赶紧修”</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step accent"><span class="dg-num">5</span><strong>Bot 马上修复</strong><small>不必先经过人再转告</small></div>
+                  <div class="dg-arrow"></div>
+                  <div class="dg-step dark"><span class="dg-num">6</span><strong>分支保持健康</strong><small>要发布时随时从健康分支切出版本</small></div>
+                </div>
+                <div class="dg-legend"><span>第 3 步没有阻塞时，直接进入第 6 步，等待下一个小时</span></div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 11　巡检、通知、修复都在 Bot 之间完成，人只在需要决定时介入。</figcaption>
+          </figure>
+
+          <h3>9.4 盯进度与设计原则</h3>
+          <p><span class="src-tag live">直播</span>对于今天必须进入发布的事项，她经常让 Bot 去盯，比如“设一个定时，一小时后 ping 一下这个人、ping 一下你自己或者 ping 一下我”。不紧急的 issue 可以让 Bot 自由推进，真正紧急的才需要盯（约 1:01–1:02）。</p>
+          <p><span class="src-tag live">直播</span>鸭哥总结出两个手段：一是定时巡检，以前要人记得去催，现在由 Bot 每小时自动做；二是 Bot 之间可以直接沟通，比如 release Bot 发现问题可以直接告诉她的 Bot，不用先经过她再转告。这样很多体力活从脑子里移出去，人只做最后审批（约 1:02:35–1:03:22）。梁津晶同意，并说这和带团队一样：开始用 AI 或 Bot 就要学会信任它；如果有理由不能信任，就找到那个理由并解决掉，然后再信任它。</p>
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>文档说可以在对话里让 Bot 按计划做事（如“每个工作日 9 点”）或在某事发生时做事（如“acme/web 有 PR 打开时”），计划可以是每小时、每天、工作日、每周、cron 或 RRULE。Bot 分组里可以包含本机和已配对电脑上的 Bot，在分组里提及远程 Bot 就能把问题发到它所在的电脑。<a href="https://orca.dev/docs/bots" rel="noopener noreferrer" target="_blank">Orca 文档：Bots quickstart</a> · <a href="https://orca.dev/docs/cli/automations" rel="noopener noreferrer" target="_blank">Orca 文档：Scheduled automations</a></p>
+          </div>
+        </section>
+
+        <section id="s10">
+          <h2>10. 评审与活动中心</h2>
+          <h3>10.1 AI 活动中心</h3>
+          <p><span class="src-tag live">直播</span>她介绍了一个“AI 活动中心”（activity center），像消息收件箱一样，每个 AI 的进展和需要人处理的事项都在这里，可以一个接一个地看下一个（约 0:24:40–0:25:13）。她说这是她自己的真实未读信息，当天已经扫了一轮但还没扫完；她还有企业用户沟通和会议，所以清理速度不如团队其他人。</p>
+          <p><span class="src-tag live">直播</span>被问到活动中心和 Claude Code 的小圆点有什么区别时，她说每一件事都在这里被跟踪，不会丢失，就像给智能体自带了一个任务管理系统；主持人把它类比为 Codex 内部用 Linear 做项目管理（约 0:30）。</p>
+          <div class="ext-box">
+            <p><span class="src-tag pub">公开资料</span>文档中有两个相关界面。一是侧边栏的 “Agents” 动态，按时间汇总所有 Worktree 中智能体完成、等待回答、新建 Worktree 等事件。二是实验性的 “Activity Center”，需要在设置的实验功能里打开：它是一个按最新排序的收件箱，汇集已完成的智能体回合、正在等你的智能体、Bot 的 “Needs you” 事项和 Bot 访问请求；仍需你输入的事项不能被清除。<a href="https://orca.dev/docs/activity" rel="noopener noreferrer" target="_blank">Orca 文档：Agents feed</a></p>
+          </div>
+
+          <h3>10.2 三种评审方式</h3>
+          <p><span class="src-tag live">直播</span>提纲第 3 部分列出三种评审：AI 自己评审、人评审、团队一起评审（约 1:22）。UI 评审方面，他们有团队共享的、带界面的评审技能（review skill）。比如她给 AI 一个提示：大家说 UI 不够精致，请看某个区域（比如 Bots 界面），想办法让它更精致；AI 会汇总结果，她可以直接在上面标注决定，直观看到是不是更好。团队开会时也会一起过 AI 提出的方案，不好的直接跳过（约 1:22:28–1:23:51）。她认为人是偏视觉的，前端可以用这种 UI 评审方式，后端可以评审架构图等。</p>
+
+          <figure class="figure">
+            <div class="figure-frame dg-frame">
+              <div class="dg" role="img" aria-label="评审链路：Worker 产出先经 AI 评审和 Council，再由 Bot 汇总成可视化结果，进入活动中心由人评审，UI 方案还可团队一起评审">
+                <p class="dg-title">图 12　流程图：评审链路</p>
+                <div class="dg-stack">
+                  <div class="dg-flow">
+                    <div class="dg-step"><span class="dg-num">1</span><strong>Worker 产出</strong><small>代码、效果图、PR</small></div>
+                    <div class="dg-arrow"></div>
+                    <div class="dg-step accent"><span class="dg-num">2</span><strong>AI 评审</strong><small>一个强模型完成大部分评审；提交 PR 前再用 Council</small></div>
+                    <div class="dg-arrow"></div>
+                    <div class="dg-step accent"><span class="dg-num">3</span><strong>Bot 汇总</strong><small>整理成易读形式，常用 HTML 改前/改后对比</small></div>
+                    <div class="dg-arrow"></div>
+                    <div class="dg-step warn"><span class="dg-num">4</span><strong>活动中心</strong><small>需要人处理的事项集中在这里</small></div>
+                    <div class="dg-arrow"></div>
+                    <div class="dg-step dark"><span class="dg-num">5</span><strong>人评审</strong><small>逐条看，直接在结果上标注决定</small></div>
+                  </div>
+                  <div class="dg-between both">UI 方案</div>
+                  <div class="dg-lane">
+                    <div class="dg-lane-head"><strong>团队评审</strong><span>一起过方案</span></div>
+                    <div class="dg-lane-body cols-2">
+                      <div class="dg-box"><strong>带界面的评审技能</strong><small>团队共享；AI 汇总多个方案，人直观比较</small></div>
+                      <div class="dg-box"><strong>开会一起过</strong><small>不好的方案直接跳过</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figure-caption">图 12　评审被设计成一条逐级过滤的链路：AI 先过滤，Bot 再整理，最后才到人；团队评审用于 UI 这类需要共同判断品味的事项。</figcaption>
+          </figure>
+
+          <h3>10.3 多方案原则</h3>
+          <p><span class="src-tag live">直播</span>她说自己一般不相信 AI 只提出一种方案：不管是 UI/UX 还是后端，都必须给出几种方案，并说明为什么最后选了这个；否则她没有信心它做了全面的搜集。她说这是她个人绝对不让步的事情，对人和对组员也一样（约 1:16:53–1:17:52）。</p>
+          <div class="arch-note">
+            <p><strong>架构师视角：</strong>多方案原则和 Council 背后是同一个思路——不要只看一个答案，而是让多个候选互相比较，再由人或主席做选择。区别在于 Council 让模型之间互评，多方案原则让 AI 把候选摆到人面前。</p>
+          </div>
+        </section>
+
+        <section id="s11">
+          <h2>11. 架构取舍与判断</h2>
+          <ul>
+            <li><span class="src-tag live">直播</span><strong>100x 首先是做正确的决定。</strong>被问到什么是 100x builder，她说第一个要素是做正确的决定：资源总是有限的，比如同样有几个不同 AI 服务商的订阅，怎么最大化回报（约 0:46:38–0:47:19）。</li>
+            <li><span class="src-tag live">直播</span><strong>agent 数量不是越多越好。</strong>从 9 月的约 400 个降到 12 月的约 100 个，她归因于模型变强，多数任务不再需要每步都跑 Council（约 0:15–0:17）。</li>
+            <li><span class="src-tag live">直播</span><strong>瓶颈常在验收。</strong>鸭哥认为瓶颈不在开发而在验收，质疑为什么不把验证做好。梁津晶说，让 AI 本身做得更好应该是模型实验室的事；他们之前做另一家公司时花一两年调提示词甚至微调模型，结果下一个模型一出来就更好了，所以做 Orca 时刻意选择了看起来很小、很机械的细节（约 1:43:29–1:45:25）。主持人总结，Orca 的设计哲学非常实用主义：三个 Cursor 窗口卡死、十个会话管不过来，就把它们放进一个窗口（约 1:45:55–1:48:28）。</li>
+            <li><span class="src-tag live">直播</span><strong>验证没有通用方案。</strong>她补充，Orca 已经提供了底层编排工具，用户可以用不同 harness 写自己的评测流程；不做统一评测，是因为每个团队的业务需求和技术流程不一样（约 1:49:44–1:51:27）。</li>
+            <li><span class="src-tag live">直播</span><strong>先有足够多的事要做。</strong>主持人补充：想提高生产力 100 倍，前提是先有很多要处理的输入；如果你本来就忙不过来，Orca 能帮你解决很多小摩擦（约 1:48:34–1:49:40）。</li>
+            <li><span class="src-tag live">直播</span><strong>新用户上手被承认做得不好。</strong>鸭哥说自己花了很长时间调研才大致理解 Orca。梁津晶认同，说因为一直优先服务已有用户，新用户上手被耽搁了很久（约 1:52:51–1:55:53）。</li>
+            <li><span class="src-tag live">直播</span><strong>商业化。</strong>她说开源路线未来的收入来源，一是企业版授权，企业在合规和管理上要求更高；二是计划上线 Orca Cloud，把多家云虚拟机集成起来，但这是可选的。开源不会改变（约 2:08:45–2:12:42）。</li>
+          </ul>
+          <div class="arch-note">
+            <p><strong>架构师视角小结：</strong>把直播内容放进 4+1 视图后，可以看到 Orca 团队的做法围绕三件事：用 Worktree 隔离并行工作，用 Bot 替人汇总和协调，用活动中心把需要人的事项收敛到一个入口；再用多订阅和多机器保证这套系统能持续运行。数量本身不是目标，能让一个人消化多少并行结果才是。</p>
+          </div>
+        </section>
+
+        <section id="s12" class="sources">
+          <h2>12. 扩展阅读</h2>
+          <ul>
+            <li><a href="https://orca.dev/" rel="noopener noreferrer" target="_blank">Orca 官网</a>：产品定位、Bot、支持的连接器和主要功能。</li>
+            <li><a href="https://orca.dev/docs" rel="noopener noreferrer" target="_blank">Orca 文档：What is Orca?</a>：Orca 是什么、适合谁、不是什么。</li>
+            <li><a href="https://orca.dev/docs/bots" rel="noopener noreferrer" target="_blank">Orca 文档：Bots quickstart</a>：Bot 的用途、记忆、Worker、Needs you、定时任务。</li>
+            <li><a href="https://orca.dev/docs/activity" rel="noopener noreferrer" target="_blank">Orca 文档：Agents feed</a>：智能体动态和实验性的 Activity Center。</li>
+            <li><a href="https://orca.dev/docs/cli/orchestration" rel="noopener noreferrer" target="_blank">Orca 文档：Orchestration</a>：Run、Task、Dispatch、Worker、决策关卡。</li>
+            <li><a href="https://orca.dev/docs/model/worktrees" rel="noopener noreferrer" target="_blank">Orca 文档：Worktrees</a>：Worktree 的作用和生命周期。</li>
+            <li><a href="https://orca.dev/docs/ways-to-run" rel="noopener noreferrer" target="_blank">Orca 文档：Ways to run Orca</a>：本机、SSH、远程 Orca Server、云虚拟机。</li>
+            <li><a href="https://orca.dev/docs/agents/codex-hot-swap" rel="noopener noreferrer" target="_blank">Orca 文档：Hot-swap Codex accounts</a>：多账号与自动切换。</li>
+            <li><a href="https://github.com/stablyai/orca" rel="noopener noreferrer" target="_blank">GitHub：stablyai/orca</a>：Orca 源代码仓库。</li>
+            <li><a href="https://github.com/karpathy/llm-council" rel="noopener noreferrer" target="_blank">GitHub：karpathy/llm-council</a>：LLM Council 的三阶段流程。</li>
+            <li><a href="https://yuzheng.substack.com/p/when-twenty-ai-agents-need-one-human" rel="noopener noreferrer" target="_blank">When 400 AI Agents Need One Human</a>：课代表立正 2026 年 9 月对梁津晶的访谈整理，讨论并行智能体下人的注意力成为稀缺资源。</li>
           </ul>
         </section>
 
-        <section id="s9" class="sources">
-          <h2>9. 来源与待核实事项</h2>
+        <section id="s13" class="sources">
+          <h2>13. 来源与待核实事项</h2>
           <p>来源：</p>
           <ul>
             <li>视频：<a href="https://www.youtube.com/watch?v=cNn7L4-tmKs" rel="noopener noreferrer" target="_blank">https://www.youtube.com/watch?v=cNn7L4-tmKs</a></li>
             <li>文字稿：根据直播回放音频自动转写，含漏段补转</li>
-            <li>演示截图：从直播回放画面截取</li>
+            <li>演示画面：从直播回放画面截取，用于核对提纲和界面</li>
+            <li>公开资料：见第 12 节扩展阅读，检索日期 2026-12-21</li>
           </ul>
           <p>待核实：</p>
           <ul>
             <li>模型名：转写中的“6.3 astro”“fable”“leon/neon”“astro”等无法确认准确名称，正文用“强模型”“几个不同的模型”代替。</li>
-            <li>“LLM Council”的提出者转写为“andrew capacity”，按常识应为 Andrej Karpathy，待核实。</li>
+            <li>“LLM Council”的提出者转写为“andrew capacity”，公开仓库显示为 Andrej Karpathy 的项目，直播原话拼写仍待核实。</li>
             <li>画面上 20% / 60% / 20% 三档（Bots + end、Bots + Human、Human）的确切含义，直播中没有逐一解释。</li>
-            <li>展示的 “UX Designer” 文件是否就是观众所说的 soul.md，待核实。</li>
-            <li>观众提到想看 soul.md，转写里有“Dream”等说法，具体机制未展开。</li>
-            <li>自动转写存在错字（如“欧尔卡/欧卡/Orca”“cloud code/Claude Code”“walktree/worktree”），个别段落为繁体或夹杂乱码，已按上下文理解，但不排除个别细节偏差。</li>
+            <li>展示的 “UX Designer” 文件是否就是观众所说的 soul.md，待核实；“Dream”的具体机制直播未展开。</li>
+            <li>直播中的“活动中心”是否就是文档里实验性的 Activity Center，文档没有说明，待核实。</li>
+            <li>Bot 层分为个人、团队、职能三类，以及各视图中的分层，是本文根据直播内容做的归纳，不是 Orca 官方架构。</li>
+            <li>自动转写存在错字，个别段落为繁体或夹杂乱码，已按上下文理解，但不排除个别细节偏差。</li>
           </ul>
         </section>
         </article>
