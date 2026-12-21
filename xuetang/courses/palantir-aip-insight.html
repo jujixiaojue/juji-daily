@@ -4,31 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Palantir AIP Insight：从自然语言提问到可检查的分析工作簿｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>Palantir AIP Insight：从自然语言提问到可检查的分析工作簿</h1>
-      <p class="summary">官方正式名是 AIP Insight（单数）。它不是独立分析应用，而是内置于 Foundry Insight 的应用内助手（copilot）：用自然语言描述想探索的问题，由 AIP 查找相关本体（Ontology）数据，并生成可检查、可修改、可保存的 Insight 工作簿。2026-11-19 发布说明称其对所有已启用 AIP 的 enrollment 可用，但目前仍处于 beta；表格、图表、地图布局需手工配置，interfaces 与 derived properties 尚不被该 copilot 支持。</p>
-      <div class="tags">
-        <span class="tag">产品调研</span>
-        <span class="tag">使用教程</span>
-        <span class="tag theme">本体</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-23（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>检索日 2026-11-23（UTC+8）。依据 Palantir 官方 2026-11-19「AIP Insight」发布说明长文与配图、2026-03-27 Insight 一般可用（GA）公告，以及 Insight 文档树公开页（总览、入门、分析面板、Filter / Link / Transform、表格 / 图表 / 地图、保存与共享、布局、FAQ、分支等），并对照 AIP 功能总表、启用 AIP、AIP Analyst、AIP Chatbot Studio、Workshop、AIP Assist、Quiver AIP、分析工具对照、开发生命周期等官方页划界。未登录客户环境，未做产品实测；不写价格，不作排名。检索当日 Insight 文档树尚无「AIP Insight」专页。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -49,7 +38,26 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>Palantir AIP Insight：从自然语言提问到可检查的分析工作簿</h1>
+          <p class="summary">官方正式名是 AIP Insight（单数）。它不是独立分析应用，而是内置于 Foundry Insight 的应用内助手（copilot）：用自然语言描述想探索的问题，由 AIP 查找相关本体（Ontology）数据，并生成可检查、可修改、可保存的 Insight 工作簿。2026-11-19 发布说明称其对所有已启用 AIP 的 enrollment 可用，但目前仍处于 beta；表格、图表、地图布局需手工配置，interfaces 与 derived properties 尚不被该 copilot 支持。</p>
+          <div class="tags">
+        <span class="tag">产品调研</span>
+        <span class="tag">使用教程</span>
+        <span class="tag theme">本体</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-23（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>检索日 2026-11-23（UTC+8）。依据 Palantir 官方 2026-11-19「AIP Insight」发布说明长文与配图、2026-03-27 Insight 一般可用（GA）公告，以及 Insight 文档树公开页（总览、入门、分析面板、Filter / Link / Transform、表格 / 图表 / 地图、保存与共享、布局、FAQ、分支等），并对照 AIP 功能总表、启用 AIP、AIP Analyst、AIP Chatbot Studio、Workshop、AIP Assist、Quiver AIP、分析工具对照、开发生命周期等官方页划界。未登录客户环境，未做产品实测；不写价格，不作排名。检索当日 Insight 文档树尚无「AIP Insight」专页。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. 导读与学习目标</h2>
           <p>同事口头说的「Palantir 的 aip insight」，在官方材料里对应的是 <strong>AIP Insight</strong>（单数）。读完本课，应能分清三件事：</p>
@@ -464,7 +472,8 @@
             <li><a href="https://palantir.com/docs/foundry/quiver/quiver-aip/" rel="noopener noreferrer" target="_blank">Quiver 中的 AIP 功能</a></li>
           </ul>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -472,5 +481,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>

@@ -4,30 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Palantir OMCP 与本体问数：冻结契约、推理机与对象集｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>Palantir OMCP 与本体问数：冻结契约、推理机与对象集</h1>
-      <p class="summary">问数走业务库对象集，图数据库只校验已发布的 T-Box。推理机把术语落到 QueryIntent 并校验，通过后才调已发布的 Function / Logic / Action。对外是自家狭窄目录，不是直接说成 Palantir 产品。</p>
-      <div class="tags">
-        <span class="tag">原理解析</span>
-        <span class="tag theme">本体</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-19（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>Palantir 官方 OMCP / Ontology 公开口径，加上与「本体设计」对齐后的架构结论。这不是 Palantir 实施手册，也不是测评。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -41,7 +31,25 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>Palantir OMCP 与本体问数：冻结契约、推理机与对象集</h1>
+          <p class="summary">问数走业务库对象集，图数据库只校验已发布的 T-Box。推理机把术语落到 QueryIntent 并校验，通过后才调已发布的 Function / Logic / Action。对外是自家狭窄目录，不是直接说成 Palantir 产品。</p>
+          <div class="tags">
+        <span class="tag">原理解析</span>
+        <span class="tag theme">本体</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-19（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>Palantir 官方 OMCP / Ontology 公开口径，加上与「本体设计」对齐后的架构结论。这不是 Palantir 实施手册，也不是测评。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. 导读</h2>
           <p>要分清两层。Palantir 自己的 Ontology MCP（OMCP）怎么暴露能力；以及自家方案里，图数据库、推理机、对象集各管什么。后者才是要落地的契约。</p>
@@ -66,7 +74,8 @@
           <h2>来源说明</h2>
           <p>依据官方公开口径与内部对齐结论。本课不编造 Palantir 文档 URL。</p>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -74,5 +83,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>

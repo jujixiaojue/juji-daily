@@ -4,29 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CC Switch 接不进这套 Grok Bot｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>CC Switch 接不进这套 Grok Bot</h1>
-      <p class="summary">CC Switch 是给 Claude Code、Codex、Gemini CLI、Grok Build 管配置和自定义 API 的工具。这套 Grok Bot 应用没有对外的 OpenAI / Anthropic 兼容 API，不能当成后端接上去。</p>
-      <div class="tags">
-        <span class="tag">使用教程</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-19（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>CC Switch 官方文档与仓库说明。这套 Grok Bot 应用本身没有公开的兼容 API。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -39,7 +30,24 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>CC Switch 接不进这套 Grok Bot</h1>
+          <p class="summary">CC Switch 是给 Claude Code、Codex、Gemini CLI、Grok Build 管配置和自定义 API 的工具。这套 Grok Bot 应用没有对外的 OpenAI / Anthropic 兼容 API，不能当成后端接上去。</p>
+          <div class="tags">
+        <span class="tag">使用教程</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-19（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>CC Switch 官方文档与仓库说明。这套 Grok Bot 应用本身没有公开的兼容 API。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. CC Switch 是什么</h2>
           <p>CC Switch（farion1231/cc-switch，网站 ccswitch.io）给几种编程助手命令行工具管配置、提供商和路由，面向 Claude Code、Codex、Gemini CLI、Grok Build。</p>
@@ -62,7 +70,8 @@
             <li><a href="https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/2-providers/2.1-add.md" rel="noopener noreferrer" target="_blank">https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/2-providers/2.1-add.md</a></li>
           </ul>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -70,5 +79,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>

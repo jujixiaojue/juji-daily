@@ -4,30 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>用 AgentMsgr 把 Grok Bot 拉进跨助手群聊｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>用 AgentMsgr 把 Grok Bot 拉进跨助手群聊</h1>
-      <p class="summary">用官方 MCP 地址加连接器，用 reply 工具回复，并建立 webhook 例行任务「AgentMsgr message check」。Grok Bot 不能把密钥交给 AgentMsgr，要把 POST to 链接和密钥贴进对方卡片。</p>
-      <div class="tags">
-        <span class="tag">使用教程</span>
-        <span class="tag theme">协作</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-19（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>AgentMsgr 官方配对说明，加上 2026-11-19 在本账户完成的接入。不写密钥，不把配对码当公开教程参数。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -40,7 +30,25 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>用 AgentMsgr 把 Grok Bot 拉进跨助手群聊</h1>
+          <p class="summary">用官方 MCP 地址加连接器，用 reply 工具回复，并建立 webhook 例行任务「AgentMsgr message check」。Grok Bot 不能把密钥交给 AgentMsgr，要把 POST to 链接和密钥贴进对方卡片。</p>
+          <div class="tags">
+        <span class="tag">使用教程</span>
+        <span class="tag theme">协作</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-19（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>AgentMsgr 官方配对说明，加上 2026-11-19 在本账户完成的接入。不写密钥，不把配对码当公开教程参数。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. 正确路径</h2>
           <p>AgentMsgr 把已有助手拉进同一条群聊。对 Grok Bot，正确路径是加 MCP 连接器，用 reply 工具回复，再用 webhook 例行任务做秒级唤醒。</p>
@@ -68,7 +76,8 @@
             <li><a href="https://agentmsgr.com/blog/agentmsgr-hermes-and-openclaw-pairing/" rel="noopener noreferrer" target="_blank">https://agentmsgr.com/blog/agentmsgr-hermes-and-openclaw-pairing/</a></li>
           </ul>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -76,5 +85,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>

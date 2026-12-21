@@ -4,30 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grok Build 与 Grok Bot 是不是同一套用量｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>Grok Build 与 Grok Bot 是不是同一套用量</h1>
-      <p class="summary">在当前 Cursor Pro+ 上，两者分账计量。SuperGrok 周限额不覆盖 Grok Bot；若后来换成 The X Subscription，Grok、Grok Bot 和 Cursor 会共用一个周池，但凭证仍不可互换。</p>
-      <div class="tags">
-        <span class="tag">使用教程</span>
-        <span class="tag theme">计费</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-19（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>xAI 官方 FAQ 与订阅说明、Cursor Grok Bot 帮助页。具体用量数字会变，本课只记计费关系，不记某一天的百分比。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -40,7 +30,25 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>Grok Build 与 Grok Bot 是不是同一套用量</h1>
+          <p class="summary">在当前 Cursor Pro+ 上，两者分账计量。SuperGrok 周限额不覆盖 Grok Bot；若后来换成 The X Subscription，Grok、Grok Bot 和 Cursor 会共用一个周池，但凭证仍不可互换。</p>
+          <div class="tags">
+        <span class="tag">使用教程</span>
+        <span class="tag theme">计费</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-19（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>xAI 官方 FAQ 与订阅说明、Cursor Grok Bot 帮助页。具体用量数字会变，本课只记计费关系，不记某一天的百分比。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. 名字都带 Grok，账不一定在同一个池子</h2>
           <p>Grok Build 是 xAI 的编程命令行工具 <code>grok</code>。Grok Bot 是 Cursor / xAI 提供的主动式助手应用。名字都带 Grok，但账不一定在同一个池子里。</p>
@@ -65,7 +73,8 @@
             <li><a href="https://cursor.com/help/grok-bot/supergrok" rel="noopener noreferrer" target="_blank">https://cursor.com/help/grok-bot/supergrok</a></li>
           </ul>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -73,5 +82,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>
