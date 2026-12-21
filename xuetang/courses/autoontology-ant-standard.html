@@ -4,31 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NVIDIA Auto Ontology 与蚂蚁的本体建模标准：工具和规范各自解决什么｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>NVIDIA Auto Ontology 与蚂蚁的本体建模标准：工具和规范各自解决什么</h1>
-      <p class="summary">英伟达 Auto Ontology 从库表生成可认证业务术语，再给智能体写 SQL。蚂蚁没有同名「本体建模标准」；最接近的是它牵头的 T/CCF 0008—2025，以及与 OpenKG 发布的 SPG 框架。一边是可部署工具，一边是建模规范。</p>
-      <div class="tags">
-        <span class="tag">产品调研</span>
-        <span class="tag">原理解析</span>
-        <span class="tag theme">本体</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-20（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>已读 NVIDIA 2026-10-21 官方博客、Developer 上的 Agent Knowledge Foundation 介绍页、GitHub 仓库 NVIDIA/auto-ontology 与 auto-ontology-eval 的 README 及架构/MCP 文档（检索日 2026-11-20，UTC+8）；已打开 BEAVER、BIRD-Interact 排行榜公开数据，以及 Apache Ossie 官网。蚂蚁一侧已打开中国计算机学会发布公告与 T/CCF 0008—2025 标准 PDF、OpenSPG 官方仓库与《SPG 白皮书》v1.0 中英文 PDF，以及中国互联网协会 2026-10-15 征求意见通知和《金融领域本体模型构建与应用规范》征求意见稿及其编制说明。未部署或实测 Auto Ontology / OpenSPG，不写价格，不作产品排名。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -47,7 +36,26 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>NVIDIA Auto Ontology 与蚂蚁的本体建模标准：工具和规范各自解决什么</h1>
+          <p class="summary">英伟达 Auto Ontology 从库表生成可认证业务术语，再给智能体写 SQL。蚂蚁没有同名「本体建模标准」；最接近的是它牵头的 T/CCF 0008—2025，以及与 OpenKG 发布的 SPG 框架。一边是可部署工具，一边是建模规范。</p>
+          <div class="tags">
+        <span class="tag">产品调研</span>
+        <span class="tag">原理解析</span>
+        <span class="tag theme">本体</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-20（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>已读 NVIDIA 2026-10-21 官方博客、Developer 上的 Agent Knowledge Foundation 介绍页、GitHub 仓库 NVIDIA/auto-ontology 与 auto-ontology-eval 的 README 及架构/MCP 文档（检索日 2026-11-20，UTC+8）；已打开 BEAVER、BIRD-Interact 排行榜公开数据，以及 Apache Ossie 官网。蚂蚁一侧已打开中国计算机学会发布公告与 T/CCF 0008—2025 标准 PDF、OpenSPG 官方仓库与《SPG 白皮书》v1.0 中英文 PDF，以及中国互联网协会 2026-10-15 征求意见通知和《金融领域本体模型构建与应用规范》征求意见稿及其编制说明。未部署或实测 Auto Ontology / OpenSPG，不写价格，不作产品排名。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. 导读与证据范围</h2>
           <p>两边的名字都容易对错号。</p>
@@ -312,7 +320,8 @@
             <li><a href="https://arxiv.org/abs/2409.13731" rel="noopener noreferrer" target="_blank">KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation</a></li>
           </ul>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -320,5 +329,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>

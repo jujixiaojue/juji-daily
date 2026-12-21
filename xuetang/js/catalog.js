@@ -8,6 +8,8 @@
     技术方案: true,
   };
 
+  var TYPE_ORDER = ["产品调研", "使用教程", "原理解析", "技术方案"];
+
   var courses = window.JUJI_XUETANG_COURSES || [];
   var allTags = window.JUJI_XUETANG_ALL_TAGS || [];
 
@@ -27,10 +29,15 @@
     grid: document.getElementById("course-grid"),
     empty: document.getElementById("empty-state"),
     clearBtn: document.getElementById("clear-filters"),
+    categoryList: document.getElementById("category-list"),
   };
 
   function isTypeTag(tag) {
     return Boolean(TYPE_TAGS[tag]);
+  }
+
+  function padIndex(n) {
+    return n < 10 ? "0" + n : String(n);
   }
 
   function matches(course) {
@@ -62,8 +69,46 @@
     return isTypeTag(tag) ? "tag" : "tag theme";
   }
 
+  function countByType() {
+    var counts = { 全部: courses.length };
+    TYPE_ORDER.forEach(function (tag) {
+      counts[tag] = 0;
+    });
+    courses.forEach(function (course) {
+      TYPE_ORDER.forEach(function (tag) {
+        if (course.tags.indexOf(tag) !== -1) counts[tag] += 1;
+      });
+    });
+    return counts;
+  }
+
+  function renderCategories() {
+    if (!els.categoryList) return;
+    var counts = countByType();
+    var items = ["全部"].concat(TYPE_ORDER);
+    els.categoryList.innerHTML = items
+      .map(function (tag) {
+        var cls = state.tag === tag ? ' class="active"' : "";
+        return (
+          "<li><button type=\"button\"" +
+          cls +
+          ' data-tag="' +
+          tag +
+          '"><span>' +
+          tag +
+          '</span><span class="count">' +
+          (counts[tag] || 0) +
+          "</span></button></li>"
+        );
+      })
+      .join("");
+  }
+
   function renderTags() {
-    var html = '<button type="button" class="chip' + (state.tag === "全部" ? " active" : "") + '" data-tag="全部">全部</button>';
+    var html =
+      '<button type="button" class="chip' +
+      (state.tag === "全部" ? " active" : "") +
+      '" data-tag="全部">全部</button>';
     allTags.forEach(function (tag) {
       html +=
         '<button type="button" class="chip' +
@@ -75,6 +120,13 @@
         "</button>";
     });
     els.tagBar.innerHTML = html;
+  }
+
+  function primaryTag(course) {
+    for (var i = 0; i < course.tags.length; i++) {
+      if (isTypeTag(course.tags[i])) return course.tags[i];
+    }
+    return course.tags[0] || "";
   }
 
   function renderCourses() {
@@ -90,15 +142,28 @@
 
     els.empty.hidden = true;
     els.grid.innerHTML = filtered
-      .map(function (c) {
-        var tags = c.tags
+      .map(function (c, idx) {
+        var featured = state.view === "card" && idx === 0;
+        var leadTag = primaryTag(c);
+        var extraTags = c.tags
+          .filter(function (t) {
+            return t !== leadTag;
+          })
           .map(function (t) {
             return '<span class="' + tagClass(t) + '">' + t + "</span>";
           })
           .join("");
         return (
-          '<article class="course-card">' +
+          '<article class="course-card' +
+          (featured ? " featured" : "") +
+          '">' +
           '<div class="card-main">' +
+          '<div class="card-top">' +
+          (leadTag ? '<span class="' + tagClass(leadTag) + '">' + leadTag + "</span>" : "<span></span>") +
+          '<span class="card-index" aria-hidden="true">' +
+          padIndex(idx + 1) +
+          "</span>" +
+          "</div>" +
           "<h2><a href=\"courses/" +
           c.id +
           '.html">' +
@@ -107,17 +172,15 @@
           '<p class="summary">' +
           c.summary +
           "</p>" +
-          '<div class="tags">' +
-          tags +
+          (extraTags ? '<div class="tags">' + extraTags + "</div>" : "") +
           "</div>" +
-          '<div class="pub-date">发布：' +
+          '<div class="card-foot">' +
+          '<span class="pub-date">' +
           c.published +
-          "（UTC+8）</div>" +
-          "</div>" +
-          '<div class="card-side">' +
+          "</span>" +
           '<a class="btn-read" href="courses/' +
           c.id +
-          '.html">开始阅读</a>' +
+          '.html">开始阅读 →</a>' +
           "</div>" +
           "</article>"
         );
@@ -135,6 +198,7 @@
   }
 
   function render() {
+    renderCategories();
     renderTags();
     syncControls();
     renderCourses();
@@ -153,11 +217,21 @@
       state.query = els.search.value;
       renderCourses();
       renderTags();
+      renderCategories();
     });
   }
 
   if (els.tagBar) {
     els.tagBar.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-tag]");
+      if (!btn) return;
+      state.tag = btn.getAttribute("data-tag");
+      render();
+    });
+  }
+
+  if (els.categoryList) {
+    els.categoryList.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-tag]");
       if (!btn) return;
       state.tag = btn.getAttribute("data-tag");

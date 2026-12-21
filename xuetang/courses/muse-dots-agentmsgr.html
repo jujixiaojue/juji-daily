@@ -4,30 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>个人常驻助手与跨助手群聊：Meta Muse、OpenAI Dots、AgentMsgr｜狙击学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="course-page">
   <div class="wrap">
     <nav class="topnav" aria-label="站点导航">
-      <a href="../">课程目录</a>
-      <a href="../../">狙击日报</a>
+      <a class="brand" href="../">狙击学堂</a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
     </nav>
-
-    <header class="course-hero">
-      <a class="back" href="../">← 返回目录</a>
-      <h1>个人常驻助手与跨助手群聊：Meta Muse、OpenAI Dots、AgentMsgr</h1>
-      <p class="summary">三款定位不同：Muse 和 Dots 是跟你长期办事的一个个人助手，AgentMsgr 是把已有助手拉进同一条线程的群聊层。都做不到 Grok Bot 这种多机器人、@ 点名、拉群的完整交互。</p>
-      <div class="tags">
-        <span class="tag">产品调研</span>
-        <span class="tag theme">协作</span>
-      </div>
-      <div class="course-meta">
-        <span>整理日期：2026-11-19（UTC+8）</span>
-      </div>
-      <div class="scope">
-        <strong>资料范围：</strong>已读 Meta 新闻室上线文、OpenAI Dots 介绍页、AgentMsgr 官网与 About 页。未做产品实测，不作竞品排名。
-      </div>
-    </header>
 
     <div class="layout">
       <aside class="toc" aria-label="页内目录">
@@ -42,7 +32,25 @@
         </ol>
       </aside>
 
-      <article class="article">
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>个人常驻助手与跨助手群聊：Meta Muse、OpenAI Dots、AgentMsgr</h1>
+          <p class="summary">三款定位不同：Muse 和 Dots 是跟你长期办事的一个个人助手，AgentMsgr 是把已有助手拉进同一条线程的群聊层。都做不到 Grok Bot 这种多机器人、@ 点名、拉群的完整交互。</p>
+          <div class="tags">
+        <span class="tag">产品调研</span>
+        <span class="tag theme">协作</span>
+          </div>
+          <div class="course-meta">
+        <span>整理日期：2026-11-19（UTC+8）</span>
+          </div>
+          <div class="scope">
+        <strong>资料范围：</strong>已读 Meta 新闻室上线文、OpenAI Dots 介绍页、AgentMsgr 官网与 About 页。未做产品实测，不作竞品排名。
+          </div>
+        </header>
+
+
+        <article class="article">
         <section id="s1">
           <h2>1. 导读</h2>
           <p>三款要做的事不一样。Muse 和 Dots 都是「一个跟你长期办事的个人助手」；AgentMsgr 是把你已经在用的助手放进同一条线程。若要多个有人设的机器人、@ 点名、拉群交接，仍然是 Grok Bot 更完整。</p>
@@ -77,7 +85,8 @@
             <li><a href="https://agentmsgr.com/about/" rel="noopener noreferrer" target="_blank">https://agentmsgr.com/about/</a>（2026-11-18）</li>
           </ul>
         </section>
-      </article>
+        </article>
+      </div>
     </div>
 
     <footer class="foot">
@@ -85,5 +94,6 @@
       <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
     </footer>
   </div>
+  <script src="../js/course.js"></script>
 </body>
 </html>
