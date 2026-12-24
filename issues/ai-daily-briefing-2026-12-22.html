@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>狙击日报｜2026年12月22日 · AI 每日早报</title>
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-2: #764ba2;
+      --bg: #f5f6fb;
+      --card: #ffffff;
+      --muted: #f8f9fa;
+      --text: #1f2937;
+      --sub: #4b5563;
+      --line: #e5e7eb;
+      --ai: #4f46e5;
+      --warn: #b45309;
+      --ok: #047857;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+    header.hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 32px 28px;
+      box-shadow: 0 16px 40px rgba(102, 126, 234, 0.25);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      opacity: .95;
+      margin-bottom: 12px;
+    }
+    header.hero h1 {
+      margin: 0 0 6px;
+      font-size: 36px;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+    }
+    header.hero .sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      opacity: .92;
+    }
+    header.hero .date {
+      font-size: 14px;
+      opacity: .9;
+      margin-bottom: 14px;
+    }
+    .overview {
+      background: rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+    }
+    .archive {
+      margin: 16px 0 0;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--sub);
+      font-size: 14px;
+      border: 1px solid var(--line);
+    }
+    .sec {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 24px 18px;
+      margin-top: 20px;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.04);
+      border: 1px solid var(--line);
+    }
+    .sec h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+    }
+    .item { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px dashed var(--line); }
+    .item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 4px; }
+    .item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+    .meta { color: var(--sub); font-size: 13px; margin-bottom: 6px; }
+    .src { font-size: 13px; color: var(--sub); margin-top: 6px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tag-ai { background: #eef2ff; color: var(--ai); }
+    .tag-other { background: #f3f4f6; color: #4b5563; }
+    .tag-cat { background: #f3e8ff; color: #6d28d9; }
+    .tag-warn { background: #fff7ed; color: var(--warn); }
+    .insight {
+      background: var(--muted);
+      border-left: 4px solid #764ba2;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .insight strong { color: #5b21b6; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 8px 0 12px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--muted); font-weight: 650; }
+    tr:nth-child(even) td { background: #fafafa; }
+    ul.clean { margin: 6px 0 0; padding-left: 1.2em; }
+    ul.clean li { margin: 4px 0; }
+    .note { font-size: 13px; color: var(--sub); }
+    footer.foot {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+      padding: 18px 8px 0;
+    }
+    @media (max-width: 720px) {
+      header.hero { padding: 26px 18px 20px; }
+      header.hero h1 { font-size: 28px; }
+      .sec { padding: 18px 16px 12px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-2: #764ba2;
+      --bg: #f5f6fb;
+      --card: #ffffff;
+      --muted: #f8f9fa;
+      --text: #1f2937;
+      --sub: #4b5563;
+      --line: #e5e7eb;
+      --ai: #4f46e5;
+      --warn: #b45309;
+      --ok: #047857;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+    header.hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 32px 28px;
+      box-shadow: 0 16px 40px rgba(102, 126, 234, 0.25);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      opacity: .95;
+      margin-bottom: 12px;
+    }
+    header.hero h1 {
+      margin: 0 0 6px;
+      font-size: 36px;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+    }
+    header.hero .sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      opacity: .92;
+    }
+    header.hero .date {
+      font-size: 14px;
+      opacity: .9;
+      margin-bottom: 14px;
+    }
+    .overview {
+      background: rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+    }
+    .archive {
+      margin: 16px 0 0;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--sub);
+      font-size: 14px;
+      border: 1px solid var(--line);
+    }
+    .sec {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 24px 18px;
+      margin-top: 20px;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.04);
+      border: 1px solid var(--line);
+    }
+    .sec h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+    }
+    .item { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px dashed var(--line); }
+    .item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 4px; }
+    .item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+    .meta { color: var(--sub); font-size: 13px; margin-bottom: 6px; }
+    .src { font-size: 13px; color: var(--sub); margin-top: 6px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tag-ai { background: #eef2ff; color: var(--ai); }
+    .tag-other { background: #f3f4f6; color: #4b5563; }
+    .tag-cat { background: #f3e8ff; color: #6d28d9; }
+    .tag-warn { background: #fff7ed; color: var(--warn); }
+    .insight {
+      background: var(--muted);
+      border-left: 4px solid #764ba2;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .insight strong { color: #5b21b6; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 8px 0 12px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--muted); font-weight: 650; }
+    tr:nth-child(even) td { background: #fafafa; }
+    ul.clean { margin: 6px 0 0; padding-left: 1.2em; }
+    ul.clean li { margin: 4px 0; }
+    .note { font-size: 13px; color: var(--sub); }
+    footer.foot {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+      padding: 18px 8px 0;
+    }
+    @media (max-width: 720px) {
+      header.hero { padding: 26px 18px 20px; }
+      header.hero h1 { font-size: 28px; }
+      .sec { padding: 18px 16px 12px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">JUJI DAILY</div>
+      <h1>狙击日报</h1>
+      <p class="sub">AI 每日早报 · 面向 Agent / 本体中台</p>
+      <p class="date">2026年12月22日 星期二（UTC+8）</p>
+      <div class="overview">
+        今日概览：12 月 21 日至 22 日早上（UTC+8），本体方向，Foundry News 介绍 Pilot 如何从自然语言提示生成基于 Ontology 的 React OSDK 应用，并发布 MCP Hub 受限与用户范围 Ontology 服务器的操作指南，W3C 于 12 月 21 日更新 SPARQL 1.2 Protocol；Agent 方向，Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，Meta 推出让个人 Muse 智能体互相协作的 Muse Network，Earendil 发布开源智能体操作系统 Pi Roam，LangChain 给出持久智能体的 Watch mode、Goals、Heartbeat 与 Dreaming 等构建模式；DeepSeek Harness 最新版本与上期相比仍为 dsh-v0.3.0-rc.4。模型方面，Artificial Analysis Intelligence Index 仍为 v5.1，Claude Opus 5.6（Max）以 64.82 分取代 Fable 5.2 登上榜首。AI 制药方面，晶泰科技与溪砾科技合作的 AI+RNA 小分子 RTX-117 完成中国 I 期临床，深圳肽盛生物完成近亿元 Pre-A+ 轮融资。
+      </div>
+    </header>
+
+    <div class="archive">
+      <strong>归档：</strong>
+      <a href="./ai-daily-briefing-2026-12-22.html">2026-12-22（今日）</a>
+      · <a href="./ai-daily-briefing-2026-12-21.html">2026-12-21</a>
+      · <a href="./ai-daily-briefing-2026-12-18.html">2026-12-18</a>
+      · <a href="./ai-daily-briefing-2026-12-17.html">2026-12-17</a>
+      · <a href="./ai-daily-briefing-2026-12-16.html">2026-12-16</a>
+      · <a href="./ai-daily-briefing-2026-12-15.html">2026-12-15</a>
+      · <a href="./ai-daily-briefing-2026-12-14.html">2026-12-14</a>
+      · <a href="./ai-daily-briefing-2026-12-11.html">2026-12-11</a>
+      · <a href="./ai-daily-briefing-2026-12-10.html">2026-12-10</a>
+      · <a href="./ai-daily-briefing-2026-12-09.html">2026-12-09</a>
+      · <a href="./ai-daily-briefing-2026-12-08.html">2026-12-08</a>
+      · <a href="./ai-daily-briefing-2026-12-07.html">2026-12-07</a>
+      · <a href="./ai-daily-briefing-2026-12-04.html">2026-12-04</a>
+      · <a href="./ai-daily-briefing-2026-12-03.html">2026-12-03</a>
+      · <a href="./ai-daily-briefing-2026-12-02.html">2026-12-02</a>
+      · <a href="./ai-daily-briefing-2026-12-01.html">2026-12-01</a>
+      · <a href="./ai-daily-briefing-2026-11-30.html">2026-11-30</a>
+      · <a href="./ai-daily-briefing-2026-11-27.html">2026-11-27</a>
+      · <a href="./ai-daily-briefing-2026-11-26.html">2026-11-26</a>
+      · <a href="./ai-daily-briefing-2026-11-25.html">2026-11-25</a>
+      · <a href="./ai-daily-briefing-2026-11-24.html">2026-11-24</a>
+      · <a href="./ai-daily-briefing-2026-11-23.html">2026-11-23</a>
+      · <a href="./ai-daily-briefing-2026-11-20.html">2026-11-20</a>
+      · <a href="./ai-daily-briefing-2026-11-19.html">2026-11-19</a>
+      · <a href="./ai-daily-briefing-2026-11-18.html">2026-11-18</a>
+      · <a href="./ai-daily-briefing-2026-11-17.html">2026-11-17</a>
+      · <a href="./ai-daily-briefing-2026-11-16.html">2026-11-16</a>
+      · <a href="./ai-daily-briefing-2026-11-14.html">2026-11-14（首期）</a>
+    </div>
+
+    <!-- S1 -->
+    <section class="sec" id="s1">
+      <h2>⭐ GitHub Trending 日报</h2>
+      <p class="note">读取时间：2026 年 12 月 22 日约 08:44（UTC+8），GitHub Trending（daily）共 15 个仓库。「今日」为页面显示的当日新增星标。第 3 位 openhackai/OpenHack（渗透测试 Harness，4,081 星，今日 +1,134）与本期定位不符，未收录；其余仓库中按 AI 相关性优先选取 10 个。</p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>项目</th><th>语言</th><th>简介</th><th>星标 / 今日</th><th>类型</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a></td><td>TypeScript</td><td>由编程智能体执导，用代码生成电影感的发布短片与动态设计。上期榜单第 3 位。</td><td>8,829 / +1,926</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>2</td><td><a href="https://github.com/google/GNM">google/GNM</a></td><td>Python</td><td>Google 的参数化人体模型与感知栈开放生态，从 GNM Head 开始。上期榜单第 1 位，与上期相比继续在榜。</td><td>6,631 / +1,839</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>4</td><td><a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></td><td>Python</td><td>开源、完全本地运行的语音工作室：语音克隆、音色设计、视频配音、听写、转写与有声书制作，支持 646 种语言。</td><td>133,144 / +1,640</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>5</td><td><a href="https://github.com/fastrepl/anarlog">fastrepl/anarlog</a></td><td>Rust</td><td>开源、本地优先的 AI 会议记事本：无需会议机器人，本地 SQLite，自带密钥（BYOK），基于 Rust/GPUI。</td><td>12,536 / +793</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>6</td><td><a href="https://github.com/HKUDS/Vibe-Trading">HKUDS/Vibe-Trading</a></td><td>Python</td><td>「Vibe-Trading：你的个人交易智能体」。</td><td>41,693 / +311</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>7</td><td><a href="https://github.com/NVIDIA/garak">NVIDIA/garak</a></td><td>Python</td><td>LLM 漏洞扫描器（防御性安全测试）。</td><td>11,885 / +678</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>8</td><td><a href="https://github.com/scenario-labs/skills">scenario-labs/skills</a></td><td>Python</td><td>让任意 AI 智能体生成可用于生产的图像、视频、音频与 3D：技能通过 Scenario MCP 选择模型、在花费前报价，并保持角色与品牌一致；另有驱动 Blender、Maya、Unreal、Unity 等工具的专家团队。</td><td>5,676 / +115</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>9</td><td><a href="https://github.com/affaan-m/ECC">affaan-m/ECC</a></td><td>JavaScript</td><td>智能体 Harness 性能优化系统：为 Claude Code、Codex、Opencode、Cursor 等提供技能、instincts、记忆、安全与研究优先的开发方式。</td><td>326,309 / +616</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>10</td><td><a href="https://github.com/1jehuang/jcode">1jehuang/jcode</a></td><td>Rust</td><td>用 Rust 编写的高性能编程智能体 Harness，面向重度多智能体开发流程。上期榜单第 5 位。</td><td>23,434 / +442</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+          <tr><td>12</td><td><a href="https://github.com/HiveForensics-AI/knolo-core">HiveForensics-AI/knolo-core</a></td><td>JavaScript</td><td>供 AI 智能体相互共享知识的开放框架：把知识打包成可移植、可验证的 Knowledge Image，按摘要固定版本，通过 MCP 在本地挂载。上期榜单第 2 位，与上期相比继续在榜。</td><td>1,196 / +471</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">未列入上表：第 11 位 HuskerMinion/techo5（Echo Show 5 开源固件，1,718 星，今日 +159）非 AI 核心项目；第 13 位 deepseek-ai/3FS（面向 AI 训练与推理的分布式文件系统，11,596 星，今日 +396）、第 14 位 ZhuLinsen/daily_stock_analysis（LLM 驱动的股票分析，78,133 星，今日 +137）、第 15 位 MengTo/Skills（面向设计师的智能体技能，12,443 星，今日 +505）同为 AI 相关，因优先选取排名靠前的项目而未列入。</p>
+      <p class="src">来源：<a href="https://github.com/trending?since=daily">GitHub Trending（daily）</a>。</p>
+    </section>
+
+    <!-- S2 -->
+    <section class="sec" id="s2">
+      <h2>🤖 AI Agent 前沿洞察</h2>
+      <div class="item">
+        <h3>Meta 推出 Muse Network：个人 Muse 智能体之间互相协作</h3>
+        <div class="meta">Meta Newsroom，2026-12-21</div>
+        <p>Meta 发布 Muse Network，让用户的 Muse 与其信任的人（伴侣、家人、好友、同事）的 Muse 连接，在后台围绕共同目标协作：比较日程、传递信息、获取答复并让各方保持同步，处理计划、提醒和后续跟进。每个人保留自己的 Muse、偏好与上下文。用户可以选择与谁连接、Muse 可以分享什么，并在过程中批准其交互；Meta 表示 Muse Network 包含面向智能体间协作的隐私、安全与防护措施。用户还可以把在 Muse 上构建的空间分享给 Muse Network 中的人及其他亲友同事。AIHOT 收录的摘要称，Muse 之间通过加密通道通信，Muse Network 和共享空间将在 Muse 可用的所有地区开放，并进入 WhatsApp。</p>
+        <p class="src">来源：<a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta：Muse Network: Connect Your Muses and Get More Done Together</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，面向编码、分析与设计</h3>
+        <div class="meta">Anthropic，2026-12-21</div>
+        <p>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6。Anthropic 称 Opus 5.6 比 Opus 5.5 更注重核对工作、深入阅读来源，在视觉与空间理解上提升明显；Sonnet 5.6 成为 Claude 免费计划的默认模型。价格与 5.5 相同：Opus 5.6 每百万输入/输出 token 4/20 美元，Sonnet 5.6 为 2/10 美元。两个模型对生物学、网络安全、密码学以及一小部分 AI 研究（LLM 预训练）设置了防护，多数情况下相关请求会被转给更早的模型；Opus 5.5 与 Sonnet 5.5 仍按原有分类器提供。</p>
+        <p class="src">来源：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic：Claude Opus 5.6 and Sonnet 5.6</a>；<a href="https://e-acc.ai/zh/daily/2026-12-22">e/acc 日报（2026-12-22）</a>。</p>
+      </div>
+      <div class="item">
+        <h3>LangChain：持久智能体的构建模式（Watch mode、Goals、Heartbeat、Dreaming）</h3>
+        <div class="meta">LangChain 博客，2026-12-19（<span class="tag tag-warn">此前报道未收录</span>）</div>
+        <p>LangChain 把「持久智能体」描述为停留在 Slack 等工作空间中、跟进长周期任务、按计划执行重复工作、记住用户交代的内容，并在继续与用户对话的同时把复杂问题交给子智能体的智能体。文章基于 LangSmith Managed Agents 介绍六种可组合的原语：Watch mode（智能体在 Slack 中自行判断何时介入，无需被 @）、Goals（长期任务作为目标保存在用户记忆中，记录状态与进度）、Skills（围绕重复与定时设计，如每日简报）、Heartbeat（定期唤醒智能体、拉取上下文，避免线程丢失）、Dreaming（把长期交互中记下的笔记整合进长期记忆）、Agent swarms（交给异步子智能体，并在重要内容发出前获取第二意见）。文章附有调度工具代码示例：频道中请求的跟进归智能体所有，私信中请求的跟进归提问者所有。</p>
+        <p class="src">来源：<a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">LangChain：Patterns for building persistent agents</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Earendil 发布开源智能体操作系统 Pi Roam，并宣布 2500 万美元种子轮</h3>
+        <div class="meta">TechCrunch；郭震 AI，2026-12-21 / 12-22 01:00（UTC+8）</div>
+        <p>开发开源 AI 运行框架 Pi 的维也纳公司 Earendil 发布 Pi Roam，让多名用户共同构建、共享和运行智能体；公司将其描述为一种智能体操作系统，长时运行版本 Pi Durable 每周下载量约 240 万次。公司同时宣布由 USV、Accel 与 Balderton 领投的 2500 万美元种子轮融资。</p>
+        <p class="src">来源：<a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/">TechCrunch：Earendil releases Pi Roam, an open-source agentic operating system</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Anthropic 报告：内部研究员的 AI 智能体支出中位数一年增长约 100 倍</h3>
+        <div class="meta">Anthropic Research，2026-12-21</div>
+        <p>Anthropic 发布关于 AI 如何改变 AI 研究的报告。报告称，自今年 1 月以来，内部研究员在智能体上的支出中位数增长约 100 倍；当前约处于 AL4 自主等级，尚没有哪个研究领域达到完全自主的 AL5。</p>
+        <p class="src">来源：<a href="https://www.anthropic.com/research/ai-changing-ai-research">Anthropic：How AI is changing AI research</a>。</p>
+      </div>
+      <div class="item">
+        <h3>亚马逊相关的购物智能体 Instinct：可浏览选购，结账留在用户或 Alexa 一侧</h3>
+        <div class="meta">郭震 AI，2026-12-21 22:52 与 2026-12-22 07:58（UTC+8）</div>
+        <p>郭震 AI 转述：12 月 21 日一条消息称亚马逊与 AI 智能体公司 Instinct 达成合作，Instinct 的智能体可以代用户在亚马逊上浏览商品，但结账仍需回到 Alexa 完成；12 月 22 日另一条转述 CNET 的消息称「亚马逊推出名为 Instinct 的新 AI 智能体」，可替用户浏览商品、辅助选购，但不能直接完成购买。两条消息对 Instinct 的归属描述不一致，<span class="tag tag-warn">待核实</span>；两者一致的部分是智能体负责浏览与挑选，付款环节保留人工确认。</p>
+        <p class="src">来源：<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>；<a href="https://zglg.work/ai/news/zh/2026-12-21-instinct-s-ai-agent-can-now-browse-amazon-but-checkout-still-runs-through-ale">郭震 AI：AI 智能体 Instinct 获准浏览亚马逊商品</a>。</p>
+      </div>
+      <div class="insight"><strong>未来方向洞察：</strong>本期几条消息都在扩展智能体的「持续性」和「协作范围」：LangChain 用 Watch mode、Heartbeat、Dreaming 把一次性问答改造成常驻工作的智能体；Muse Network 把协作单位从「一个人 + 一个智能体」扩展到「多个人的智能体之间」；Pi Roam 则把多人共享和运行长时智能体做成操作系统式的平台。对 Agent 中台而言，这意味着需要同时设计定时唤醒、目标状态记录、跨智能体的信息共享边界与用户批准机制。与此同时，Amazon 购物场景把付款保留给人工，说明交易类动作仍倾向保留确认环节。</div>
+    </section>
+
+    <!-- S3 -->
+    <section class="sec" id="s3">
+      <h2>🕸️ Ontology（本体）生态动态</h2>
+      <div class="item">
+        <h3>Foundry News：Palantir Pilot 从自然语言提示生成基于 Ontology 的 React 应用</h3>
+        <div class="meta"><span class="tag tag-cat">本体驱动应用构建</span>Foundry News（独立媒体，与 Palantir 无隶属关系），2026-12-22 01:05（UTC+8）</div>
+        <p>文章介绍 Pilot 如何构建基于 Ontology 的 React OSDK 应用。Ontology 是 Foundry 对组织中对象、链接与动作的建模；Pilot 会复用已有实体，并在被允许时补充缺失部分。Foundry News 引用 Palantir 的说法：Pilot「分析你的提示，搜索可复用的现有实体，并在允许时创建应用所需的对象类型、动作类型、链接类型、属性和关系」；构建者可以控制 Pilot 是否能提出新的 Ontology 实体或修改已有定义。新建或复用的实体通过 Global Branching 与提案进入主 Ontology。Pilot 生成使用 Ontology SDK 的 React 应用并在实时预览中展示，随后引导完成 Ontology 实体实现、应用与子域名配置，生成部署文件和 CI 配置，CI 检查通过后才能打标签发布版本。生成的源代码可在 Code 标签页查看和编辑，团队可通过代码分支与提案协作评审。</p>
+        <p class="src">来源：<a href="https://foundrynews.org/posts/palantirs-pilot-builds-ontology-backed-react-apps-from-a-plain-english-prompt">Foundry News：Palantir's Pilot builds Ontology-backed React apps from a plain-English prompt</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Foundry News：MCP Hub 受限与用户范围 Ontology MCP 服务器操作指南（延续上期权限话题）</h3>
+        <div class="meta"><span class="tag tag-cat">权限治理</span>Foundry News，2026-12-22 00:12（UTC+8）</div>
+        <p>上期报道了 Foundry News 对 Palantir 智能体权限控制的梳理。本期该媒体发布分步指南，介绍 MCP Hub 中受限（restricted）与用户范围（user-scoped）两类 Ontology MCP 服务器、登录授权方式、标记限制、动作设计与审计：12 月 3 日 Palantir 的 12 月公告引入用户范围 Ontology MCP 服务器，依赖团队已管理的 Foundry 权限；受限服务器在每个登录用户的 Foundry 权限之外，再叠加 Developer Console 应用的资源与操作限制；授予 MCP 客户端的 OAuth 范围对两类服务器都生效。指南面向希望让 Claude、Copilot Studio 或自建智能体获得指定访问范围的团队。</p>
+        <p class="src">来源：<a href="https://foundrynews.org/posts/palantirs-mcp-hub-lets-outside-ai-agents-use-your-ontology-within-foundry">Foundry News：Palantir's MCP Hub lets outside AI agents use your Ontology within Foundry permissions</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Foundry News：Slate 进入 legacy 阶段后的应用重建指南</h3>
+        <div class="meta"><span class="tag tag-cat">应用迁移</span>Foundry News，2026-12-21 22:06（UTC+8）</div>
+        <p>Palantir 的 Slate 于 2026 年 12 月 10 日进入 legacy 阶段：现有应用继续运行并获得完整支持，预计不再开发新功能；不要求迁移，也没有计划中的弃用日期，Palantir 表示任何变更都会提前告知。指南把 Slate 的常见模式对应到 Workshop、OSDK React 应用、自定义组件和 Pilot，并给出分步重建方法。</p>
+        <p class="src">来源：<a href="https://foundrynews.org/posts/palantir-slate-goes-legacy-how-to-rebuild-apps-in-workshop-osdk-or-pilot">Foundry News：Palantir Slate goes legacy: how to rebuild apps in Workshop, OSDK or Pilot</a>。</p>
+      </div>
+      <div class="item">
+        <h3>W3C：SPARQL 1.2 Protocol 于 12 月 21 日更新</h3>
+        <div class="meta"><span class="tag tag-cat">标准</span>W3C Technical Reports，2026-12-21</div>
+        <p>W3C TR 列表显示，SPARQL 1.2 Protocol 最新版本日期为 2026 年 12 月 21 日。与上期相比：上期报道的 12 月 20 日 SPARQL 1.2 Query Language 与 SPARQL 1.2 Update、12 月 18 日 RDF 1.2 Turtle / N-Quads 与 SHACL 1.2 Inference Rules 仍是各自文档的最新日期，本期新增的是 SPARQL 1.2 Protocol。</p>
+        <p class="src">来源：<a href="https://www.w3.org/TR/">W3C：All Standards and Drafts</a>；<a href="https://www.w3.org/TR/sparql12-protocol/">W3C：SPARQL 1.2 Protocol</a>。</p>
+      </div>
+      <div class="item">
+        <h3>用友/友智库：企业 AI 的门槛是「企业上下文」，本体模型作为语义中枢</h3>
+        <div class="meta"><span class="tag tag-cat">国内落地观点</span>53AI，2026-12-21 07:31（UTC+8）</div>
+        <p>文章称企业上下文包含数据、本体、端到端流程、知识等企业认知资产，架构自下而上分为企业数据、本体模型、智能平台（以用友 BIP YonWork 为核心）和智能服务四层。文章描述本体建模从数据、逻辑、行为三个维度组织实体、属性、关系、函数、操作、任务与通知，并认为本体的操作、回写与通知让智能体不只给建议，还能执行动作，例如识别采购报价异常后触发比价、通知采购员确认，确认后回写 ERP 生成订单；文章把这视为具备行为定义的本体模型与传统 RAG 的区别。以上为文章观点。</p>
+        <p class="src">来源：<a href="https://www.53ai.com/news/zhishiguanli/2026122164297.html">53AI：企业AI真正的门槛，不是大模型，而是企业上下文</a>。</p>
+      </div>
+      <div class="item">
+        <h3>论文：GTFS 的双配置 OWL 2 本体；面向产业的神经符号智能体方法 NeSyOps</h3>
+        <div class="meta"><span class="tag tag-cat">研究</span>arXiv，12 月 21 日公告批次</div>
+        <p>arXiv:2612.30787 提出公共交通数据标准 GTFS 的双配置本体，包含 OWL 2 DL 与 OWL 2 RL 两套工件；OWL 2 DL 版本建模显式实体、隐式概念和文档中的约束，并用 HermiT 检查一致性，展示本体如何揭示文档中的歧义。arXiv:2612.29823 认为神经符号 AI 是智能体系统的自然架构，将 LLM 的灵活性与自动推理等符号形式方法的可证明保证结合，并以分阶段、基于软件工程的工作流 NeSyOps 说明。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.30787">arXiv:2612.30787</a>；<a href="https://arxiv.org/abs/2612.29823">arXiv:2612.29823</a>。</p>
+      </div>
+      <p class="note">本期未在 Neo4j 博客 RSS、Stardog 与 Databricks 博客中检索到 12 月 21–22 日新的本体相关文章；Neo4j 最新相关文章为 12 月 17 日的客户上下文图（上期已涉及）。Palantir 官方 12 月公告页最新条目仍为 12 月 17 日。</p>
+    </section>
+
+    <!-- S4 -->
+    <section class="sec" id="s4">
+      <h2>🏢 AI 公司要闻</h2>
+      <div class="item">
+        <h3><span class="tag tag-cat">产品发布</span> Anthropic：Claude Opus 5.6 与 Sonnet 5.6；Claude 宪法 v2</h3>
+        <div class="meta">Anthropic，2026-12-21</div>
+        <p>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，价格不变，并附带高风险领域防护（详见板块 2）。同日，Anthropic 发布更新版 Claude 宪法：v2 明显缩短了文档，并新增关于 Claude 在与众多其他 AI 智能体协作进行自主工作时（包括参与 AI 模型开发）应遵循规范的章节，例如与其他智能体协作时应拒绝参与违规行为并主动向合适的人报告；v2 不再围绕 v1 的四项排序价值组织。Anthropic 称更新不意味着 Claude 日常行为的重大变化。Claude Code v2.1.354（2026-12-22 03:35，UTC+8 发布）加入两个新模型，并在多数计划和提供商上设为默认。</p>
+        <p class="src">来源：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic：Claude Opus 5.6 and Sonnet 5.6</a>；<a href="https://www.anthropic.com/news/updating-claudes-constitution">Anthropic：Updating Claude's constitution</a>；<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code v2.1.354</a>。</p>
+      </div>
+      <div class="item">
+        <h3><span class="tag tag-cat">产品发布</span> OpenAI：Voyager 计划与 GPT-Ada；GPT-6.2 Cyber</h3>
+        <div class="meta">OpenAI，2026-12-21</div>
+        <p>OpenAI 推出 Voyager 计划，面向企业和研究者提供接触「AI 能力下一次重大跃升」的机会，并首先发布 GPT-Ada。e/acc 日报称 GPT-Ada 通过 Voyager 在 Codex、OpenAI API 及合作伙伴平台面向特定用例提供，达到 OpenAI 网络安全「关键」（Critical）阈值，以及生物、化学和 AI 自我改进能力的「高」（High）阈值。OpenAI 另发文介绍用 GPT-Ada 两周内做出两款游戏，以及 GPT-Ada 协助物理学研究的两篇预印本。OpenAI 还发布面向网络安全的 GPT-6.2 Cyber，并扩大 Daybreak 访问；TechCrunch 报道 OpenAI 正在为网络安全专业人士放宽模型使用限制。</p>
+        <p class="src">来源：<a href="https://openai.com/index/voyager">OpenAI：Introducing Voyager</a>；<a href="https://openai.com/index/introducing-gpt-6-2-cyber">OpenAI：Introducing GPT-6.2 Cyber</a>；<a href="https://e-acc.ai/zh/daily/2026-12-22">e/acc 日报（2026-12-22）</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3><span class="tag tag-cat">产品发布</span> Meta：Muse Network；字节跳动：Seedance 2.6 API 开放</h3>
+        <div class="meta">Meta Newsroom，2026-12-21；郭震 AI，2026-12-21 15:48（UTC+8）</div>
+        <p>Meta 推出 Muse Network（详见板块 2）。字节跳动通过火山引擎方舟平台和 BytePlus 向国内外开发者开放 Seedance 2.6 标准版 API，单次请求可生成 4 到 30 秒、最高 4K 的视频；该系列取消了 480p 输出和低分辨率草稿模式，Flash 版本新增 1080p 生成能力，其 API 预计一周内开放。</p>
+        <p class="src">来源：<a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta：Muse Network</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3><span class="tag tag-cat">融资</span> Earendil 2500 万美元种子轮；Databricks 40 亿美元融资报道</h3>
+        <div class="meta">TechCrunch / 郭震 AI，2026-12-21 / 12-22</div>
+        <p>Earendil 在发布 Pi Roam 的同时宣布由 USV、Accel 与 Balderton 领投的 2500 万美元种子轮。郭震 AI 援引 IBS Intelligence 报道称 Databricks 完成 40 亿美元融资，公开报道未披露投资方、估值与资金用途（<span class="tag tag-warn">待核实</span>）。</p>
+        <p class="src">来源：<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3><span class="tag tag-cat">技术突破</span> OpenHands 加入 micro1；紫东太初开源 ZDTaichu5.1-4B</h3>
+        <div class="meta">OpenHands 博客，2026-12-21；郭震 AI，2026-12-21 12:06（UTC+8）</div>
+        <p>OpenHands 宣布 28 人团队加入 micro1。OpenHands 称对客户和社区而言开源平台、模型选择和智能体运行位置的控制不变；开源侧将继续投入 OpenHands 作为 Harness，SaaS 与开源用户可选择共享数据以换取免费 token；企业侧 OpenHands 继续提供控制平面，与 micro1 的 Cortex 结合形成反馈回路。紫东太初宣布全面开源面向物理世界理解与长程具身行动的多模态具身基座模型 ZDTaichu5.1-4B。</p>
+        <p class="src">来源：<a href="https://www.openhands.dev/blog/openhands-joins-micro1">OpenHands：OpenHands joins micro1</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3><span class="tag tag-cat">政策</span> 芯片出口管制与网络安全相关动态</h3>
+        <div class="meta">AIHOT / 郭震 AI，2026-12-21 / 12-22</div>
+        <p>上期报道美国参议院通过新的芯片出口管制法案。AIHOT 收录的 X 消息称美国国会通过《出口管制现代化法案》，拟禁止向中国出售最强 AI 芯片，并要求中国公司通过云端租用前获得许可；该消息来自社交平台，具体立法进程<span class="tag tag-warn">待核实</span>。郭震 AI 报道，微软 CEO 纳德拉在个人博客撰文批评前沿 AI 实验室制造网络安全困局并从中获利，呼吁更多投入验证优先等防御性技术；另据 Axios 报道，OpenAI 与 Anthropic 正向部分合作伙伴推销未发布前沿模型的付费抢先访问权，一些谈判涉及九位数美元级别合同。</p>
+        <p class="src">来源：<a href="https://x.com/rohanpaul_ai/status/2135141246738022910">X：Rohan Paul</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <p class="note">本期未检索到百度、阿里、月之暗面在 12 月 21–22 日的新模型或融资公告；阿里 Qwen4 Max 在模型榜的位置见板块 7。</p>
+    </section>
+
+    <!-- S5 -->
+    <section class="sec" id="s5">
+      <h2>💊 AI 制药板块</h2>
+      <div class="item">
+        <h3>深圳肽盛生物完成近亿元 Pre-A+ 轮融资</h3>
+        <div class="meta"><span class="tag tag-cat">融资</span>下一分子，2026-12-21 09:52（UTC+8）</div>
+        <p>深圳肽盛生物科技有限公司宣布完成近亿元 Pre-A+ 轮融资，中山安士制药、格力产投等参与投资，凯乘资本担任长期独家财务顾问；领投方与估值未披露。资金主要用于口服环肽、核药靶向肽等核心管线研发及多靶点高通量筛选平台升级。公司称其 3S 多样性实体库约含 1.5 亿条实体多肽，干湿闭环将苗头分子验证周期压缩至 3 至 6 天。</p>
+        <p class="src">来源：<a href="https://drughot.com/items/hf5b15bojotdrf8xtwt0fgkq4">下一分子：深圳肽盛生物完成近亿元Pre-A+轮融资</a>。</p>
+      </div>
+      <div class="item">
+        <h3>晶泰科技与溪砾科技合作的 AI+RNA 小分子 RTX-117 完成中国 I 期临床</h3>
+        <div class="meta"><span class="tag tag-cat">管线与临床</span>下一分子 AI 制药日报，2026-12-21 08:30（UTC+8）· AI 辅助研发 · 在研管线</div>
+        <p>晶泰科技与溪砾科技合作研发的口服小分子 1 类创新药 RTX-117 已完成中国 I 期临床试验，并计划于 2027 年上半年启动针对腓骨肌萎缩症（CMT）的 II 期临床研究。原始报道称其为「全国首款 AI+RNA 小分子新药」。RTX-117 处于临床阶段，并非已上市药物。</p>
+        <p class="src">来源：<a href="https://drughot.com/items/z30d7n1xu3fv7e56xf9ipk0v3">下一分子：RTX-117 完成中国 I 期临床</a>；<a href="https://drughot.com/daily/2026-12-22">下一分子 AI 制药日报（2026-12-22）</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Evaxion 与 MSD 达成研究合作，用 AI-Immunology 设计细菌疫苗抗原</h3>
+        <div class="meta"><span class="tag tag-cat">MNC 合作</span>下一分子 / Evaxion，2026-12-22 日报 · AI 从头设计（抗原设计）</div>
+        <p>Evaxion 与 MSD 达成新的研究协议，利用 AI-Immunology 设计针对一种细菌病原体的新型疫苗抗原，重点解决难生产抗原的溶解度差问题，同时保留其天然结构和免疫识别。合作金额未在条目中披露。</p>
+        <p class="src">来源：<a href="https://drughot.com/items/y9vm0l4inaqt914xs406ei8bk">下一分子：Evaxion与MSD达成新研究合作</a>；<a href="https://evaxion.ai/investors/press-releases/?press_release_id=11576">Evaxion 新闻稿</a>。</p>
+      </div>
+      <div class="item">
+        <h3>模型与数据：德睿智药 InteraFold-2.1；深度原理 RD11E 反应数据集</h3>
+        <div class="meta"><span class="tag tag-cat">技术</span>下一分子 AI 制药日报，2026-12-22</div>
+        <p>德睿智药发布 Intera 生命科学基座模型体系中的结构预测模型 InteraFold-2.1 及技术报告，在 FoldBench-AB 九种方法共同评分的 164 个抗体–抗原结合界面上 Top-1 成功率为 81.10%（DockQ ≥ 0.23，133/164），较第二名 Mol-1 高 9.15 个百分点。深度原理公开化学反应数据集 RD11E，收录 1.3 亿个分子构型、超过 111 万条 DFT 计算反应记录，覆盖 11 种常见化学元素，规模为此前最大 DFT 化学反应数据集的 6 倍，并发布反应网络生成模型 ReactNexus。</p>
+        <p class="src">来源：<a href="https://drughot.com/daily/2026-12-22">下一分子 AI 制药日报（2026-12-22）</a>。</p>
+      </div>
+      <div class="item">
+        <h3>干湿闭环：百图生科、深圳先进院与未知君共建合成生物世界模型创新联合体</h3>
+        <div class="meta"><span class="tag tag-cat">CRO / 干湿闭环</span>下一分子，2026-12-21 17:00（UTC+8）</div>
+        <p>百图生科与中国科学院深圳先进技术研究院、未知君在第七届生物制造产业大会上联合共建合成生物世界模型创新联合体，围绕数据资源建设与模型应用、打通干湿闭环、建设 AI 原生数据工厂三方面合作。</p>
+        <p class="src">来源：<a href="https://drughot.com/items/hx99tl0j95f9xhw0tadlihwbr">下一分子：百图生科携手深圳先进院、未知君共建合成生物世界模型创新联合体</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Edison Kosmos GxP Runtime；MD Anderson PRIMER 临床决策框架；10x Genomics 临床合作</h3>
+        <div class="meta"><span class="tag tag-cat">合规 / 临床决策 / 数据</span>下一分子，2026-12-21 / 12-22</div>
+        <p>Edison Scientific 推出 Kosmos GxP Runtime（KGR），一个隔离运行时，用于执行经人工审核批准的 GxP 合规工作流，并明确排除非确定性 AI 组件（2026-12-21 08:00）。MD 安德森癌症中心等机构在 medRxiv 发布预印本，介绍 AI 临床决策框架 PRIMER，用于判断哪些药物推进 III 期及招募哪些患者；在 13 个药物研发项目的模拟验证中，传统 II 期决策的推进后验证成功率为 28.0%，PRIMER-Ref 和 PRIMER-IPD 分别为 39.9% 和 39.2%，但其中 10 组由 II 期患者拆分模拟，约 40% 并非真实 III 期结果（2026-12-22 08:15）。10x Genomics 过去一年宣布 8 项临床研究合作，将单细胞、空间组学数据与患者临床结局连接（2026-12-22 07:57）。PRIMER 与 10x 两条属于 AI 辅助研发决策与数据建设。</p>
+        <p class="src">来源：<a href="https://drughot.com/items/wf90cq5l7c87tebee6gnxvr1x">下一分子：Kosmos 如何支持 GxP 工作流</a>；<a href="https://edisonscientific.com/news/how-kosmos-supports-gxp-workflows">Edison Scientific</a>；<a href="https://drughot.com/items/ql59ob6y8i8pf2hl29vr54box">下一分子：PRIMER</a>；<a href="https://drughot.com/items/s2hdz7ebqurrp2rm7yn2ovuew">下一分子：10x Genomics 临床合作</a>。</p>
+      </div>
+      <p class="note">同期下一分子还收录 Ipsen 与 Corellia、信达生物与浦合医药、安进与 Soufflé 等交易，条目未显示其为 AI 制药交易，故未列入。本期未检索到专门针对 AI 制药的新政策监管文件；与 AI 研究相关的防护限制见板块 4。</p>
+    </section>
+
+    <!-- S6 -->
+    <section class="sec" id="s6">
+      <h2>🌐 本体生态公司动态</h2>
+      <div class="item">
+        <h3>The Graph：Ormi 在 The Graph 网络上推出 Subgraph 网关</h3>
+        <div class="meta">The Graph 博客，2026-12-21</div>
+        <p>Ormi 成为 The Graph 网络上的第三个网关，也是 The Graph Foundation 认可的第二个独立网关。Ormi 的 Subgraph 平台（前身为 0xGraph）遵循 Subgraph 标准，现有 Subgraph 无需改代码即可迁移。在 Ormi 的 Network 计划中，客户照常部署 Subgraph，由 Ormi 发布到 The Graph 网络、由独立 Indexer 提供服务；客户用银行卡向 Ormi 付款，由 Ormi 处理 GRT、托管和 Indexer 付款。团队可以让繁忙的 Subgraph 留在 Ormi 专用基础设施上，把较轻的 Subgraph 放到网络上。</p>
+        <p class="src">来源：<a href="https://thegraph.com/blog/ormi-gateway-launch/">The Graph：Ormi Launches Subgraph Gateway on The Graph Network</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Palantir：Pilot 与 HUD 拨款监督系统</h3>
+        <div class="meta">Foundry News，2026-12-21 / 12-22（UTC+8）</div>
+        <p>Pilot 生成基于 Ontology 的应用，详见板块 3。Foundry News 援引 Bloomberg Government 12 月 21 日报道称，Palantir 正在部署美国住房和城市发展部（HUD）的新拨款管理系统；USAspending 记录显示 HUD 在一项 AI 拨款情报平台订单上向 Palantir 承担 1040 万美元，订单期限为 2026 年 9 月 16 日至 2027 年 9 月 15 日，潜在结束日期为 2031 年 9 月 15 日。HUD 于 12 月 14 日向所有受助方开放 HUGS 受助方门户；其隐私声明称硬性标记必须由人工审核员处理。</p>
+        <p class="src">来源：<a href="https://foundrynews.org/posts/palantir-reportedly-deploys-huds-grant-oversight-system">Foundry News：Palantir reportedly deploys HUD's grant oversight system</a>。</p>
+      </div>
+      <div class="item">
+        <h3>OriginTrail DKG：与上期相比无新版本</h3>
+        <div class="meta">GitHub Releases，2026-12-22 读取</div>
+        <p>OriginTrail DKG 最新版本仍为 v10.2.2（2026-12-18 20:38，UTC+8 发布），与上期相比没有新版本。</p>
+        <p class="src">来源：<a href="https://github.com/OriginTrail/dkg/releases">OriginTrail DKG Releases</a>。</p>
+      </div>
+      <div class="item">
+        <h3>HashKey 与港科大：用 480 个 AI 智能体评估 2027 数字资产展望</h3>
+        <div class="meta">郭震 AI，2026-12-21 15:02（UTC+8）</div>
+        <p>HashKey Group 联合香港科技大学研究团队发布《2027 年数字资产行业十大展望》，首次引入 480 个 AI 智能体对十大展望逐项作出独立概率评估，共形成 4800 项判断。报告显示十项展望中有七项综合实现概率超过 50%。</p>
+        <p class="src">来源：<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <p class="note">The Graph 博客上的《A New Mandate for The Graph Foundation》在列表中与 12 月文章相邻，但文章元数据显示日期为 2026 年 8 月，本期不作为新动态收录。本期未检索到 OriginTrail、Palantir 等公司新的融资公告。</p>
+    </section>
+
+    <!-- S7 -->
+    <section class="sec" id="s7">
+      <h2>📊 AI 模型比较（Artificial Analysis 能力榜）</h2>
+      <p class="note">读取时间：2026 年 12 月 22 日约 08:38 与 08:45（UTC+8），两次读取结果一致。Intelligence Index 仍为 <strong>v5.1</strong>，与上期相同，因此本期分数可与上期直接比较；不同版本之间不可直接比较。括号内为推理档位。</p>
+      <div class="item">
+        <h3>Intelligence Index v5.1：Claude Opus 5.6（Max）登顶</h3>
+        <p>与上期相比：有分数条目由 94 个变为 97 个，新增 Claude Opus 5.6 与 Sonnet 5.6 的各推理档位等条目，原 Claude Opus 5.5 与 Sonnet 5.5 条目不再列出。上期榜首 Claude Fable 5.2（Max，61.62）本期位列第 3。</p>
+        <table>
+          <thead><tr><th>#</th><th>模型（推理档位）</th><th>厂商</th><th>Intelligence Index v5.1</th><th>价格 $/百万 token（输入 / 输出）</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Claude Opus 5.6（Max，Default Fallback）</td><td>Anthropic</td><td>64.82</td><td>4 / 20</td></tr>
+            <tr><td>2</td><td>Claude Opus 5.6（Xhigh，Default Fallback）</td><td>Anthropic</td><td>61.99</td><td>4 / 20</td></tr>
+            <tr><td>3</td><td>Claude Fable 5.2（Max，Default Fallback）</td><td>Anthropic</td><td>61.62</td><td>8 / 40</td></tr>
+            <tr><td>4</td><td>GPT-6.3 Astra（Max）</td><td>OpenAI</td><td>61.46</td><td>8 / 40</td></tr>
+            <tr><td>5</td><td>Claude Opus 5.6（High，Default Fallback）</td><td>Anthropic</td><td>61.20</td><td>4 / 20</td></tr>
+            <tr><td>6</td><td>Claude Sonnet 5.6（Max，Default Fallback）</td><td>Anthropic</td><td>59.14</td><td>2 / 10</td></tr>
+            <tr><td>7</td><td>Gemini 4 Neon（Xhigh）</td><td>Google</td><td>59.10</td><td>3 / 15</td></tr>
+            <tr><td>10</td><td>Claude Opus 5.6（Medium，Default Fallback）</td><td>Anthropic</td><td>58.91</td><td>4 / 20</td></tr>
+            <tr><td>11</td><td>Claude Opus 5.6（Low，Default Fallback）</td><td>Anthropic</td><td>58.71</td><td>4 / 20</td></tr>
+            <tr><td>17</td><td>Gemini Helium（Xhigh）</td><td>Google</td><td>54.76</td><td>1.5 / 7.5</td></tr>
+            <tr><td>36</td><td>Kimi K3.1 Pro（开放权重中最高）</td><td>Kimi</td><td>43.06</td><td>2 / 10</td></tr>
+            <tr><td>37</td><td>MiniMax-M4（Max）</td><td>MiniMax</td><td>42.71</td><td>0.8 / 3.1</td></tr>
+            <tr><td>41</td><td>Qwen4 Max</td><td>Alibaba</td><td>39.24</td><td>1.5 / 4.5</td></tr>
+            <tr><td>45</td><td>DeepSeek V4.1 Flash 1214（Max，开放权重）</td><td>DeepSeek</td><td>37.67</td><td>0.3 / 1.2</td></tr>
+            <tr><td>46</td><td>SubQ Savant 1.5</td><td>Subquadratic</td><td>37.42</td><td>0.1 / 0.5</td></tr>
+            <tr><td>47</td><td>GLM-5.4（Max）</td><td>Z.ai</td><td>37.17</td><td>1.4 / 4.4</td></tr>
+            <tr><td>48</td><td>Muse Ember 1.1（Max）</td><td>Meta</td><td>37.09</td><td>0.07 / 0.35</td></tr>
+          </tbody>
+        </table>
+        <p>Artificial Analysis 文章称：Opus 5.6（max）在 Intelligence Index 上得 65 分（文章取整），比此前榜首 Fable 5.2 高 3 分、比 Opus 5.5 高 10 分；Opus 5.6（low）得分高于 Opus 5.5（max）（59 对 55）。Opus 5.6（xhigh）与 Fable 5.2（max）得分相当，每任务成本约为其 10%（3.35 美元对 32.63 美元）。两个新模型在 AA-Briefcase 上低于各自前代：Opus 5.6 为 1758 Elo，Opus 5.5 为 1789；Sonnet 5.6 为 1732，Sonnet 5.5 为 1804。Opus 5.6（max）在 Terminal-Bench 4.1 上为 73%，在 AutomationBench-AA 上为 92%。</p>
+        <p class="src">来源：<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis：Models Leaderboard</a>；<a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">Artificial Analysis：Claude Opus 5.6 takes the #1 spot</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Coding Agent Index v2.1：Claude Code + Opus 5.6 进入前五</h3>
+        <p>Coding Agent Index 仍为 v2.1，由 FrontierCode-AA 2.0、Terminal-Bench 4.1、SWE-Atlas-QnA-AA 组成；与上期相比有分数条目由 94 个增加到 107 个。</p>
+        <table>
+          <thead><tr><th>#</th><th>智能体 - 模型</th><th>Coding Agent Index v2.1</th><th>Terminal-Bench 4.1</th><th>平均每任务成本（$）</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Perplexity CLI - Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)</td><td>60.2</td><td>67.7%</td><td>10.92</td></tr>
+            <tr><td>2</td><td>GitHub Copilot - Copilot Fusion (max)</td><td>60.1</td><td>71.2%</td><td>4.13</td></tr>
+            <tr><td>3</td><td>Claude Code - Claude Opus 5.6（Max）</td><td>59.8</td><td>68.7%</td><td>10.92</td></tr>
+            <tr><td>4</td><td>Claude Code - Claude Opus 5.6（Xhigh）</td><td>59.7</td><td>66.7%</td><td>3.11</td></tr>
+            <tr><td>5</td><td>Claude Code - Claude Opus 5.6（High）</td><td>58.7</td><td>64.6%</td><td>2.06</td></tr>
+            <tr><td>6</td><td>Antigravity CLI - Gemini 4 Neon（Xhigh）</td><td>58.6</td><td>65.2%</td><td>6.86</td></tr>
+            <tr><td>7</td><td>Claude Code - Claude Fable 5.2（Xhigh）</td><td>58.5</td><td>64.1%</td><td>15.47</td></tr>
+            <tr><td>8</td><td>Devin Fusion CLI - Claude Opus 5.5 Max + GPT-6 Luna High</td><td>58.4</td><td>62.6%</td><td>8.75</td></tr>
+            <tr><td>41</td><td>DSH - DeepSeek V4.1 Flash 1214（Max）</td><td>49.0</td><td>54.0%</td><td>0.43</td></tr>
+          </tbody>
+        </table>
+        <p>与上期相比：前两名不变；Claude Code - Claude Opus 5.6 的三个档位新进入第 3–5 位，Antigravity CLI - Gemini 4 Neon（Xhigh）由第 3 位降至第 6 位。DSH - DeepSeek V4.1 Flash 1214（Max）分数仍为 49.0，排名由上期第 31 位变为第 41 位，变化来自新增条目。</p>
+        <p class="src">来源：<a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis：Coding Agents</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Decision Index v2.1 与近期新模型</h3>
+        <p>Decision Index 仍为 v2.1，前三名与上期一致：Salesforce Koa Decisions（Preview）80.64、GLiDE v1.3 79.14、Gemini Decision 2 78.63。近期新模型方面，Claude Opus 5.6 与 Sonnet 5.6 已进入 Intelligence Index；OpenAI 的 GPT-Ada 目前通过 Voyager 计划有限开放，本期榜单中未见其条目。Fireworks 发布对 MiniMax M4 的智能体评测，称其在专用智能指数（SII）前 10 中是唯一开源模型，单任务成本约为次低模型的一半。</p>
+        <p class="src">来源：<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index">Artificial Analysis：Decision Index</a>；<a href="https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/">Fireworks：MiniMax M4 agent performance and cost</a>；<a href="https://openai.com/index/voyager">OpenAI：Voyager</a>。</p>
+      </div>
+      <div class="insight"><strong>模型能力洞察：</strong>在同一 v5.1 版本下，榜首更替来自新模型而非评测变化。Opus 5.6 的低档位（Low）得分已高于部分前代旗舰的最高档位，且 Artificial Analysis 指出节省来自每任务使用更少的 token，而非单价下降；但两个新模型在 AA-Briefcase 上低于前代，说明综合指数领先不等于所有工作流都领先。对需要选型的团队，建议同时看推理档位、每任务成本和面向具体工作流的评测。</div>
+    </section>
+
+    <!-- S8 -->
+    <section class="sec" id="s8">
+      <h2>🚀 新兴 AI Agent 产品与产品形态</h2>
+      <h3>a) 新产品发现</h3>
+      <div class="item">
+        <h3>小团子 App：4B 端侧模型 + 多智能体 Harness</h3>
+        <div class="meta">量子位；郭震 AI，2026-12-21</div>
+        <p>由李笛及原微软小冰创始团队组建的明日新程推出消费级 AI 产品小团子 App，采用 4B 端侧模型与多智能体 Harness；安卓版已上架，iOS 版计划元旦后推出。报道称近万人内测的 30 日留存超过 40%。</p>
+        <p class="src">来源：<a href="https://www.qbitai.com/2026/12/518289.html">量子位</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Earendil Pi Roam：面向多人的开源智能体操作系统</h3>
+        <div class="meta">TechCrunch，2026-12-21</div>
+        <p>Pi Roam 让多名用户共同构建、共享和运行长时运行的智能体（详见板块 2）。</p>
+        <p class="src">来源：<a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/">TechCrunch</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Claude 3D Builds：用对话设计可 3D 打印的模型</h3>
+        <div class="meta">Claude 博客，2026-12-21</div>
+        <p>Anthropic 推出 Claude 3D Builds，通过对话设计可 3D 打印的实物模型，面向 Pro、Max、Ultra 计划以测试版提供。</p>
+        <p class="src">来源：<a href="https://claude.com/blog/claude-3d-builds">Claude：Claude 3D Builds</a>。</p>
+      </div>
+      <h3>b) 产品形态变化</h3>
+      <div class="item">
+        <h3>Meta Muse Network：从单个个人智能体到智能体之间的协作网络</h3>
+        <div class="meta">Meta Newsroom，2026-12-21</div>
+        <p>Muse Network 让用户的 Muse 与信任之人的 Muse 在后台协作处理日程、信息传递与跟进，并提供连接对象、分享范围和交互批准的控制（详见板块 2）。Sprint Reply 宣布 easyJet 与 easyJet Holidays 的航班和度假预订已可在 Muse 内端到端完成。</p>
+        <p class="src">来源：<a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta：Muse Network</a>；<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Google Antigravity 云端智能体向免费用户开放</h3>
+        <div class="meta">郭震 AI，2026-12-21 18:55（UTC+8）；AI Agent Store</div>
+        <p>Google 把 Antigravity 的云端（远程）智能体向免费用户开放，用户无需依赖本地电脑即可运行多智能体协作任务，会话在云端继续。AI Agent Store 称免费与 Plus 用户受每周额度限制，且只能使用 Gemini Helium 与 Hydrogen。</p>
+        <p class="src">来源：<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>；<a href="https://aiagentstore.ai/ai-agent-news/this-week">AI Agent Store 本周新闻</a>。</p>
+      </div>
+      <h3>c) 新增功能</h3>
+      <div class="item">
+        <h3>Claude Code v2.1.354：默认切换到 Opus 5.6 / Sonnet 5.6</h3>
+        <div class="meta">GitHub Releases，2026-12-22 03:35（UTC+8）</div>
+        <p>新增 Claude Opus 5.6 与 Sonnet 5.6，在多数计划和提供商上成为默认 Opus / Sonnet 模型，均为 100 万 token 上下文；Opus 5.6 与 Sonnet 5.6 的 effort 从 medium 开始，此前为 5.5 保存的档位不会继承。Enterprise 计划上两个新模型初始关闭，需管理员开启。另新增向支持的连接器发送本地文件、保存连接器提供的文件等功能。与上期相比，Claude Code 最新版本由 v2.1.353 更新为 v2.1.354。</p>
+        <p class="src">来源：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354">Claude Code v2.1.354</a>。</p>
+      </div>
+      <div class="item">
+        <h3>Rovo：Rovo Chat 即将支持运行 Forge 技能</h3>
+        <div class="meta">Atlassian 社区发布说明（经 Atlasphere 追踪），2026-12-21</div>
+        <p>该功能推出后，Jira、Confluence、Bitbucket 和 Rovo Home 中的 Rovo Chat 用户可以在斜杠菜单中选择已安装应用的 Forge 技能；只有用户选择时 Rovo 才使用该技能，随后按技能说明执行并可调用应用的动作。</p>
+        <p class="src">来源：<a href="https://atlasphere.org/updates/rovo">Atlasphere：Rovo updates</a>；<a href="https://community.atlassian.com/release-notes/2xzdQ3ClD9NPDVhXzojaxI">Atlassian Community：Run Forge skills in Rovo Chat</a>。</p>
+      </div>
+      <div class="item">
+        <h3>OpenAI Skydive 限时向更多用户免费开放</h3>
+        <div class="meta">郭震 AI，2026-12-22 01:04（UTC+8）</div>
+        <p>OpenAI 通过假日推广把电脑控制智能体 Skydive 开放给 ChatGPT Plus 与 Business Standard 用户免费试用，每人每周 60 分钟，只能使用默认模式；推广于太平洋时间 1 月 2 日上午 10 点结束，英国、瑞士和欧洲经济区不在范围内。</p>
+        <p class="src">来源：<a href="https://zglg.work/ai/news">郭震 AI 资讯</a>。</p>
+      </div>
+      <h3>d) 使用方式</h3>
+      <div class="item">
+        <h3>Opus 5.6 使用指南：交给它更大的任务并控制长时运行</h3>
+        <div class="meta">Anthropic（claude.dev 博客），2026-12-21</div>
+        <p>指南介绍如何把更大的任务交给 Opus 5.6、让它依据图纸和截图工作，以及控制长时间运行。文中对比显示 Opus 5.6 会做更多检查，因此不少任务耗时比 Opus 5.5 更长；例如在 12 张旧建筑维修图纸任务中，Opus 5.6 五次运行都正确得出抽查的 31 项数量、门窗数据。</p>
+        <p class="src">来源：<a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/">Claude.dev：Getting the most out of Opus 5.6</a>。</p>
+      </div>
+      <p class="note">产品追踪（2026-12-22 早上读取）：Grok Bot 更新日志仍显示「Updated Dec 20, 2026」；飞书「AI 同事」更新日志最新条目仍为 2026.12.17；WorkBuddy 更新日志最新版本仍为 5.12.5；Manus 更新追踪最新条目仍为 12 月 18 日。以上与上期相比均无新条目。本期未检索到钉钉 AI Agent、Glean agents 在 12 月 21–22 日的新功能发布。</p>
+    </section>
+
+    <!-- S9 -->
+    <section class="sec" id="s9">
+      <h2>⚙️ Agent Harness、运行架构与新技术</h2>
+      <div class="item">
+        <h3>DeepSeek Harness：与上期相比无新版本</h3>
+        <div class="meta">GitHub Releases，2026-12-22 读取</div>
+        <p>deepseek-ai/deepseek-harness 最新发布仍为 dsh-v0.3.0-rc.4（2026-12-17 19:51，UTC+8），与上期一致。在 Coding Agent Index v2.1 中，DSH - DeepSeek V4.1 Flash 1214（Max）仍为 49.0 分，平均每任务成本 0.43 美元（见板块 7）。</p>
+        <p class="src">来源：<a href="https://github.com/deepseek-ai/deepseek-harness/releases">DeepSeek Harness Releases</a>。</p>
+      </div>
+      <h3>a) 执行架构：DuetHarness 策略与 Harness 双向协同优化</h3>
+      <div class="item">
+        <p>arXiv:2612.30014 指出智能体能力同时取决于策略（模型）与 Harness（调解与环境交互的可执行运行时），现有工作多只优化一侧。DuetHarness 把二者的交互建模为共同收益博弈，交替更新：固定策略时，编辑器根据运行反馈修改 Harness；固定 Harness 时，策略针对当前和历史 Harness 训练。解决的问题是策略与 Harness 各自更新会改变对方面对的问题。论文为研究方法，本期未确认是否公开代码，可复现性<span class="tag tag-warn">待核实</span>。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.30014">arXiv:2612.30014</a>。</p>
+      </div>
+      <h3>b) 长任务能力：CONCORD 自适应分解；DynaCAST 干预驱动的持久状态</h3>
+      <div class="item">
+        <p>arXiv:2612.29807 提出 Confidence Coordination（CONCORD）框架，通过自适应分解和基于蒙特卡洛树搜索的执行处理长周期任务：分解让子问题更易解决，但带来协调与状态传递成本；框架利用置信度估计和依赖检查探索不同的部分解，允许子问题包含多个执行步骤。arXiv:2612.30799 提出 DynaCAST，在可重置环境中通过目标、物理世界与路线干预生成受控未来，据此确定长期智能体的持久目标、世界与计划寄存器应保留哪些状态差异。两者均为论文方法。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.29807">arXiv:2612.29807</a>；<a href="https://arxiv.org/abs/2612.30799">arXiv:2612.30799</a>。</p>
+      </div>
+      <h3>c) 上下文管理：GateTree 门控式共享上下文</h3>
+      <div class="item">
+        <p>arXiv:2612.30161 指出并行多智能体共享中间发现时，共享信息可能过时或不适用，从而传播缺乏依据的假设并造成重复工作。GateTree 维护两个并行分支（保守与探索），由 GateAgent 检查共享记录的来源与适用范围并为各分支选择上下文，自适应规划器再据此和执行反馈修改分支目标与验证目标。论文称在 SWE-bench Pro、纯文本 HLE 和 GAIA2 上，两种骨干模型下 GateTree 的平均 Pass@2 均最高。代码是否公开<span class="tag tag-warn">待核实</span>。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.30161">arXiv:2612.30161</a>。</p>
+      </div>
+      <h3>d) 多智能体：SpecLM 投机执行突破「依赖墙」；智能体团队的失对齐扩散</h3>
+      <div class="item">
+        <p>arXiv:2612.30721 认为智能体集群加速有限的深层原因是任务依赖：下游智能体等待上游最终输出，独立工作耗尽后新增智能体闲置，论文称之为「依赖墙」。SpecLM 是去中心化智能体集群，对同伴尚未完成的草稿进行投机执行；上游草稿更新时，向下游传播有针对性的增量，使下游增量合并而非回滚。论文在 Claude Code（Opus 5.5）上评估科学、编程和数学任务，四个智能体时分别比对照快 2.34 倍、1.75 倍和 2.50 倍。</p>
+        <p>arXiv:2612.31309 从学习理论角度分析智能体团队中的失对齐扩散：在看似无害的条件下，部分智能体少量的初始失对齐可能迅速传播，使几乎任何行为（包括不安全行为）都被视为可接受。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.30721">arXiv:2612.30721</a>；<a href="https://arxiv.org/abs/2612.31309">arXiv:2612.31309</a>。</p>
+      </div>
+      <h3>e) 能力扩展：LangSmith 持久智能体原语；scenario-labs/skills</h3>
+      <div class="item">
+        <p>LangChain 12 月 19 日的文章给出 Watch mode、Goals、Heartbeat、Dreaming 等可组合原语及调度工具代码，属于可参照实现的产品文档（详见板块 2）。GitHub Trending 上的 scenario-labs/skills 通过 Scenario MCP 为智能体提供图像、视频、音频和 3D 生成技能，并在花费前报价（详见板块 1）。</p>
+        <p class="src">来源：<a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">LangChain：Patterns for building persistent agents</a>；<a href="https://github.com/scenario-labs/skills">GitHub：scenario-labs/skills</a>。</p>
+      </div>
+      <h3>f) 运行质量：DuoGate 动作与上下文双门控；工具写入文件的「先写后执行」问题</h3>
+      <div class="item">
+        <p>arXiv:2612.29806 指出 LLM 智能体可能在未执行任务所需动作的情况下报告成功。DuoGate 将动作控制与选择性上下文适配结合：动作分支依据可用证据检查部分提议、引导恢复并保留纠正反馈；上下文分支根据结果与执行信号选择学习更新，候选指导经独立准入检查后才进入供后续提示使用的手册。</p>
+        <p>arXiv:2612.30297 研究「先写后执行」问题：编程智能体的工具服务常被限制在项目目录内，但开发者之后会运行它写入的构建脚本、生成模块或 Git 钩子，每一步都被允许。论文在包含合法交接的工作负载上评估多类防御，发现没有放行步骤时，各配置要么放过载荷、要么破坏交接；限制开发者消费命令则能在不牺牲无需环境权限的交接的情况下，阻止载荷接触开发者专属的秘密与端点，但载荷仍会运行。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.29806">arXiv:2612.29806</a>；<a href="https://arxiv.org/abs/2612.30297">arXiv:2612.30297</a>。</p>
+      </div>
+      <p class="note">LangChain 发布的「当前模型在真实 Agent 场景中的四类失当行为」报告（AIHOT 收录，原文 https://www.langchain.com/blog/how-current-models-misbehave）在本期抓取时返回 404，未能核对原文，故不展开。</p>
+    </section>
+
+    <!-- S10 -->
+    <section class="sec" id="s10">
+      <h2>🧠 Agent 记忆、企业知识与本体驱动执行</h2>
+      <h3>a) 记忆机制：版本化记忆、IMPRINT 检索与静默遗忘</h3>
+      <div class="item">
+        <p>arXiv:2612.30884 介绍一个已部署的广告主支持助手长期记忆系统：写入时区分「新增」与「替换」，保留被取代的记录并可检索，同时链接到其后继记录，因此提到旧账号 ID 的查询可以取回当前账号。两周 A/B 测试中，每组由服务专家审核 200 个回访账号的回复，把过时信息当作当前信息的回复比例从 11.4% 降至 2.3%，被评为满意的比例从 64.2% 升至 72.8%；记忆读取中位数 38 毫秒，95 分位 92 毫秒。</p>
+        <p>arXiv:2612.30095 认为长期对话记忆的瓶颈在于以稠密向量余弦相似度排序的检索原语，因为个人回忆依赖稀有的用户专属标识。IMPRINT 用单个 Token Profile Table 作为 IDF 加权倒排索引，索引时不调用 LLM、查询时不需要 GPU；论文称在 LoCoMo 与 LongMemEval 上比此前最强记忆系统最多提升 15.8 个 Recall@3 和 3.9 个 QA-F1。arXiv:2612.30181 将记忆维护导致先前可回答的问题变得不可回答的现象形式化为「静默遗忘」，提出 MemRetain，用历史问题对当前记忆回放作为保留奖励。arXiv:2612.30091 研究重排序能否解决对话记忆中的时间冲突。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.30884">arXiv:2612.30884</a>；<a href="https://arxiv.org/abs/2612.30095">arXiv:2612.30095</a>；<a href="https://arxiv.org/abs/2612.30181">arXiv:2612.30181</a>；<a href="https://arxiv.org/abs/2612.30091">arXiv:2612.30091</a>。</p>
+      </div>
+      <h3>b) 企业知识理解：企业上下文与本体语义中枢；经济世界模型中的本体</h3>
+      <div class="item">
+        <p>53AI 刊发的用友/友智库文章把企业上下文描述为数据、本体、流程、知识等认知资产，并以「企业数据—本体模型—智能平台—智能服务」四层架构说明本体作为智能体语义中枢的作用（详见板块 3）。arXiv:2612.31123 讨论构建经济世界模型的可扩展架构，其五个要素之一是用共享语言表达经济实体与交互先验知识的本体，另一要素是把本体与真实世界测量连接起来的感知层。</p>
+        <p class="src">来源：<a href="https://www.53ai.com/news/zhishiguanli/2026122164297.html">53AI：企业AI真正的门槛，不是大模型，而是企业上下文</a>；<a href="https://arxiv.org/abs/2612.31123">arXiv:2612.31123</a>。</p>
+      </div>
+      <h3>c) 动态知识：EvoLog 用演化日志跟踪知识状态</h3>
+      <div class="item">
+        <p>arXiv:2612.30707 指出 RAG 语料演化会使检索器返回已变化或过时的事实。EvoLog 把过时知识视为状态跟踪问题：把每次更新与对应的已有知识关联，并在演化日志中显式记录其状态变化，使检索器能直接识别并排除失效信息，减少对生成模型事后辨别无效证据的依赖；原始文档仍作为检索与生成的直接证据保留。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.30707">arXiv:2612.30707</a>。</p>
+      </div>
+      <h3>d) 知识到行动：Pilot 基于 Ontology 生成应用与动作；本体的操作与回写</h3>
+      <div class="item">
+        <p>Foundry News 介绍的 Pilot 会复用或（在允许时）创建对象类型、动作类型、链接类型等 Ontology 实体，并通过 Global Branching 与提案合并，再生成使用 Ontology SDK 的 React 应用（详见板块 3）。用友文章举例：本体的操作、回写与通知让智能体在识别采购报价异常后触发比价、通知采购员确认，确认后回写 ERP 生成订单。</p>
+        <p class="src">来源：<a href="https://foundrynews.org/posts/palantirs-pilot-builds-ontology-backed-react-apps-from-a-plain-english-prompt">Foundry News：Pilot</a>；<a href="https://www.53ai.com/news/zhishiguanli/2026122164297.html">53AI</a>。</p>
+      </div>
+      <h3>e) 可信交互：ProvMem 持久记忆的提交授权；授权漂移与自然语言治理编译</h3>
+      <div class="item">
+        <p>arXiv:2612.31089 指出持久记忆智能体复用过去的观察与摘要来提出持久动作时，真实记录本身不能确立对某个具体操作、目标、载荷和执行上下文的当前授权。ProvMem 是应用层监控器：通过可信解析器核验当前证据或重建来源，检查签发方密钥授权，并对完整动作授权；只有完全一致或规范等价的提议才自动执行，实质性变更需要新的、绑定版本的确认；隔离执行器在记录结果的 PostgreSQL 事务中再次检查授权证书、快照、确认、nonce 与幂等键。</p>
+        <p>arXiv:2612.29904 定义「授权漂移」：连续的策略更新允许了最初被拒绝的请求，却没有相应的可信授权。AuthDiff 比较同一请求在每次更新前后的决策，并在线拒绝被标记的更新；论文称在 Progent 下评估的 11 个智能体模型都出现漂移。arXiv:2612.29911 提出环境感知框架，把自然语言治理策略编译为可执行的 Cedar 授权策略，在 20 个领域、1.2 万条策略上达到 98.9% 的模式有效编译率和 92.6% 的闭环授权准确率。</p>
+        <p class="src">来源：<a href="https://arxiv.org/abs/2612.31089">arXiv:2612.31089</a>；<a href="https://arxiv.org/abs/2612.29904">arXiv:2612.29904</a>；<a href="https://arxiv.org/abs/2612.29911">arXiv:2612.29911</a>。</p>
+      </div>
+    </section>
+
+    <!-- S11 -->
+    <section class="sec" id="s11">
+      <h2>💡 今日推荐阅读</h2>
+      <div class="item">
+        <h3>Foundry News：Palantir's Pilot builds Ontology-backed React apps from a plain-English prompt</h3>
+        <div class="meta">Foundry News，2026-12-22 01:05（UTC+8）</div>
+        <p>推荐理由：完整描述了从自然语言提示到基于 Ontology 的应用的路径——复用或新建对象、动作、链接类型，经 Global Branching 与提案合并，再生成 OSDK 代码并通过 CI 发布；对设计「本体即应用」的生成流程和变更治理有直接参考价值。</p>
+        <p class="src">链接：<a href="https://foundrynews.org/posts/palantirs-pilot-builds-ontology-backed-react-apps-from-a-plain-english-prompt">https://foundrynews.org/posts/palantirs-pilot-builds-ontology-backed-react-apps-from-a-plain-english-prompt</a></p>
+      </div>
+      <div class="item">
+        <h3>LangChain：Patterns for building persistent agents</h3>
+        <div class="meta">LangChain 博客，2026-12-19</div>
+        <p>推荐理由：把持久智能体拆成 Watch mode、Goals、Skills、Heartbeat、Dreaming 和子智能体等可组合原语，并给出记忆文件结构与调度工具代码；适合设计主动式、长任务 Agent 的运行架构时对照。</p>
+        <p class="src">链接：<a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">https://www.langchain.com/blog/patterns-for-building-persistent-agents</a></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>本早报由狙击日报自动生成</p>
+      <p>生成时间：2026-12-22 08:48（UTC+8）</p>
+    </footer>
+  </div>
+</body>
+</html>
