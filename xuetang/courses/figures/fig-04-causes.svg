@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="720" viewBox="0 0 760 720" role="img" aria-label="图4">
+  <rect width="760" height="720" fill="#ffffff"/>
+  <style>
+    text { font-family: Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+  </style>
+  
+  <text x="380" y="40" text-anchor="middle" class="title">图 4　个人的快，怎样被组织吸收掉</text>
+  <text x="380" y="68" text-anchor="middle" class="sub">四条常见原因，最后都落到交付没有同步变快</text>
+  <rect x="140" y="92" width="480" height="78" rx="12" fill="#4f46e5"/>
+  <text x="380" y="124" text-anchor="middle" class="h" fill="#ffffff">起点：个人用 AI 写代码更快了</text>
+  <text x="380" y="150" text-anchor="middle" font-size="14" fill="#eef2ff">产出更多，提交更多，自己感觉更轻松</text>
+  <text x="380" y="196" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+
+  <rect x="36" y="214" width="336" height="110" rx="12" fill="#f7f8fc" stroke="#c7d2fe"/>
+  <text x="204" y="252" text-anchor="middle" class="h" fill="#4338ca">瓶颈挪走了</text>
+  <text x="204" y="280" text-anchor="middle" class="b">编码变快，评审、测试、</text>
+  <text x="204" y="304" text-anchor="middle" class="b">发布没有一起变快</text>
+
+  <rect x="388" y="214" width="336" height="110" rx="12" fill="#f7f8fc" stroke="#c7d2fe"/>
+  <text x="556" y="252" text-anchor="middle" class="h" fill="#4338ca">范围悄悄变大</text>
+  <text x="556" y="280" text-anchor="middle" class="b">写起来更容易，就更容易</text>
+  <text x="556" y="304" text-anchor="middle" class="b">多做不一定有用的功能</text>
+
+  <rect x="36" y="340" width="336" height="110" rx="12" fill="#f7f8fc" stroke="#c7d2fe"/>
+  <text x="204" y="378" text-anchor="middle" class="h" fill="#4338ca">返工变多了</text>
+  <text x="204" y="406" text-anchor="middle" class="b">改动更大，缺陷和重复</text>
+  <text x="204" y="430" text-anchor="middle" class="b">代码增加，后面要还债</text>
+
+  <rect x="388" y="340" width="336" height="110" rx="12" fill="#f7f8fc" stroke="#c7d2fe"/>
+  <text x="556" y="378" text-anchor="middle" class="h" fill="#4338ca">快停在个人身上</text>
+  <text x="556" y="406" text-anchor="middle" class="b">好用的方法没变成团队</text>
+  <text x="556" y="430" text-anchor="middle" class="b">共用的做法，交接会断</text>
+
+  <text x="380" y="482" text-anchor="middle" fill="#b45309" font-size="18">▼</text>
+  <rect x="70" y="500" width="620" height="180" rx="14" fill="#865418"/>
+  <text x="380" y="560" text-anchor="middle" class="h" fill="#ffffff">结果：组织的交付周期</text>
+  <text x="380" y="590" text-anchor="middle" class="h" fill="#ffffff">和吞吐量常常不动</text>
+  <text x="380" y="626" text-anchor="middle" font-size="15" fill="#fdecc8">有的组织会有提升，但通常小于编码环节的提速</text>
+  <text x="380" y="652" text-anchor="middle" font-size="15" fill="#fdecc8">交付变多，也不等于稳定性一起变好</text>
+
+</svg>

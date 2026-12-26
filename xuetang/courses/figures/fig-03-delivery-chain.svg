@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="760" viewBox="0 0 760 760" role="img" aria-label="图3">
+  <rect width="760" height="760" fill="#ffffff"/>
+  <style>
+    text { font-family: Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+  </style>
+  
+  <text x="380" y="40" text-anchor="middle" class="title">图 3　一次交付是一条链</text>
+  <text x="380" y="68" text-anchor="middle" class="sub">不是一次写代码。整条链仍受后面没变快的环节限制</text>
+  
+    <rect x="90" y="96" width="580" height="70" rx="12" fill="#f7f8fc" stroke="#d5d9e6"/>
+    <circle cx="128" cy="131" r="16" fill="#667eea"/>
+    <text x="128" y="137" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
+    <text x="164" y="126" class="h" fill="#1f2937">需求澄清</text>
+    <text x="164" y="150" font-size="14" fill="#5b6472">要做什么、做到什么程度</text>
+    <text x="380" y="186" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="90" y="188" width="580" height="70" rx="12" fill="#f7f8fc" stroke="#d5d9e6"/>
+    <circle cx="128" cy="223" r="16" fill="#667eea"/>
+    <text x="128" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
+    <text x="164" y="218" class="h" fill="#1f2937">方案对齐</text>
+    <text x="164" y="242" font-size="14" fill="#5b6472">和产品、其他团队说清楚</text>
+    <text x="380" y="278" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="90" y="280" width="580" height="70" rx="12" fill="#4f46e5" stroke="#4f46e5"/>
+    <circle cx="128" cy="315" r="16" fill="#ffffff"/>
+    <text x="128" y="321" text-anchor="middle" font-size="15" font-weight="700" fill="#4f46e5">3</text>
+    <text x="164" y="310" class="h" fill="#ffffff">编码实现</text>
+    <text x="164" y="334" font-size="14" fill="#eef2ff">AI 主要加速这一段</text>
+    <text x="380" y="370" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="90" y="372" width="580" height="70" rx="12" fill="#f7f8fc" stroke="#d5d9e6"/>
+    <circle cx="128" cy="407" r="16" fill="#667eea"/>
+    <text x="128" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text>
+    <text x="164" y="402" class="h" fill="#1f2937">代码评审</text>
+    <text x="164" y="426" font-size="14" fill="#5b6472">别人要看懂，而且要排队</text>
+    <text x="380" y="462" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="90" y="464" width="580" height="70" rx="12" fill="#f7f8fc" stroke="#d5d9e6"/>
+    <circle cx="128" cy="499" r="16" fill="#667eea"/>
+    <text x="128" y="505" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text>
+    <text x="164" y="494" class="h" fill="#1f2937">测试验证</text>
+    <text x="164" y="518" font-size="14" fill="#5b6472">确认没有把旧功能弄坏</text>
+    <text x="380" y="554" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="90" y="556" width="580" height="70" rx="12" fill="#f7f8fc" stroke="#d5d9e6"/>
+    <circle cx="128" cy="591" r="16" fill="#667eea"/>
+    <text x="128" y="597" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text>
+    <text x="164" y="586" class="h" fill="#1f2937">发布上线</text>
+    <text x="164" y="610" font-size="14" fill="#5b6472">发布窗口、联调、线上观察</text>
+    
+  <rect x="70" y="650" width="620" height="86" rx="12" fill="#fbf2e2" stroke="#e6d3b4"/>
+  <text x="380" y="684" text-anchor="middle" class="h" fill="#865418">评审、测试、发布如果还是原来的速度</text>
+  <text x="380" y="712" text-anchor="middle" class="b">代码会更快堆到前面，局部的快被等待吃掉</text>
+
+</svg>

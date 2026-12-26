@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="660" viewBox="0 0 760 660" role="img" aria-label="图6">
+  <rect width="760" height="660" fill="#ffffff"/>
+  <style>
+    text { font-family: Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+  </style>
+  
+  <text x="380" y="40" text-anchor="middle" class="title">图 6　怎样把个人的快传到组织交付上</text>
+  <text x="380" y="68" text-anchor="middle" class="sub">换更强的模型不够，要把编码之外的环节一起改</text>
+  
+    <rect x="40" y="100" width="680" height="78" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <circle cx="82" cy="139" r="18" fill="#4f46e5"/>
+    <text x="82" y="145" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
+    <text x="116" y="132" class="h">先承认落差</text>
+    <text x="116" y="158" class="s">不要用代码行数、生成率或“感觉快了”代替交付结果</text>
+    <text x="380" y="200" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="40" y="204" width="680" height="78" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <circle cx="82" cy="243" r="18" fill="#4f46e5"/>
+    <text x="82" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text>
+    <text x="116" y="236" class="h">把个人经验变成共用做法</text>
+    <text x="116" y="262" class="s">提示词、规范和验收标准拿出来，让团队能复用</text>
+    <text x="380" y="304" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="40" y="308" width="680" height="78" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <circle cx="82" cy="347" r="18" fill="#4f46e5"/>
+    <text x="82" y="353" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text>
+    <text x="116" y="340" class="h">补上评审和测试</text>
+    <text x="116" y="366" class="s">先让验证跟得上生成速度，再继续加快写代码</text>
+    <text x="380" y="408" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="40" y="412" width="680" height="78" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <circle cx="82" cy="451" r="18" fill="#4f46e5"/>
+    <text x="82" y="457" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">4</text>
+    <text x="116" y="444" class="h">管住范围</text>
+    <text x="116" y="470" class="s">编码变便宜以后，更要决定什么值得做</text>
+    <text x="380" y="512" text-anchor="middle" fill="#667eea" font-size="18">▼</text>
+    <rect x="40" y="516" width="680" height="78" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <circle cx="82" cy="555" r="18" fill="#4f46e5"/>
+    <text x="82" y="561" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">5</text>
+    <text x="116" y="548" class="h">改度量</text>
+    <text x="116" y="574" class="s">看交付周期、完成的需求数、变更失败，而不是代码量</text>
+    
+
+</svg>
