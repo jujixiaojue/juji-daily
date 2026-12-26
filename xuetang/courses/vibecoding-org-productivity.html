@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>为什么 Vibe Coding 让个人提效了，组织却没有提效｜狙击学堂</title>
+  <meta name="description" content="调研国内外公开讨论和数据：为什么 vibe coding 让个人感觉更快，组织的交付却常常没有同步变快。">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .article figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .answer {
+      margin: 1rem 0 1.4rem;
+      padding: 1rem 1.1rem;
+      border-left: 4px solid #667eea;
+      border-radius: 0 12px 12px 0;
+      background: #eef2ff;
+    }
+    .answer p { margin: 0.35rem 0; }
+  </style>
+</head>
+<body class="course-page">
+  <div class="wrap">
+    <nav class="topnav" aria-label="站点导航">
+      <a class="brand" href="../"><img class="brand-mark" src="../assets/jj-icon.png" width="28" height="28" alt=""><span class="brand-text">狙击学堂</span></a>
+      <div class="topnav-links">
+        <a href="../">课程目录</a>
+        <a href="../../">狙击日报</a>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <aside class="toc" aria-label="页内目录">
+        <h2>目录</h2>
+        <ol>
+          <li><a href="#s1">先说结论</a></li>
+          <li><a href="#s2">先分清两种提效</a></li>
+          <li><a href="#s3">国内外看到的同一道落差</a></li>
+          <li><a href="#s4">编码只是交付链上的一段</a></li>
+          <li><a href="#s5">写得越快，后面越容易堵住</a></li>
+          <li><a href="#s6">范围会悄悄变大</a></li>
+          <li><a href="#s7">返工会把速度吐回去</a></li>
+          <li><a href="#s8">体感会骗人，经验也容易停在个人手里</a></li>
+          <li><a href="#s9">为什么一个人做的时候是真的快</a></li>
+          <li><a href="#s10">组织怎样才能接住个人的快</a></li>
+          <li><a href="#s11">来源与需要保留的不确定之处</a></li>
+        </ol>
+      </aside>
+
+      <div class="reading-column">
+        <header class="course-hero">
+          <a class="back" href="../">← 返回目录</a>
+          <h1>为什么 Vibe Coding 让个人提效了，组织却没有提效</h1>
+          <p class="summary">个人用 AI 写代码更快了，团队的需求交付却常常没有同步变快。本文对照国外的 Faros、DORA、METR、Atlassian，以及国内的快手、腾讯等公开讨论，说明这道落差从哪里来，以及组织要改的是哪一段，而不是再换一个更会写代码的模型。</p>
+          <div class="tags">
+            <span class="tag">产品调研</span>
+            <span class="tag">原理解析</span>
+          </div>
+          <div class="course-meta">
+            <span>整理日期：2026-12-27（UTC+8）</span>
+          </div>
+          <div class="scope">
+            <strong>资料范围：</strong>依据公开网页、研究报告说明和媒体报道整理，检索日期 2026-12-27。文中数字都对应文末来源。不同研究的口径不一样：有的是遥测，有的是问卷，有的是企业自己披露，不能直接加总或互相换算。图是根据这些公开说法画的示意，不是某一家机构的原图。
+          </div>
+        </header>
+
+        <article class="article">
+          <section id="s1">
+            <h2>1. 先说结论</h2>
+            <div class="answer">
+              <p><strong>个人提效，多半发生在“把代码写出来”这一段。组织提效，看的是一个需求从提出、对齐、评审、测试，到上线并真正被用上的整条链。</strong></p>
+              <p>Vibe coding 把前一段变便宜、变快了。后面那些要等人、要核对、要一起决定的环节，并没有因为模型更会写代码就自动变快。省下来的时间，很容易耗在排队、沟通、返工，以及多做出来却不一定有用的功能上。</p>
+              <p>所以常见的结果不是“AI 没用”，而是“个人这边的快，没有变成组织这边的交付”。也不是所有组织都完全没提升。有的组织报告了提升，但幅度往往小于编码环节的缩短；交付变多时，稳定性也不一定一起变好。</p>
+            </div>
+          </section>
+
+          <section id="s2">
+            <h2>2. 先分清两种提效</h2>
+            <p>Vibe coding 通常指：人主要描述想要什么，让 AI 生成大部分代码，自己再看、再改、再往下推。对一个人来说，这件事很直接。想法在自己脑子里，生成结果自己就能判断，改完自己就能跑起来。周末项目从一个月变成一个周末，这种体验是真实的。</p>
+            <p>组织里的交付不是这样结束的。一个需求要先说清楚，可能要和其他团队对齐接口，写完要有人评审，还要测试、发布。只要其中一段还是原来的速度，前面写得再快，需求也不会按同样的比例更快到达用户手里。</p>
+            <p>快手在复盘里把这件事写成一个不等式：用 AI 开发工具，不等于个人提效；个人提效，也不等于组织提效。他们观察到，工程师主观上觉得编码效率提升了 20% 到 40%，但多数人并没有因此接下更多需求，个人的需求交付数没有显著上升；组织整体的需求吞吐量和交付周期，也没有明显改善。<a href="https://www.infoq.cn/article/9rX1Ov951gKtaTmQb8Jq" target="_blank" rel="noopener noreferrer">InfoQ：快手 AI 研发范式</a></p>
+
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="figures/fig-01-two-speeds.svg" alt="对比图：个人自己闭环所以感觉提效，组织要穿过评审测试发布所以交付常常不动">
+              </div>
+              <figcaption class="figure-caption">图 1　个人提效和组织提效，量的不是同一段路。</figcaption>
+            </figure>
+          </section>
+
+          <section id="s3">
+            <h2>3. 国内外看到的同一道落差</h2>
+            <p>这个问题不是某一家公司的感受。国外的遥测和调研、国内大厂的复盘，说法并不完全一样，但方向接近：个人产出或个人感受上去了，组织层面的交付没有按同样幅度上去。</p>
+
+            <h3>国外</h3>
+            <p>Faros AI 在 2025 年的报告里，分析了 1 万多名开发者、1,255 个团队的遥测。在 AI 采用程度高的团队里，开发者完成的任务多了 21%，合并的拉取请求多了 98%；但拉取请求的评审时间增加了 91%，平均一次改动的规模增加了 154%，每位开发者对应的缺陷增加了 9%。报告的结论是：AI 编码助手提高了开发者的产出，却没有提高公司的生产力。团队层面看到的变化，汇总到公司层面后，和吞吐、交付指标、质量指标之间没有显著相关。<a href="https://www.faros.ai/blog/ai-software-engineering" target="_blank" rel="noopener noreferrer">Faros：AI Productivity Paradox</a></p>
+            <p>Google 的 DORA 2025 报告调查了近 5,000 名技术从业者。90% 的受访者在工作中使用 AI，超过 80% 认为 AI 提高了自己的效率。和上一年不同，这一年 AI 采用与交付吞吐量、产品表现呈正相关，说明团队在学习怎么用。但 AI 采用与交付稳定性仍然是负相关。DORA 的概括是：AI 会放大团队原有的状态。协作顺的团队会更有效，本来就割裂的团队，弱点会被照出来。<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" target="_blank" rel="noopener noreferrer">Google Cloud：2025 DORA 报告</a>　<a href="https://blog.google/technology/developers/dora-report-2025/" target="_blank" rel="noopener noreferrer">Google：开发者如何使用 AI</a></p>
+            <p>Atlassian 2025 年的开发者体验调研覆盖 6 个国家的 3,500 名开发者和管理者。99% 的开发者说用 AI 省了时间，68% 说每周省下超过 10 小时。同一份调研也说，开发者只有大约 16% 的时间在写代码；50% 的人每周仍因组织低效丢掉 10 小时以上，90% 的人丢掉 6 小时以上。省下来的时间和被组织摩擦吃掉的时间，叠在一起看，就解释了为什么个人觉得轻松了，整体却不一定更快。<a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025" target="_blank" rel="noopener noreferrer">Atlassian：AI adoption is rising, but friction persists</a></p>
+            <p>咨询公司 SIA 在 2026 年 3 月直接把这种现象叫作 vibe coding 的生产力悖论：写代码的速度明显上去了，组织拿到的价值没有按同样速度上去。他们认为，约束已经不在生成代码有多快，而在软件组织本身怎么运转。<a href="https://www.sia-partners.com/en/insights/publications/fixing-vibe-coding-productivity-paradox" target="_blank" rel="noopener noreferrer">SIA：Fixing the Vibe Coding Productivity Paradox</a></p>
+
+            <h3>国内</h3>
+            <p>腾讯 2025 年披露的研发数据提供了一个不完全是“零提升”的对照。报道称，超过 90% 的工程师在用 AI 编程助手，50% 的新增代码由 AI 辅助生成；在 AI 辅助下，平均编码时间缩短 40%，整体研发效能提升超过 20%。编码时间缩短的幅度，大于整体效能提升的幅度。这说明组织可以有提升，但提升不会自动等于编码环节省下的那一截。<a href="https://finance.sina.com.cn/tech/it/2025-10-24/doc-infuyrfq6957124.shtml" target="_blank" rel="noopener noreferrer">新浪科技：腾讯 2025 研发大数据报告</a></p>
+            <p>到 2026 年，腾讯云副总裁刘毅的说法更直接：个人提效不等于组织提效；大量超级个体，不代表就是超级团队。报道还转述，腾讯内部代码接受率从 2022 年的 23%，到 2025 年底大部分研发团队超过 90% 的代码由 AI 生成。他梳理的路径是：先培养会用 AI 的个人，再把个人经验沉淀成可复用的技能和助理，再放进真实流程，最后由管理部门做成本、安全和权限治理。<a href="https://finance.sina.com.cn/wm/2026-06-08/doc-iniatatk5406094.shtml" target="_blank" rel="noopener noreferrer">新浪财经：腾讯 AI 三年</a></p>
+            <p>快手后来的公开分享继续用同一句话。2026 年 10 月的技术沙龙上，快手方面复盘时仍看到个体提效不等于组织提效，并指出两类卡点：能力强的人没有把方法沉淀下来，带不动团队；团队引入了很多数字员工，但协作链路上的上下文不完整，所以效率一般。<a href="https://baby.ifeng.com/c/8xkg4kbnW2Q" target="_blank" rel="noopener noreferrer">凤凰网：从个人提效转向组织提效</a></p>
+            <p>腾讯云开发者社区 2026 年 7 月的一篇文章，标题就是“个人提效不等于团队增效”。它把落差解释成成本结构错位：AI 降低的是写代码的成本，没有同时降低业务理解、需求对齐、评审和测试协同的成本。<a href="https://cloud.tencent.com/developer/article/2708341" target="_blank" rel="noopener noreferrer">腾讯云开发者社区：AI Coding 落地真相</a> 这是一篇经验文章，里面若干行业比例没有给出可核对的原始出处，本文不采用那些比例，只采用它和上述研究一致的解释。</p>
+
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="figures/fig-02-data.svg" alt="对照表：Faros、DORA、Atlassian、腾讯、快手在个人侧和组织侧的公开数字">
+              </div>
+              <figcaption class="figure-caption">图 2　几组公开数字放在一起看。口径不同，只用来对照方向，不能当成同一个指标。</figcaption>
+            </figure>
+          </section>
+
+          <section id="s4">
+            <h2>4. 编码只是交付链上的一段</h2>
+            <p>如果把一次交付画成一条链，编码只是中间一段：需求澄清、方案对齐、编码、评审、测试、发布。AI 首先加速的是编码。Atlassian 所说的“开发者大约 16% 的时间在写代码”，就是在提醒：就算这一段快很多，它也只占一周工作的一小部分。</p>
+            <p>融管理社区转述的一篇讨论，把这件事说成两道鸿沟。第一道在个人到团队之间：评审要排队，测试环境要等，联调要等人开会。第二道在团队到组织之间：需求供给跟不上，压测排不上，发布窗口卡住。局部变快之后，等待、沟通和返工会把速度重新吸收掉。<a href="https://www.rongpm.com/column/efficiency-paradox-38wd.html" target="_blank" rel="noopener noreferrer">融管理社区：每个人都快了，交付却没快</a></p>
+            <p>Faros 用类似的说法解释自己的数据：编码上的收益，会在评审瓶颈、脆弱的测试和偏慢的发布流水线面前蒸发。系统的速度，受最慢的那一段限制。</p>
+
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="figures/fig-03-delivery-chain.svg" alt="流程图：需求澄清到发布上线的交付链，只有编码实现被标成变快">
+              </div>
+              <figcaption class="figure-caption">图 3　编码变快，不等于整条交付链变快。</figcaption>
+            </figure>
+          </section>
+
+          <section id="s5">
+            <h2>5. 写得越快，后面越容易堵住</h2>
+            <p>AI 不只是让同一个人写得更快，还会让提交变得更多、更大。Faros 看到高采用团队合并的拉取请求多了 98%，平均改动规模大了 154%，评审时间却增加了 91%。生成代码的速度上去了，看代码的人并没有按同样比例增加。</p>
+            <p>评审变慢，不只是因为数量。评审的人往往没有坐在生成这段代码的对话旁边。提交记录能看到改了什么，却不一定看得到为什么这样改、试过什么、排除了什么。看不懂，就会拖长，或者草草通过。前者让交付变慢，后者把问题留给后面。</p>
+            <p>DORA 2025 的稳定性结果，和这件事是连着的。变更量增加以后，如果自动化测试、版本控制和反馈回路跟不上，交付更容易不稳。松耦合、反馈快的团队更容易拿到收益；系统耦得紧、流程慢的团队，收益很小，甚至看不到。<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" target="_blank" rel="noopener noreferrer">Google Cloud：AI 是放大器</a></p>
+          </section>
+
+          <section id="s6">
+            <h2>6. 范围会悄悄变大</h2>
+            <p>还有一个不那么显眼的原因：写代码变容易之后，团队更容易答应更多事情。</p>
+            <p>Kelsus 的 Jon Christensen 写过一个很具体的场景：团队觉得自己明明写得更快了，却仍被问为什么没有更快。他的解释是，大家确实写得更快，同时也在写更多。以前不会排进这个迭代的“顺便做一下”，现在因为成本看起来很低，就被加进去了。编码变快了，周围的发现、决策、评审、集成、测试、发布并没有一起变快。如果多做出来的功能并没有被用上，组织看到的就不是提效，而是更多库存和以后的维护。<a href="https://renaissance.kelsus.com/p/why-cant-our-dev-team-vibe-code-as" target="_blank" rel="noopener noreferrer">Kelsus：Why can't our dev team vibe code as fast as me?</a></p>
+            <p>这也解释了为什么“产出变多”不能直接当成“组织提效”。合并了更多拉取请求，只说明写出来并合进去的改动更多。组织关心的是：这些改动有没有缩短交付，有没有变成用户用得上的结果。</p>
+          </section>
+
+          <section id="s7">
+            <h2>7. 返工会把速度吐回去</h2>
+            <p>快，如果带着更多返工，组织账上不一定是赚的。</p>
+            <p>Faros 的数据里，AI 采用和每位开发者缺陷增加 9%、平均改动规模增加 154% 同时出现。他们也看到一些结构指标未必变差，比如部分数据里的代码异味更少、测试覆盖更高。所以不能简单说 AI 代码一定更差。更稳妥的说法是：量上来了，改动变大了，缺陷也有所增加，后面的评审和测试压力更大。</p>
+            <p>GitClear 对代码变更的长期观察，补充的是维护这一侧。它 2025 年前后对 2020 到 2024 年约 2.11 亿行变更的总结指出：复制粘贴的占比从 2020 年的 8.3% 升到 2024 年的 12.3%；表示重构的“移动”代码从 24.1% 降到 9.5%；新代码在两周内又被改掉的比例从 3.1% 升到 5.7%。这些变化和 AI 辅助写码的普及发生在同一时期，说明短期产出和长期可维护性可能在往不同方向走。<a href="https://www.jonas.rs/2025/02/09/report-summary-gitclear-ai-code-quality-research-2025.html" target="_blank" rel="noopener noreferrer">GitClear 2025 研究摘要</a> 这是二手摘要，不是 GitClear 报告原文；它说明的是相关趋势，不能单独证明每一处重复代码都是 AI 造成的。</p>
+            <p>国内讨论里也有同样的担心：需求没说清时，AI 会补全；上下文不够时，AI 会猜。当时看起来完成了，后面要花时间维护和返工。融管理社区那篇转述把这叫作“借来的快”。</p>
+
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="figures/fig-04-causes.svg" alt="因果图：个人写代码更快之后，瓶颈转移、范围变大、返工变多、经验停在个人身上，共同导致组织交付不动">
+              </div>
+              <figcaption class="figure-caption">图 4　个人的快，会从几条路上被组织里的等待、范围和返工吸收掉。</figcaption>
+            </figure>
+          </section>
+
+          <section id="s8">
+            <h2>8. 体感会骗人，经验也容易停在个人手里</h2>
+            <p>“我感觉快了”和“这件事真的更快完成了”，不是同一个测量。</p>
+            <p>METR 在 2025 年 7 月公布过一项随机对照试验：16 名熟悉自己开源仓库的资深开发者，完成 246 个真实任务。允许使用 AI 时，完成任务的时间反而长了 19%。开发者事先预期 AI 会让自己快 24%；经历了变慢之后，他们仍然认为 AI 让自己快了 20%。METR 自己强调，这是 2025 年初的工具、在特定场景里的快照，不能推广成“AI 让大多数开发者变慢”。<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">METR：2025 年初的开发者生产力研究</a></p>
+            <p>到 2026 年 2 月，METR 又说明：原来的结果已经过时，他们认为那不再反映当前模型的影响。后续实验因为不少开发者不愿在不能用 AI 的条件下参加，信号变得不可靠。他们根据交流，倾向于认为 2026 年初开发者从 AI 得到的加速，比 2025 年初的估计更大，但数据只能提供很弱的证据。<a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener noreferrer">METR：调整实验设计</a></p>
+            <p>另一项更早的企业实验方向相反。Google 的研究者让 96 名全职工程师完成一项复杂的企业级任务，估计 AI 让完成时间缩短了大约 21%，但置信区间很大。作者也提醒，实验室里的任务效果，不能直接当成整个研发生态的效果。<a href="https://arxiv.org/abs/2410.12944" target="_blank" rel="noopener noreferrer">arXiv:2410.12944</a></p>
+            <p>把这几项放在一起，比较稳的读法是：个人在某些任务上确实可能更快，在另一些熟悉的大型代码库任务上也可能更慢；但人对“自己快了多少”的判断，本身就不可靠。组织如果只收集“感觉提效了多少”的问卷，很容易高估已经传到交付上的收益。</p>
+            <p>经验停在个人手里，是另一层损耗。腾讯的刘毅谈到，最难的坎之一是人不愿意把摸索出来的 AI 工作流交给团队。快手说的“孤岛区”，也是强的人有效，方法却没有变成团队能用的东西。个人会用，组织不会用，超级个体就还只是超级个体。</p>
+          </section>
+
+          <section id="s9">
+            <h2>9. 为什么一个人做的时候是真的快</h2>
+            <p>个人场景里，AI 拿走的往往正是挡在“想法”和“能跑”之间的那一段，而且后面没有一长串别人。</p>
+            <ul>
+              <li>上下文在一个人脑子里，所以判断生成结果比较快。</li>
+              <li>自己就是评审人，没有评审队列。</li>
+              <li>没有跨团队交接，也不用等发布窗口。</li>
+              <li>做的通常是自己要用的东西，范围不容易被别人的“顺便”撑大。</li>
+            </ul>
+            <p>团队把同样的工具发给每个人之后，写代码这一段也可以变快。但原来的瓶颈本来就常常不在打字，而在协调。AI 让需要被协调的改动变多，协调本身却没有自动变快。所以会出现一种别扭的局面：每个人都觉得自己更快了，团队交付却和以前差不多，有时还更慢。</p>
+
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="figures/fig-05-solo-vs-team.svg" alt="对比表：个人项目和团队交付在上下文、评审、交接、范围、责任上的差别">
+              </div>
+              <figcaption class="figure-caption">图 5　同一种 AI 写法，放在个人闭环里和放在团队交付里，后面要经过的人不一样。</figcaption>
+            </figure>
+          </section>
+
+          <section id="s10">
+            <h2>10. 组织怎样才能接住个人的快</h2>
+            <p>国内外的建议并不神秘，而且彼此接近：不要只把 AI 当成更快的编码助手，而要改编码之外的那段路。</p>
+            <ol>
+              <li><strong>先承认落差。</strong>代码生成率、token 用量、提交次数、个人感觉，都不能直接代表组织交付。快手后来把问题改成：怎样用 AI 提高需求的端到端交付效率。</li>
+              <li><strong>把个人经验变成共用做法。</strong>好用的提示、规范和验收标准，要从个人电脑里拿出来，让别人和后续任务能复用。腾讯把这一步放在培养超级个体之后；快手后来概括的“先蒸馏，再折叠”，也是先把团队经验变成 AI 能用的知识和流程。</li>
+              <li><strong>补上评审和测试。</strong>生成变快以后，验证如果还靠人眼慢慢看，队列只会更长。DORA 强调自动化测试和快速反馈；腾讯的公开做法里，也提到写代码的 AI 和评审代码的 AI 不宜是同一个，避免自己检查自己。</li>
+              <li><strong>管住范围。</strong>写代码变便宜，不等于每件能写出来的事都值得做。多出来的功能如果没人用，会变成以后的维护负担。</li>
+              <li><strong>改度量。</strong>更该看的是需求交付周期、完成的需求数、变更失败和返工，而不是代码行数。腾讯 2025 年的数据本身就说明，编码时间缩短 40% 时，整体研发效能提升是超过 20%，两个数字要分开看。</li>
+            </ol>
+            <p>SIA 的判断可以当作收束：只把 AI 当编码助手的组织，拿到的提升有限；把它当成工作方式变化的组织，才更可能把个人速度变成组织结果。DORA 也说，采用本身不够，还要改平台、流程和文化。</p>
+
+            <figure class="figure">
+              <div class="figure-frame">
+                <img src="figures/fig-06-path.svg" alt="流程图：承认落差、沉淀共用做法、补上评审测试、管住范围、改度量">
+              </div>
+              <figcaption class="figure-caption">图 6　把个人的快传到组织交付上，要改的是编码之外的环节。</figcaption>
+            </figure>
+          </section>
+
+          <section id="s11" class="sources">
+            <h2>11. 来源与需要保留的不确定之处</h2>
+            <p>国外来源：</p>
+            <ul>
+              <li>Faros AI，The AI Productivity Paradox Report 2025，2025-07-23：<a href="https://www.faros.ai/blog/ai-software-engineering" target="_blank" rel="noopener noreferrer">https://www.faros.ai/blog/ai-software-engineering</a></li>
+              <li>Google Cloud，Announcing the 2025 DORA Report，2025-09-23：<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" target="_blank" rel="noopener noreferrer">https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report</a></li>
+              <li>Google，How are developers using AI? Inside our 2025 DORA report，2025-09-23：<a href="https://blog.google/technology/developers/dora-report-2025/" target="_blank" rel="noopener noreferrer">https://blog.google/technology/developers/dora-report-2025/</a></li>
+              <li>METR，Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity，2025-07-10：<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/</a></li>
+              <li>METR，We are Changing our Developer Productivity Experiment Design，2026-02-24：<a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener noreferrer">https://metr.org/blog/2026-02-24-uplift-update/</a></li>
+              <li>Paradis 等，How much does AI impact development speed? An enterprise-based randomized controlled trial：<a href="https://arxiv.org/abs/2410.12944" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2410.12944</a></li>
+              <li>Atlassian，AI adoption is rising, but friction persists，2025-07-09：<a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025" target="_blank" rel="noopener noreferrer">https://www.atlassian.com/blog/developer/developer-experience-report-2025</a></li>
+              <li>SIA Partners，Fixing the Vibe Coding Productivity Paradox，2026-03-12：<a href="https://www.sia-partners.com/en/insights/publications/fixing-vibe-coding-productivity-paradox" target="_blank" rel="noopener noreferrer">https://www.sia-partners.com/en/insights/publications/fixing-vibe-coding-productivity-paradox</a></li>
+              <li>Jon Christensen / Kelsus，Why can't our dev team vibe code as fast as me?：<a href="https://renaissance.kelsus.com/p/why-cant-our-dev-team-vibe-code-as" target="_blank" rel="noopener noreferrer">https://renaissance.kelsus.com/p/why-cant-our-dev-team-vibe-code-as</a></li>
+              <li>GitClear 2025 研究的二手摘要：<a href="https://www.jonas.rs/2025/02/09/report-summary-gitclear-ai-code-quality-research-2025.html" target="_blank" rel="noopener noreferrer">https://www.jonas.rs/2025/02/09/report-summary-gitclear-ai-code-quality-research-2025.html</a></li>
+            </ul>
+            <p>国内来源：</p>
+            <ul>
+              <li>InfoQ，3年、1万人，快手技术团队首次系统披露AI研发范式升级历程，2026-02-09：<a href="https://www.infoq.cn/article/9rX1Ov951gKtaTmQb8Jq" target="_blank" rel="noopener noreferrer">https://www.infoq.cn/article/9rX1Ov951gKtaTmQb8Jq</a></li>
+              <li>凤凰网，企业AI生产力走向规模化落地，2026-11-03：<a href="https://baby.ifeng.com/c/8xkg4kbnW2Q" target="_blank" rel="noopener noreferrer">https://baby.ifeng.com/c/8xkg4kbnW2Q</a></li>
+              <li>新浪科技，腾讯官宣AI成果：50%的新增代码由AI辅助生成，2025-10-24：<a href="https://finance.sina.com.cn/tech/it/2025-10-24/doc-infuyrfq6957124.shtml" target="_blank" rel="noopener noreferrer">https://finance.sina.com.cn/tech/it/2025-10-24/doc-infuyrfq6957124.shtml</a></li>
+              <li>新浪财经 / CSDN，腾讯AI三年，代码AI率从23%干到90%，最大的坑不是技术，2026-06-08：<a href="https://finance.sina.com.cn/wm/2026-06-08/doc-iniatatk5406094.shtml" target="_blank" rel="noopener noreferrer">https://finance.sina.com.cn/wm/2026-06-08/doc-iniatatk5406094.shtml</a></li>
+              <li>腾讯云开发者社区，AI Coding 落地真相：个人提效不等于团队增效，2026-07-13：<a href="https://cloud.tencent.com/developer/article/2708341" target="_blank" rel="noopener noreferrer">https://cloud.tencent.com/developer/article/2708341</a></li>
+              <li>融管理社区，每个人都快了，交付却没快，如何破局？，2026-08-27：<a href="https://www.rongpm.com/column/efficiency-paradox-38wd.html" target="_blank" rel="noopener noreferrer">https://www.rongpm.com/column/efficiency-paradox-38wd.html</a></li>
+            </ul>
+            <p>需要保留的不确定之处：</p>
+            <ul>
+              <li>“组织没提效”不是所有来源的统一结论。DORA 2025 认为 AI 采用已与交付吞吐量正相关，只是稳定性仍偏负面。腾讯披露的是整体研发效能提升超过 20%，不是零。更准确的说法是：组织收益通常小于个人或编码环节的提速，而且不稳定、不均匀。</li>
+              <li>METR 2025 年的“慢 19%”已被 METR 自己标为过时，不能用来证明现在的 AI 会让开发者变慢。本文只用它说明：体感和实测可能不一致。</li>
+              <li>腾讯 2025 年报道的“50% 新增代码由 AI 辅助生成”，和 2026 年采访里“2025 年底大部分研发团队超过 90% 的代码由 AI 生成”，时间和口径都不同，不能当成同一个比例。</li>
+              <li>SIA 文中把“多数公司提升 5% 到 10%、少数领先组织 20% 到 60%”归于 2025 DORA 报告。本次没有在 DORA 官方说明里核对到这两个区间，所以正文没有采用。</li>
+              <li>腾讯云开发者社区文章中的“90% 中小团队”“个人提效可达 55%”等比例，没有可核对的原始出处，正文没有采用。</li>
+              <li>融管理社区转述中有“字节 TRAE 超 90% 代码由 AI 生成、写码速度为人工 10 倍，人均需求交付未同比提升”。本次没有找到可核对的原始披露，正文没有采用。</li>
+              <li>GitClear 数字来自二手摘要，且相关不等于因果。</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p>本网页仅供个人学习笔记参考。</p>
+      <p><a href="../">返回课程目录</a> · <a href="../../">狙击日报</a></p>
+    </footer>
+  </div>
+  <script src="../js/course.js"></script>
+</body>
+</html>

@@ -101,6 +101,15 @@ window.JUJI_XUETANG_COURSES = [
     published: "2026-12-21",
     order: 11,
   },
+  {
+    id: "vibecoding-org-productivity",
+    title: "为什么 Vibe Coding 让个人提效了，组织却没有提效",
+    summary:
+      "个人用 AI 写代码更快了，团队的需求交付却常常没有同步变快。本文对照国外的 Faros、DORA、METR、Atlassian，以及国内的快手、腾讯等公开讨论，说明这道落差从哪里来，以及组织要改的是哪一段，而不是再换一个更会写代码的模型。",
+    tags: ["产品调研", "原理解析"],
+    published: "2026-12-27",
+    order: 12,
+  },
 ];
 
 window.JUJI_XUETANG_ALL_TAGS = [

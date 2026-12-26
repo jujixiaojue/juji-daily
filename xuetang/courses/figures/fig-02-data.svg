@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="940" viewBox="0 0 760 940" role="img" aria-label="图2">
+  <rect width="760" height="940" fill="#ffffff"/>
+  <style>
+    text { font-family: Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+  </style>
+  
+  <text x="380" y="40" text-anchor="middle" class="title">图 2　公开数据里的同一道落差</text>
+  <text x="380" y="68" text-anchor="middle" class="sub">口径不同，只对照方向，不能直接相加</text>
+  
+    <rect x="28" y="100" width="704" height="148" rx="12" fill="#ffffff" stroke="#e6e8ef"/>
+    <text x="48" y="130" class="h" fill="#4338ca">Faros 2025 · 国外遥测</text>
+    <rect x="48" y="144" width="320" height="86" rx="8" fill="#eef2ff"/>
+    <text x="64" y="168" class="s">个人 / 编码这边</text>
+    <text x="64" y="194" class="b">高采用团队：完成任务 +21%</text>
+    <text x="64" y="218" class="b">合并 PR +98%</text>
+    <rect x="384" y="144" width="328" height="86" rx="8" fill="#fbf2e2"/>
+    <text x="400" y="168" class="s">组织 / 交付这边</text>
+    <text x="400" y="194" class="b">PR 评审时间 +91%</text>
+    <text x="400" y="218" class="b">公司层面关键指标没有同步改善</text>
+    
+    <rect x="28" y="260" width="704" height="148" rx="12" fill="#ffffff" stroke="#e6e8ef"/>
+    <text x="48" y="290" class="h" fill="#4338ca">DORA 2025 · 国外调研</text>
+    <rect x="48" y="304" width="320" height="86" rx="8" fill="#eef2ff"/>
+    <text x="64" y="328" class="s">个人 / 编码这边</text>
+    <text x="64" y="354" class="b">超过 80% 认为 AI 提高了</text>
+    <text x="64" y="378" class="b">自己的效率</text>
+    <rect x="384" y="304" width="328" height="86" rx="8" fill="#fbf2e2"/>
+    <text x="400" y="328" class="s">组织 / 交付这边</text>
+    <text x="400" y="354" class="b">与交付稳定性仍是负相关</text>
+    <text x="400" y="378" class="b">AI 会放大团队原有的强弱</text>
+    
+    <rect x="28" y="420" width="704" height="148" rx="12" fill="#ffffff" stroke="#e6e8ef"/>
+    <text x="48" y="450" class="h" fill="#4338ca">Atlassian 2025 · 国外调研</text>
+    <rect x="48" y="464" width="320" height="86" rx="8" fill="#eef2ff"/>
+    <text x="64" y="488" class="s">个人 / 编码这边</text>
+    <text x="64" y="514" class="b">99% 的开发者说 AI</text>
+    <text x="64" y="538" class="b">帮自己省了时间</text>
+    <rect x="384" y="464" width="328" height="86" rx="8" fill="#fbf2e2"/>
+    <text x="400" y="488" class="s">组织 / 交付这边</text>
+    <text x="400" y="514" class="b">50% 每周仍因组织低效</text>
+    <text x="400" y="538" class="b">丢掉 10 小时以上</text>
+    
+    <rect x="28" y="580" width="704" height="148" rx="12" fill="#ffffff" stroke="#e6e8ef"/>
+    <text x="48" y="610" class="h" fill="#4338ca">腾讯 2025 研发报告 · 国内披露</text>
+    <rect x="48" y="624" width="320" height="86" rx="8" fill="#eef2ff"/>
+    <text x="64" y="648" class="s">个人 / 编码这边</text>
+    <text x="64" y="674" class="b">平均编码时间缩短 40%</text>
+    <text x="64" y="698" class="b"></text>
+    <rect x="384" y="624" width="328" height="86" rx="8" fill="#fbf2e2"/>
+    <text x="400" y="648" class="s">组织 / 交付这边</text>
+    <text x="400" y="674" class="b">整体研发效能提升超过 20%</text>
+    <text x="400" y="698" class="b">小于编码时间的缩短</text>
+    
+    <rect x="28" y="740" width="704" height="148" rx="12" fill="#ffffff" stroke="#e6e8ef"/>
+    <text x="48" y="770" class="h" fill="#4338ca">快手效能复盘 · 国内实践</text>
+    <rect x="48" y="784" width="320" height="86" rx="8" fill="#eef2ff"/>
+    <text x="64" y="808" class="s">个人 / 编码这边</text>
+    <text x="64" y="834" class="b">主观感觉编码效率</text>
+    <text x="64" y="858" class="b">提升 20%–40%</text>
+    <rect x="384" y="784" width="328" height="86" rx="8" fill="#fbf2e2"/>
+    <text x="400" y="808" class="s">组织 / 交付这边</text>
+    <text x="400" y="834" class="b">个人需求交付数没有显著提升</text>
+    <text x="400" y="858" class="b">组织吞吐和周期也没有明显改善</text>
+    
+
+</svg>

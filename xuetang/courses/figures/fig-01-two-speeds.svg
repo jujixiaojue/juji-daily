@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="700" viewBox="0 0 760 700" role="img" aria-label="图1">
+  <rect width="760" height="700" fill="#ffffff"/>
+  <style>
+    text { font-family: Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+  </style>
+  
+  <text x="380" y="40" text-anchor="middle" class="title">图 1　同一个人，两种速度</text>
+  <text x="380" y="68" text-anchor="middle" class="sub">个人感觉更快，和组织交付变快，不是同一件事</text>
+  <rect x="24" y="90" width="348" height="580" rx="16" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <rect x="388" y="90" width="348" height="580" rx="16" fill="#fbf2e2" stroke="#d6b48a" stroke-width="1.5"/>
+  <text x="198" y="128" text-anchor="middle" class="h" fill="#4338ca">个人这边：自己就能闭环</text>
+  <text x="562" y="128" text-anchor="middle" class="h" fill="#865418">组织这边：要穿过一整条链</text>
+
+  <rect x="48" y="150" width="300" height="78" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="198" y="182" text-anchor="middle" class="b">想法、周末项目</text>
+  <text x="198" y="208" text-anchor="middle" class="s">上下文都在自己脑子里</text>
+  <text x="198" y="250" text-anchor="middle" fill="#667eea" font-size="20">▼</text>
+  <rect x="48" y="264" width="300" height="78" rx="10" fill="#4f46e5"/>
+  <text x="198" y="296" text-anchor="middle" class="b" fill="#ffffff">AI 很快写出代码</text>
+  <text x="198" y="322" text-anchor="middle" font-size="14" fill="#eef2ff">这一段确实经常变快</text>
+  <text x="198" y="364" text-anchor="middle" fill="#667eea" font-size="20">▼</text>
+  <rect x="48" y="378" width="300" height="78" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="198" y="410" text-anchor="middle" class="b">自己看、自己改、自己发布</text>
+  <text x="198" y="436" text-anchor="middle" class="s">没有评审排队和跨团队等待</text>
+  <text x="198" y="478" text-anchor="middle" fill="#667eea" font-size="20">▼</text>
+  <rect x="48" y="492" width="300" height="140" rx="10" fill="#667eea"/>
+  <text x="198" y="548" text-anchor="middle" class="b" fill="#ffffff">结果：个人明显感觉提效</text>
+  <text x="198" y="576" text-anchor="middle" font-size="14" fill="#eef2ff">从想法到能跑起来，路径很短</text>
+
+  <rect x="412" y="150" width="300" height="78" rx="10" fill="#ffffff" stroke="#e6d3b4"/>
+  <text x="562" y="182" text-anchor="middle" class="b">需求澄清、方案对齐</text>
+  <text x="562" y="208" text-anchor="middle" class="s">要和其他人说清楚</text>
+  <text x="562" y="250" text-anchor="middle" fill="#b45309" font-size="20">▼</text>
+  <rect x="412" y="264" width="300" height="78" rx="10" fill="#4f46e5"/>
+  <text x="562" y="296" text-anchor="middle" class="b" fill="#ffffff">编码：AI 让这一段变快</text>
+  <text x="562" y="322" text-anchor="middle" font-size="14" fill="#eef2ff">个人提效主要发生在这里</text>
+  <text x="562" y="364" text-anchor="middle" fill="#b45309" font-size="20">▼</text>
+  <rect x="412" y="378" width="300" height="78" rx="10" fill="#ffffff" stroke="#e6d3b4"/>
+  <text x="562" y="410" text-anchor="middle" class="b">评审、测试、发布、返工</text>
+  <text x="562" y="436" text-anchor="middle" class="s">这些环节往往没有同步变快</text>
+  <text x="562" y="478" text-anchor="middle" fill="#b45309" font-size="20">▼</text>
+  <rect x="412" y="492" width="300" height="140" rx="10" fill="#865418"/>
+  <text x="562" y="540" text-anchor="middle" class="b" fill="#ffffff">结果：组织交付</text>
+  <text x="562" y="566" text-anchor="middle" class="b" fill="#ffffff">常常几乎不动</text>
+  <text x="562" y="594" text-anchor="middle" font-size="14" fill="#fdecc8">省下的时间被等待和返工吸收</text>
+
+</svg>
