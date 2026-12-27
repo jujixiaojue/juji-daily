@@ -110,6 +110,15 @@ window.JUJI_XUETANG_COURSES = [
     published: "2026-12-27",
     order: 12,
   },
+  {
+    id: "saas-agent-app",
+    title: "下一代应用会是 SaaS + Agent 吗：App 不会消失，但会变成只服务一个人的样子",
+    summary:
+      "从产品和使用体验的角度读 LiveUIBench 与公众号文章：智能体越来越强，App 为什么可能更多；个人应用怎样生成、怎样跟着想法变化；以及它离日常好用还有多远。",
+    tags: ["产品调研", "原理解析"],
+    published: "2026-12-27",
+    order: 13,
+  },
 ];
 
 window.JUJI_XUETANG_ALL_TAGS = [

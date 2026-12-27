@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-label="图1 布置书房的两种体验">
+  <rect width="900" height="600" fill="#ffffff"/>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+    .xs { font-size: 13px; fill: #5b6472; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667eea"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+  <text x="450" y="40" text-anchor="middle" class="title">图 1　布置书房：说十遍，不如亲手拉一下</text>
+  <text x="450" y="68" text-anchor="middle" class="sub">人的决定常常是在动手试的过程中做出来的，而不是开口之前就想好了</text>
+  <rect x="24" y="92" width="410" height="440" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="229" y="126" text-anchor="middle" class="h" fill="#334155">只用聊天框</text>
+  <rect x="44" y="146" width="270" height="48" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="58" y="166" text-anchor="start" class="xs" >你</text>
+  <text x="58" y="186" text-anchor="start" class="s" fill="#1f2937">书桌靠右，书架放左。</text>
+  <rect x="144" y="208" width="270" height="48" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="158" y="228" text-anchor="start" class="xs" >助手</text>
+  <text x="158" y="248" text-anchor="start" class="s" fill="#1f2937">好的，建议过道留 80 厘米。</text>
+  <rect x="44" y="270" width="270" height="48" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="58" y="290" text-anchor="start" class="xs" >你</text>
+  <text x="58" y="310" text-anchor="start" class="s" fill="#1f2937">80 厘米够拉开椅子吗？</text>
+  <rect x="144" y="332" width="270" height="48" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="158" y="352" text-anchor="start" class="xs" >助手</text>
+  <text x="158" y="372" text-anchor="start" class="s" fill="#1f2937">一般够，您可以再留宽一些。</text>
+  <rect x="44" y="394" width="270" height="48" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="58" y="414" text-anchor="start" class="xs" >你</text>
+  <text x="58" y="434" text-anchor="start" class="s" fill="#1f2937">那到底多宽才不憋屈……</text>
+  <text x="229" y="490" text-anchor="middle" class="s" fill="#991b1b">每一轮都要重新描述，宽窄只能靠想象</text>
+  <text x="229" y="514" text-anchor="middle" class="xs" >（对话内容为示意）</text>
+  <rect x="466" y="92" width="410" height="440" rx="14" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <text x="671" y="126" text-anchor="middle" class="h" fill="#4338ca">生成一个能亲手操作的书房</text>
+  <rect x="506" y="146" width="330" height="210" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="516" y="160" width="60" height="180" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="546" y="256" text-anchor="middle" class="s" fill="#1e3a8a">书架</text>
+  <rect x="746" y="170" width="80" height="120" rx="4" fill="#fde68a" stroke="#d97706"/>
+  <text x="786" y="236" text-anchor="middle" class="s" fill="#92400e">书桌</text>
+  <rect x="690" y="206" width="40" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-dasharray="4 3"/>
+  <text x="710" y="231" text-anchor="middle" class="xs" fill="#92400e">椅子</text>
+  <line x1="580" y1="320" x2="742" y2="320" stroke="#4f46e5" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="661" y="312" text-anchor="middle" class="xs" fill="#4338ca">过道</text>
+  <text x="671" y="378" text-anchor="middle" class="xs" >可旋转、可缩放，换个角度看</text>
+  <text x="506" y="410" text-anchor="start" class="s" fill="#1f2937">过道宽度</text>
+  <rect x="586" y="402" width="200" height="8" rx="4" fill="#c7d2fe"/>
+  <rect x="586" y="402" width="120" height="8" rx="4" fill="#4f46e5"/>
+  <circle cx="706" cy="406" r="11" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+  <rect x="506" y="430" width="150" height="40" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="581" y="455" text-anchor="middle" class="s" fill="#1f2937">方案一：留 80 厘米</text>
+  <rect x="666" y="430" width="150" height="40" rx="8" fill="#ffffff" stroke="#667eea" stroke-width="1.5"/>
+  <text x="741" y="455" text-anchor="middle" class="s" fill="#4338ca" font-weight="700">方案二：留 95 厘米</text>
+  <text x="671" y="496" text-anchor="middle" class="s" fill="#4338ca">拖一拖、比一比，宽窄自己试出来</text>
+  <text x="671" y="518" text-anchor="middle" class="xs" >（界面为示意，依据公众号描述的演示重画）</text>
+  <text x="450" y="570" text-anchor="middle" class="s" fill="#4338ca">嘴上定规则，手上拿主意：两种方式可以配合，而不是互相替代</text>
+</svg>
