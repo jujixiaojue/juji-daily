@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img" aria-label="图6 生成与持续使用的差距">
+  <rect width="900" height="620" fill="#ffffff"/>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+    .xs { font-size: 13px; fill: #5b6472; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667eea"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+  <text x="450" y="40" text-anchor="middle" class="title">图 6　能生成出来，不等于能一直用下去</text>
+  <text x="450" y="68" text-anchor="middle" class="sub">论文 LiveUIBench 让多个模型走完“打开、提交、修改、重开”的全过程，结果差距很大</text>
+  <rect x="24" y="92" width="410" height="450" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="44" y="126" text-anchor="start" class="h" fill="#4338ca">第一道坎：打开之后</text>
+  <text x="44" y="152" text-anchor="start" class="s" >整体完成得最好的模型 Grok 4.6，共 500 个任务</text>
+  <text x="44" y="184" text-anchor="start" class="b" >应用能正常打开</text>
+  <rect x="44" y="196" width="300" height="26" rx="6" fill="#f1f5f9"/>
+  <rect x="44" y="196" width="294.6" height="26" rx="6" fill="#a5b4fc"/>
+  <text x="354" y="216" text-anchor="start" class="b" font-weight="700">491 / 500</text>
+  <text x="44" y="262" text-anchor="start" class="b" >从头到尾都做对</text>
+  <rect x="44" y="274" width="300" height="26" rx="6" fill="#f1f5f9"/>
+  <rect x="44" y="274" width="58.8" height="26" rx="6" fill="#4f46e5"/>
+  <text x="354" y="294" text-anchor="start" class="b" font-weight="700">98 / 500</text>
+  <text x="44" y="356" text-anchor="start" class="b" fill="#4338ca" font-weight="700">完整做对的不到五分之一（19.6%）</text>
+  <line x1="44" y1="376" x2="414" y2="376" stroke="#e5e7eb"/>
+  <text x="44" y="404" text-anchor="start" class="s" fill="#1f2937">多数模型都能把应用的初始界面搭出来，</text>
+  <text x="44" y="428" text-anchor="start" class="s" fill="#1f2937">可一旦要连续操作、临时改需求、隔天再打开，</text>
+  <text x="44" y="452" text-anchor="start" class="s" fill="#1f2937">能一路做对的只是少数。</text>
+  <text x="44" y="490" text-anchor="start" class="s" fill="#1f2937">出错最多的是“提交”和“修改”：界面在，</text>
+  <text x="44" y="512" text-anchor="start" class="s" fill="#1f2937">但你要的那件事没有被正确完成。</text>
+  <rect x="456" y="92" width="420" height="450" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="476" y="126" text-anchor="start" class="h" fill="#9a5b12">第二道坎：一个应用连着多个服务</text>
+  <text x="476" y="152" text-anchor="start" class="s" >把 17 个模型的结果合起来，能做对的任务比例</text>
+  <text x="476" y="180" text-anchor="start" class="s" fill="#1f2937">只用一个服务</text>
+  <rect x="476" y="190" width="270" height="24" rx="6" fill="#f1f5f9"/>
+  <rect x="476" y="190" width="240.3" height="24" rx="6" fill="#86c9a0"/>
+  <text x="754" y="208" text-anchor="start" class="b" font-weight="700">53.4%</text>
+  <text x="814" y="208" text-anchor="start" class="xs" >134 / 251</text>
+  <text x="476" y="252" text-anchor="start" class="s" fill="#1f2937">一个应用里跨了服务</text>
+  <rect x="476" y="262" width="270" height="24" rx="6" fill="#f1f5f9"/>
+  <rect x="476" y="262" width="44.1" height="24" rx="6" fill="#f0a35e"/>
+  <text x="754" y="280" text-anchor="start" class="b" font-weight="700">9.8%</text>
+  <text x="814" y="280" text-anchor="start" class="xs" >5 / 51</text>
+  <text x="476" y="324" text-anchor="start" class="s" fill="#1f2937">要协调三四个服务</text>
+  <rect x="476" y="334" width="270" height="24" rx="6" fill="#f1f5f9"/>
+  <rect x="476" y="334" width="41.4" height="24" rx="6" fill="#f0a35e"/>
+  <text x="754" y="352" text-anchor="start" class="b" font-weight="700">9.2%</text>
+  <text x="814" y="352" text-anchor="start" class="xs" >12 / 130</text>
+  <text x="476" y="396" text-anchor="start" class="s" fill="#1f2937">后一个应用要用前一个存下的数据</text>
+  <rect x="476" y="406" width="270" height="24" rx="6" fill="#f1f5f9"/>
+  <rect x="476" y="406" width="66.2" height="24" rx="6" fill="#f0a35e"/>
+  <text x="754" y="424" text-anchor="start" class="b" font-weight="700">14.7%</text>
+  <text x="814" y="424" text-anchor="start" class="xs" >10 / 68</text>
+  <text x="476" y="486" text-anchor="start" class="s" fill="#9a5b12" font-weight="700">一旦跨过第二个服务，能做对的比例下降超过五倍。</text>
+  <text x="476" y="514" text-anchor="start" class="s" fill="#1f2937">比如：一边看购物记录，一边安排付款或日程。</text>
+  <text x="450" y="572" text-anchor="middle" class="xs" >左图按论文表 3；右图是 17 个模型中至少有一个做对的比例，属于事后合并，不代表某一个产品的表现</text>
+  <text x="450" y="596" text-anchor="middle" class="xs" >公众号配图里的失败分布，统计的是失败发生在哪一步、哪类检查，不能当作各模型的成功率排名</text>
+</svg>

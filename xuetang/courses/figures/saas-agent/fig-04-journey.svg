@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-label="图4 个人应用的使用过程">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+    .title { font-size: 26px; font-weight: 700; }
+    .sub { font-size: 16px; fill: #5b6472; }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-size: 16px; }
+    .s { font-size: 14px; fill: #5b6472; }
+    .xs { font-size: 13px; fill: #5b6472; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667eea"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+  <text x="450" y="40" text-anchor="middle" class="title">图 4　一个个人应用，要陪你走完这几步才算好用</text>
+  <text x="450" y="68" text-anchor="middle" class="sub">生成出来只是开始，真正决定体验的是后面每一次操作和每一次回来</text>
+  <rect x="24" y="100" width="268" height="150" rx="12" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <circle cx="54" cy="132" r="16" fill="#4f46e5"/>
+  <text x="54" y="138" text-anchor="middle" class="b" fill="#ffffff" font-weight="700">1</text>
+  <text x="80" y="139" text-anchor="start" class="h" >说需求</text>
+  <text x="44" y="180" text-anchor="start" class="s" fill="#1f2937">你：“给我一个地址簿”</text>
+  <text x="44" y="212" text-anchor="start" class="s" fill="#4338ca" font-weight="600">你期待：应用出现了</text>
+  <line x1="294" y1="175" x2="314" y2="175" stroke="#667eea" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="316" y="100" width="268" height="150" rx="12" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <circle cx="346" cy="132" r="16" fill="#4f46e5"/>
+  <text x="346" y="138" text-anchor="middle" class="b" fill="#ffffff" font-weight="700">2</text>
+  <text x="372" y="139" text-anchor="start" class="h" >打开</text>
+  <text x="336" y="180" text-anchor="start" class="s" fill="#1f2937">你：第一次看到界面</text>
+  <text x="336" y="212" text-anchor="start" class="s" fill="#4338ca" font-weight="600">你期待：按钮和输入能用</text>
+  <line x1="586" y1="175" x2="606" y2="175" stroke="#667eea" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="608" y="100" width="268" height="150" rx="12" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <circle cx="638" cy="132" r="16" fill="#4f46e5"/>
+  <text x="638" y="138" text-anchor="middle" class="b" fill="#ffffff" font-weight="700">3</text>
+  <text x="664" y="139" text-anchor="start" class="h" >提交</text>
+  <text x="628" y="180" text-anchor="start" class="s" fill="#1f2937">你：加上家里、公司的地址</text>
+  <text x="628" y="212" text-anchor="start" class="s" fill="#4338ca" font-weight="600">你期待：新记录真的存进去</text>
+  <rect x="24" y="300" width="268" height="150" rx="12" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <circle cx="54" cy="332" r="16" fill="#4f46e5"/>
+  <text x="54" y="338" text-anchor="middle" class="b" fill="#ffffff" font-weight="700">4</text>
+  <text x="80" y="339" text-anchor="start" class="h" >修改</text>
+  <text x="44" y="380" text-anchor="start" class="s" fill="#1f2937">你：把默认地址改成公司</text>
+  <text x="44" y="412" text-anchor="start" class="s" fill="#4338ca" font-weight="600">你期待：改对那一条，别的不动</text>
+  <line x1="294" y1="375" x2="314" y2="375" stroke="#667eea" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="316" y="300" width="268" height="150" rx="12" fill="#eef2ff" stroke="#667eea" stroke-width="1.5"/>
+  <circle cx="346" cy="332" r="16" fill="#4f46e5"/>
+  <text x="346" y="338" text-anchor="middle" class="b" fill="#ffffff" font-weight="700">5</text>
+  <text x="372" y="339" text-anchor="start" class="h" >关掉再打开</text>
+  <text x="336" y="380" text-anchor="start" class="s" fill="#1f2937">你：过半天回来接着用</text>
+  <text x="336" y="412" text-anchor="start" class="s" fill="#4338ca" font-weight="600">你期待：还是那条记录，最新的值</text>
+  <line x1="586" y1="375" x2="606" y2="375" stroke="#667eea" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="608" y="300" width="268" height="150" rx="12" fill="#fff7ed" stroke="#f0c48a" stroke-width="1.5"/>
+  <circle cx="638" cy="332" r="16" fill="#c2853a"/>
+  <text x="638" y="338" text-anchor="middle" class="b" fill="#ffffff" font-weight="700">6</text>
+  <text x="664" y="339" text-anchor="start" class="h" >冒出新想法</text>
+  <text x="628" y="380" text-anchor="start" class="s" fill="#1f2937">你：“再加一个只看未读”</text>
+  <text x="628" y="412" text-anchor="start" class="s" fill="#4338ca" font-weight="600">你期待：旧数据留着，新功能长出来</text>
+  <path d="M 846 250 L 846 280 L 450 280" fill="none" stroke="#667eea" stroke-width="2"/>
+  <path d="M 450 280 L 158 280 L 158 298" fill="none" stroke="#667eea" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="24" y="470" width="852" height="64" rx="12" fill="#fef2f2" stroke="#f0a8a8" stroke-width="1.5"/>
+  <text x="44" y="496" text-anchor="start" class="s" fill="#1f2937">容易被忽略的一种情况：界面提示“已更新”，关掉再打开也还是那条记录，但保存的值其实不是你要的。</text>
+  <text x="44" y="520" text-anchor="start" class="s" fill="#1f2937">论文记录的例子：要求把优先级改成“中”，界面确认了，实际保存的仍是“低”。看起来成功，不等于真的改对。</text>
+</svg>
