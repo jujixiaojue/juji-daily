@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>狙击日报｜2026年12月31日 · AI 每日早报</title>
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-2: #764ba2;
+      --bg: #f5f6fb;
+      --card: #ffffff;
+      --muted: #f8f9fa;
+      --text: #1f2937;
+      --sub: #4b5563;
+      --line: #e5e7eb;
+      --ai: #4f46e5;
+      --warn: #b45309;
+      --ok: #047857;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+    header.hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 32px 28px;
+      box-shadow: 0 16px 40px rgba(102, 126, 234, 0.25);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      opacity: .95;
+      margin-bottom: 12px;
+    }
+    header.hero h1 {
+      margin: 0 0 6px;
+      font-size: 36px;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+    }
+    header.hero .sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      opacity: .92;
+    }
+    header.hero .date {
+      font-size: 14px;
+      opacity: .9;
+      margin-bottom: 14px;
+    }
+    .overview {
+      background: rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+    }
+    .archive {
+      margin: 16px 0 0;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--sub);
+      font-size: 14px;
+      border: 1px solid var(--line);
+    }
+    .sec {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 24px 18px;
+      margin-top: 20px;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.04);
+      border: 1px solid var(--line);
+    }
+    .sec h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, #667eea, #764ba2) 1;
+    }
+    .item { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px dashed var(--line); }
+    .item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 4px; }
+    .item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+    .meta { color: var(--sub); font-size: 13px; margin-bottom: 6px; }
+    .src { font-size: 13px; color: var(--sub); margin-top: 6px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tag-ai { background: #eef2ff; color: var(--ai); }
+    .tag-other { background: #f3f4f6; color: #4b5563; }
+    .tag-cat { background: #f3e8ff; color: #6d28d9; }
+    .tag-warn { background: #fff7ed; color: var(--warn); }
+    .insight {
+      background: var(--muted);
+      border-left: 4px solid #764ba2;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .insight strong { color: #5b21b6; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 8px 0 12px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--muted); font-weight: 650; }
+    tr:nth-child(even) td { background: #fafafa; }
+    ul.clean { margin: 6px 0 0; padding-left: 1.2em; }
+    ul.clean li { margin: 4px 0; }
+    .note { font-size: 13px; color: var(--sub); }
+    footer.foot {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+      padding: 18px 8px 0;
+    }
+    .item p { margin: 6px 0; } .tag, .archive a { white-space: nowrap; } #s1 td:nth-child(4) { min-width: 220px; } #s1 td:nth-child(5) { white-space: nowrap; }
+    .sec h2, .item h3 { overflow-wrap: anywhere; }
+    @media (max-width: 720px) {
+      header.hero { padding: 26px 18px 20px; }
+      header.hero h1 { font-size: 28px; }
+      .sec { padding: 18px 16px 12px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+<header class="hero">
+<div class="kicker">JUJI DAILY</div>
+<h1>狙击日报</h1>
+<p class="sub">AI 每日早报 · 面向 Agent / 本体中台</p>
+<p class="date">2026年12月31日 星期四（UTC+8）</p>
+<div class="overview">今日概览：腾讯元宝团队推出个人 AI 助手「小元」，阿里发布 Qwen-Audio-4 与 Qwen-Image-3.5，月之暗面推出 Kimi 生命科学套件；Foundry BioSciences 完成早期融资，Vercel eve 与 Qwen Code 更新多智能体委托和编排，Artificial Analysis 新增中国电信 Xing4.1-flash，综合榜首仍为 Claude Opus 5.6（Max）。</div>
+</header>
+<div class="archive">
+<strong>归档：</strong>
+      <a href="./ai-daily-briefing-2026-12-31.html">2026-12-31（今日）</a>
+      · <a href="./ai-daily-briefing-2026-12-30.html">2026-12-30</a>
+      · <a href="./ai-daily-briefing-2026-12-29.html">2026-12-29</a>
+      · <a href="./ai-daily-briefing-2026-12-28.html">2026-12-28</a>
+      · <a href="./ai-daily-briefing-2026-12-25.html">2026-12-25</a>
+      · <a href="./ai-daily-briefing-2026-12-24.html">2026-12-24</a>
+      · <a href="./ai-daily-briefing-2026-12-23.html">2026-12-23</a>
+      · <a href="./ai-daily-briefing-2026-12-22.html">2026-12-22</a>
+      · <a href="./ai-daily-briefing-2026-12-21.html">2026-12-21</a>
+      · <a href="./ai-daily-briefing-2026-12-18.html">2026-12-18</a>
+      · <a href="./ai-daily-briefing-2026-12-17.html">2026-12-17</a>
+      · <a href="./ai-daily-briefing-2026-12-16.html">2026-12-16</a>
+      · <a href="./ai-daily-briefing-2026-12-15.html">2026-12-15</a>
+      · <a href="./ai-daily-briefing-2026-12-14.html">2026-12-14</a>
+      · <a href="./ai-daily-briefing-2026-12-11.html">2026-12-11</a>
+      · <a href="./ai-daily-briefing-2026-12-10.html">2026-12-10</a>
+      · <a href="./ai-daily-briefing-2026-12-09.html">2026-12-09</a>
+      · <a href="./ai-daily-briefing-2026-12-08.html">2026-12-08</a>
+      · <a href="./ai-daily-briefing-2026-12-07.html">2026-12-07</a>
+      · <a href="./ai-daily-briefing-2026-12-04.html">2026-12-04</a>
+      · <a href="./ai-daily-briefing-2026-12-03.html">2026-12-03</a>
+      · <a href="./ai-daily-briefing-2026-12-02.html">2026-12-02</a>
+      · <a href="./ai-daily-briefing-2026-12-01.html">2026-12-01</a>
+      · <a href="./ai-daily-briefing-2026-11-30.html">2026-11-30</a>
+      · <a href="./ai-daily-briefing-2026-11-27.html">2026-11-27</a>
+      · <a href="./ai-daily-briefing-2026-11-26.html">2026-11-26</a>
+      · <a href="./ai-daily-briefing-2026-11-25.html">2026-11-25</a>
+      · <a href="./ai-daily-briefing-2026-11-24.html">2026-11-24</a>
+      · <a href="./ai-daily-briefing-2026-11-23.html">2026-11-23</a>
+      · <a href="./ai-daily-briefing-2026-11-20.html">2026-11-20</a>
+      · <a href="./ai-daily-briefing-2026-11-19.html">2026-11-19</a>
+      · <a href="./ai-daily-briefing-2026-11-18.html">2026-11-18</a>
+      · <a href="./ai-daily-briefing-2026-11-17.html">2026-11-17</a>
+      · <a href="./ai-daily-briefing-2026-11-16.html">2026-11-16</a>
+      · <a href="./ai-daily-briefing-2026-11-14.html">2026-11-14（首期）</a>
+</div>
+
+<!-- S1 -->
+<section class="sec" id="s1">
+<h2>⭐ GitHub Trending 日报</h2>
+<p class="note">读取时间：2026-12-31 08:39（UTC+8），GitHub Trending（daily）共 16 个仓库。序号为原榜单名次，「今日」为页面显示的当日新增星标。以下收录 10 个，均与 AI 相关。未列入的仓库包括：第 6 位自主攻击型红队智能体 BitterSecurity/Decepticon（沿用上期做法）、第 13 位 UEFI 显卡解锁工具、第 16 位越狱提示词列表，以及第 14 位面向 AI 智能体的反检测指纹浏览器。</p>
+<table><thead><tr><th>#</th><th>项目</th><th>语言</th><th>简介</th><th>星标 / 今日</th><th>类型</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://github.com/cursor/plugins">cursor/plugins</a></td><td>TypeScript</td><td>Cursor 插件规范和官方插件。上期未收录，今日居榜首。</td><td>32,667 / +2,574</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>2</td><td><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a></td><td>Python</td><td>把需求转成 2D 游戏美术（角色、动作、地图）的 Agent 技能，也可生成能在浏览器中游玩的完整游戏。上期排名第 1。</td><td>14,764 / +2,326</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>3</td><td><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td><td>Shell</td><td>作者 mattpocock 公开的工程技能集合，来自其 .agents 目录。上期排名第 8。</td><td>362,379 / +1,689</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>4</td><td><a href="https://github.com/OpenBMB/VoxCPM">OpenBMB/VoxCPM</a></td><td>Python</td><td>VoxCPM2：无需分词器的多语言语音合成模型，支持创意音色设计和声音克隆。上期未收录。</td><td>46,700 / +495</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>5</td><td><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></td><td>Rust</td><td>为编程智能体提供设计词汇，用于改进界面设计、审查设计并减少低质量的 AI 生成内容。上期排名第 9。</td><td>134,002 / +1,065</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>7</td><td><a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a></td><td>Go</td><td>面向智能体的数据库，由检索增强生成（RAG）引擎发展而来，简介称其为 agent-native database。上期排名第 6。</td><td>97,206 / +635</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>9</td><td><a href="https://github.com/coreyhaines31/marketingskills">coreyhaines31/marketingskills</a></td><td>JavaScript</td><td>面向 Claude Code 和 AI 智能体的营销技能，涵盖转化率优化、文案、SEO、分析和增长工程。上期未收录。</td><td>69,921 / +313</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>10</td><td><a href="https://github.com/opendatalab/MinerU">opendatalab/MinerU</a></td><td>Python</td><td>把 PDF、Office 文档等复杂文档转换为适合大模型使用的 Markdown/JSON，用于智能体工作流。上期未收录。</td><td>89,715 / +403</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>11</td><td><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td><td>TypeScript</td><td>面向智能体的知识基础设施，把智能体连接到网页及其他资料库。上期未收录。</td><td>226,388 / +515</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+<tr><td>12</td><td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td><td>Shell</td><td>智能体技能框架和软件开发方法论。上期未收录。</td><td>346,125 / +541</td><td><span class="tag tag-ai">AI 相关</span></td></tr>
+</tbody></table>
+<p class="note">其他在榜项目：第 8 位 thisnick/agent-wechat（HTML，5,776 星，今日 +1,024），简介已改为「Paused」，并指向作者的更新页面；第 15 位 NousResearch/hermes-agent（Python，278,223 星，今日 +776）。</p>
+<p class="src">来源：<a href="https://github.com/trending?since=daily">GitHub Trending</a>。</p>
+</section>
+
+<!-- S2 -->
+<section class="sec" id="s2">
+<h2>🤖 AI Agent 前沿洞察</h2>
+<div class="item"><h3>腾讯元宝团队推出个人 AI 助手「小元」</h3><div class="meta">21世纪经济报道，2026-12-30 15:32</div>
+<p>腾讯元宝团队的个人 AI 助手「小元」于 12 月 29 日上架苹果中国区 App Store 和多个安卓应用商店，目前需邀请码使用。据应用介绍，小元能用自己的电脑上网、处理文件，并用自己的号码替用户打电话，接入微信小程序及美团、京东、钉钉、飞书等服务。21世纪经济报道记者实测称，小元可完成排号订座、价格跟踪、缴费提醒等操作，连接短信和日历后可主动提示服务到期或日程冲突；目前没有接入个人微信聊天数据的权限，下单、拨打电话等关键动作需用户逐次确认。</p>
+<p class="src">来源：<a href="https://m.21jingji.com/article/20261230/herald/4674327001e767be1a4ee5de454c8029.html">21世纪经济报道</a>。</p></div>
+
+<div class="item"><h3>面壁智能开源全双工全模态模型 MiniCPM-o 5.5</h3><div class="meta">Agentdex，2026-12-29；AICoder，2026-12-30</div>
+<p>面壁智能（OpenBMB）于 12 月 29 日发布 MiniCPM-o 5.5 的模型权重和部署指南，该模型此前已于 12 月 23 日通过 API 提供。它是 35B-A3B 混合专家模型，代码和权重采用 Apache-2.0 许可。模型可持续处理实时视频和音频，同时说话、推理和调用工具，并能在用户打断时响应。通过 CPM-o Desktop 和 AgentBus，它可把较长任务交给 Codex、Claude Code 等后台智能体，并在对话中更新或取消这些任务。官方模型卡给出的跑分为厂商口径。</p>
+<p class="src">来源：<a href="https://agentdex.app/news/2026-12-30/">Agentdex Model Pulse #50</a>；<a href="https://github.com/OpenBMB/MiniCPM-o">GitHub：MiniCPM-o</a>；<a href="https://aicoder.com/zh/news">AICoder</a>。</p></div>
+
+<div class="item"><h3>自管理智能体团队 SMAT：成员可自行招募和调整队友</h3><div class="meta">IT之家，2026-12-30；论文提交于 2026-12-21</div>
+<p>微软亚洲研究院与华中科技大学、复旦大学的研究者提出自管理智能体团队 SMAT，任何成员都可以添加、暂停或移除队友。IT之家报道，在构建 SMT 求解器的实验中，团队从 1 个智能体起步，不到 19 分钟扩展到 147 个活跃成员。作者称这类团队在三项基准上优于由固定领导者管理或规模固定的团队，结果为作者自报。论文日期早于近三日，属于近期中文媒体的报道。</p>
+<p class="src">来源：<a href="https://www.ithome.com/1/049/480.htm">IT之家</a>；<a href="https://agentnewsdaily.com/brief/2026-12-30">Agent News Daily</a>。</p></div>
+
+<div class="item"><h3>联想调研：达到 AI 原生成熟度的大型企业比例为 0.0%</h3><div class="meta">AIBase，2026-12-30 14:35</div>
+<p>AIBase 援引联想面向 700 位中国大型企业 AI 负责人的调研称，达到 AI 原生成熟度这一最高等级的企业比例为 0.0%。文章同时援引毕马威 2026 年三季度调研：62% 的受访企业已在构建、测试或部署智能体，高于二季度的 53%。联想方面认为，多数企业的 AI 投入仍围绕成本和费用。</p>
+<p class="src">来源：<a href="https://news.aibase.cn/flash/132069354971188911">AIBase</a>。</p></div>
+
+<div class="item"><h3>百度文心智能体平台 AgentBuilder 于 12 月 31 日停止服务</h3><div class="meta">OpenTools，更新于 2026-12-16；Agent News Daily，2026-12-30</div>
+<p>百度无代码智能体平台文心 AgentBuilder 于 2026 年 12 月 31 日 0 时停止服务，平台上的智能体、插件、工作流和知识库随之停止运行。百度 8 月 31 日已关闭新建入口，11 月 18 日宣布全面停运。Agent News Daily 援引报道称，腾讯已关闭元器和 QClaw，阿里云计划于 2027 年 3 月停止 JVS Claw，报道把这些变化描述为智能体能力并入办公、云和业务软件。</p>
+<p class="src">来源：<a href="https://opentools.ai/news/baidu-wenxin-agentbuilder-shutdown-december-31-backup-migrate-agents-guide">OpenTools</a>；<a href="https://agentnewsdaily.com/brief/2026-12-30">Agent News Daily</a>。</p></div>
+
+<div class="insight"><strong>未来方向洞察：</strong>个人智能体正在进入手机和语音场景，同时独立的智能体搭建平台出现关停和整合。对企业本体中台而言，值得关注的是个人助理如何把「主动提醒」和「关键动作逐次确认」结合起来，以及平台迁移时智能体配置、知识库和工作流能否完整导出。</div>
+</section>
+
+<!-- S3 -->
+<section class="sec" id="s3">
+<h2>🕸️ Ontology（本体）生态动态</h2>
+<div class="item"><h3>Foundry News：Palantir Machinery 在本体上把事件日志转成流程图</h3><div class="meta">Foundry News（独立媒体，与 Palantir 无隶属关系），2026-12-30</div>
+<p>Palantir 的 Foundry 应用 Machinery 根据记录本体对象状态变化的事件日志生成流程图。它读取保存最新状态的流程对象，以及记录每次变化的日志对象；日志可来自外部变更数据集或 Foundry 编辑历史。流程对象需要一个字符串属性记录状态，该属性值等同于 Machinery 中的状态 ID。动作是状态转换的原因，可以导入流程图。团队可以从数据中挖掘状态和转换，再关联动作和自动化。文章是对现有文档的解读，并非同日发布的新功能。</p>
+<p class="src">来源：<a href="https://foundrynews.org/posts/palantirs-machinery-turns-event-logs-into-process-maps-on-the-ontology">Foundry News：Machinery</a>。</p></div>
+
+<div class="item"><h3>验证关卡研究：在 19,724 个类别的疾病本体上测试惰性编译</h3><div class="meta">arXiv，2026-12-28</div>
+<p>这份报告总结 Innovate UK 项目第一阶段，研究语言模型智能体输出前的验证关卡。作者在 Rocq 中证明，关卡要保证会话一致性，其验证器必须对所有可达历史都可靠。作者还开发了一个带形式化证明检查器的关卡，并在包含 19,724 个类别的人类疾病本体（Human Disease Ontology）上测试了大型本体的惰性编译。在 800 道 GLEIF 登记库问题上，关卡验证了 394 个回答，全部正确。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.44719">arXiv：When is a verification gate safe?</a>。</p></div>
+
+<div class="item"><h3>PECO 本体用于食品安全领域的系统综述自动化</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文介绍面向食品安全领域的 PECO 本体，并将其应用于自动执行系统综述的系统。PECO 用于描述研究对象、暴露、对照和结果等要素。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46613">arXiv：PECO ontology for food safety</a>。</p></div>
+
+<div class="item"><h3>OriginTrail DKG 与 Ontology 项目：暂无新版本</h3><div class="meta">GitHub Releases、Ontology 官网新闻，2026-12-31 08:45 前后查阅</div>
+<p>OriginTrail DKG 的 GitHub 发布页显示，最新版本仍是 12 月 29 日发布的 v10.2.8，上期已介绍其同步加速和多智能体草稿隔离。Ontology 官网新闻页最新文章发布于 12 月 17 日，内容为欧盟数字身份钱包。本期未检索到这两个项目在 12 月 30 日至 31 日的新版本或新公告。</p>
+<p class="src">来源：<a href="https://github.com/OriginTrail/dkg/releases">OriginTrail DKG Releases</a>；<a href="https://ont.io/news/">Ontology News</a>。</p></div>
+</section>
+
+<!-- S4 -->
+<section class="sec" id="s4">
+<h2>🏢 AI 公司要闻</h2>
+<div class="item"><h3><span class="tag tag-cat">[产品发布]</span>阿里发布 Qwen-Audio-4 三款语音模型</h3><div class="meta">AI 日报（ai-daily.muserquantity.cn），2026-12-31；AIBase 日报，2026-12-30</div>
+<p>阿里 12 月 30 日发布 Qwen-Audio-4 系列，包括实时语音交互、语音合成和语音识别三款模型，部分后训练在平头哥自研芯片上完成。Qwen-Audio-4-Live 可以边听边说，用户可在模型工作时用语音下达、修改或取消编程任务。实时语音交互每分钟 0.18 元起。上述信息来自日报汇编，未找到官方页面。</p>
+<p class="src">来源：<a href="https://ai-daily.muserquantity.cn/">AI 日报</a>；<a href="https://news.aibase.com/zh/news/43194">AIBase</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[产品发布]</span>阿里发布图像生成与编辑模型 Qwen-Image-3.5</h3><div class="meta">AI 日报，2026-12-31</div>
+<p>阿里通义千问团队 12 月 30 日发布 Qwen-Image-3.5，支持文生图、图生图和多轮编辑，单次请求最多输入 10 张参考图，并可直接输出带透明通道的 RGBA 图像。官方称其在 Arena 图像编辑榜得到 1481 分。模型仅通过阿里云提供，不开放权重，2K 输出每张 0.024 美元。</p>
+<p class="src">来源：<a href="https://ai-daily.muserquantity.cn/">AI 日报</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[产品发布]</span>字节跳动豆包工作上线「创作」入口</h3><div class="meta">AIBase，2026-12-30 11:38</div>
+<p>豆包工作 12 月 30 日上线「创作」入口，面向电商带货、社媒营销等场景。商品套图支持上传商品图片后多选主图、白底图、细节特写等类型，并可指定平台和图内文字语言；达人带货视频可设置投放平台、口播语言和时长。生成结果保存在「我的作品库」。</p>
+<p class="src">来源：<a href="https://news.aibase.cn/news/43185">AIBase</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[产品发布]</span>月之暗面推出「Kimi 生命科学」套件</h3><div class="meta">TechNode，2026-12-30；AICoder，2026-12-30</div>
+<p>月之暗面为 Kimi 推出生命科学套件（早期版本），在 Kimi Work 和 Kimi.com 上线。套件集成约 20 个科研技能，连接 PubMed、Open Targets、ChEMBL、UniProt 等 10 余个生物医学数据库，Kimi 可按任务自动选择工具，辅助文献综述、数据分析和学术写作。月之暗面同时重申将继续开放模型权重。</p>
+<p class="src">来源：<a href="https://technode.com/2026/12/30/moonshot-ai-brings-kimi-into-drug-discovery-with-new-life-sciences-toolkit/">TechNode</a>；<a href="https://aicoder.com/zh/news">AICoder</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[政策]</span>跟进：Google 披露测试环境遭入侵后的相关报道</h3><div class="meta">Agentdex，2026-12-30；AI 日报，2026-12-31</div>
+<p>Google 于 12 月 29 日披露，攻击者在 12 月 24 日至 25 日侵入一个托管 Gemini 模型的独立云测试环境，利用涉及员工凭证的漏洞，获取了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 部分版本的代码副本。Google 称已阻止攻击者，未发现模型被篡改，也未发现客户、用户或训练数据被访问。后续报道：据路透援引知情人士、SiliconANGLE 转述，Anthropic 在相近时间检测并拦截了类似的入侵尝试，没有迹象显示有内容被窃；路透未能确定两起事件是否为同一攻击者所为。</p>
+<p class="src">来源：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google 官方博客</a>；<a href="https://agentdex.app/news/2026-12-30/">Agentdex</a>；<a href="https://ai-daily.muserquantity.cn/">AI 日报</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[政策]</span>Anthropic CEO 称 2027 年将把安全列为首要任务</h3><div class="meta">AICoder 收录的 X 帖子，2026-12-31 07:32（UTC+8）</div>
+<p>Anthropic CEO Dario Amodei 在 X 上表示，新的一年将把安全作为首要任务，过去几个月已把部分能力研究人员调往安全方向，并称即使放慢模型研发也要增加安全投入。他还表示 Anthropic 大体支持把 AI 研发算力与安全里程碑挂钩的立法。这是 CEO 个人帖子，Anthropic 官网暂无同题公告。</p>
+<p class="src">来源：<a href="https://aicoder.com/zh/news">AICoder</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[政策]</span>人工智能法草案提请初审</h3><div class="meta">CNERA，2026-12-29；草案于 2026-12-28 提请审议</div>
+<p>《中华人民共和国人工智能法（草案）》于 12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议，共 6 章 81 条，内容包括发展促进、分级分类治理、伦理准则、对「关键人工智能」的特别规定、国际合作和法律责任。草案全文尚未公开。该事项已在 12 月 29 日期报道，此处作为政策背景列出。</p>
+<p class="src">来源：<a href="https://cnera.cn/article/china-ai-law-draft-first-reading-20261229.html">CNERA</a>。</p></div>
+</section>
+
+<!-- S5 -->
+<section class="sec" id="s5">
+<h2>💊 AI 制药板块</h2>
+<div class="item"><h3><span class="tag tag-cat">[融资]</span>Foundry BioSciences 完成云启资本领投的早期融资</h3><div class="meta">Dealroom News，2026-12-30 21:53（UTC+8）</div>
+<p>广东的 Foundry BioSciences 使用生成式 AI 设计蛋白质，完成一笔数千万美元的早期融资，云启资本领投，百度风投和现有投资方参与，具体金额和轮次未披露。公司的 ProTEUS 平台覆盖从 AI 设计、实验室验证到数据反馈的闭环，方向包括免疫调节、代谢健康、神经保护和抗衰老药物。这属于 AI 从头设计蛋白质，报道未涉及已上市药物。</p>
+<p class="src">来源：<a href="https://dealroom.co/news/185810-yunqi-leads-tens-of-millions-round-in-ai-protein-startup-foundry-bio/">Dealroom News</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[管线临床]</span>柳韩计划 2027 年上半年完成自研 AI 药物发现平台</h3><div class="meta">首尔经济日报，2026-12-30 10:46</div>
+<p>韩国柳韩洋行表示，自研 AI 药物发现平台 Yu-NIVUS 按计划推进，目标在 2027 年上半年完成。平台结合分子设计、结构预测、对接和分析，可一次评估数千个候选化合物，并把研究中积累的数据反馈到分子设计和预测模型改进。分子设计所用的生成模型采用强化学习和遗传算法。该平台属于 AI 辅助研发，报道未涉及具体在研药物的临床进展。</p>
+<p class="src">来源：<a href="https://en.sedaily.com/business/2026/12/30/yuhan-targets-first-half-of-2027-for-ai-drug-discovery">首尔经济日报</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[CRO / 临床服务]</span>润都股份研发公司与泰格医药旗下太美科技签署 AI 合作</h3><div class="meta">Fineline Cube，2026-12-30；协议签署于 2026-12-29</div>
+<p>润都国际医药研发有限公司与泰格医药关联公司太美科技签署战略合作协议，计划在润都承担或双方共同拓展的临床研究项目中试点和推广 AI 产品与方案，覆盖智能医学写作、临床运营、数据管理和统计、药物警戒、质量管理和医学翻译。公告未披露金额。这是面向临床研究服务的 AI 辅助应用，不涉及药物设计。</p>
+<p class="src">来源：<a href="https://flcube.com/rundo-pharma-and-tigermed-affiliate-taya-tech-sign-ai-cooperation-across-clinical-services/">Fineline Cube</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[科技公司布局]</span>月之暗面的 Kimi 生命科学套件面向药物研发场景</h3><div class="meta">TechNode，2026-12-30</div>
+<p>Kimi 生命科学套件连接 ClinicalTrials.gov、ChEMBL、RCSB PDB、AlphaFold DB 等数据库，覆盖靶点评估、组学分析和蛋白质设计。AI 日报援引官方介绍称，该套件已上架 Kimi Hosted Agents，可经 API 调用。这是科研辅助工具，报道未涉及具体药物管线。</p>
+<p class="src">来源：<a href="https://technode.com/2026/12/30/moonshot-ai-brings-kimi-into-drug-discovery-with-new-life-sciences-toolkit/">TechNode</a>；<a href="https://ai-daily.muserquantity.cn/">AI 日报</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[行业格局]</span>上海证券报：大模型厂商与 AI 制药企业的合作关系出现变化</h3><div class="meta">上海证券报（证券时报网），2026-12-29 07:44</div>
+<p>上海证券报报道，英矽智能创始人表示公司将停用 Anthropic 的 Claude 模型；Anthropic 宣布自下一代 Claude Opus 起限制外部用户开展大模型预训练研究，同时探索自身药物研发项目。报道称 Anthropic、OpenAI、Google DeepMind 已接触多家生物科技公司，寻求获取专有研发数据，受访企业对此持审慎态度。</p>
+<p class="src">来源：<a href="https://stcn.com/article/detail/4399300.html">上海证券报</a>。</p></div>
+
+<div class="item"><h3><span class="tag tag-cat">[干湿闭环]</span>21财经：AI 制药竞争聚焦干湿实验闭环</h3><div class="meta">21世纪经济报道，2026-12-30 07:00</div>
+<p>21世纪经济报道的年终综述称，加速干湿实验闭环成为 AI 制药竞争焦点。腾讯生命科学实验室的 ORIDTP 双靶点多肽从头设计平台每轮挑选约 15 条候选多肽进入湿实验；晶泰科技部署的 300 多台 AI 机器人实验工站累计沉淀超过 50 万条真实实验记录。文章还提到，全球首款「靶点由 AI 发现、分子由 AI 设计」的候选药物 Rentosertib 已进入 III 期临床。综述中的多项事件发生在此前，并非近三日新进展。</p>
+<p class="src">来源：<a href="https://m.21jingji.com/article/20261230/fe1e18dd640e1cf7fec9264863ebe2fe.html">21世纪经济报道</a>。</p></div>
+<p class="note">本期未找到可确认属于近三日、且披露完整金额与轮次的新 AI 制药融资。新浪财经 12 月 30 日提及的晶泰与溪砾科技 RTX-117 完成 I 期临床，晶泰官网发布日期为 12 月 21 日，且此前已有报道，本期不再重复。</p>
+</section>
+
+<!-- S6 -->
+<section class="sec" id="s6">
+<h2>🌐 本体生态公司动态</h2>
+<div class="item"><h3>Wand AI 收购金融数据公司 Quantillium</h3><div class="meta">Agentdex，2026-12-29；PR Newswire</div>
+<p>开发自主 AI 员工的 Wand AI 收购金融科技公司 Quantillium。Wand AI 称，Quantillium 覆盖 58 个国家、60 个证券交易所的 5 万多家上市公司，数据可追溯到 2015 年。Wand AI 计划利用这些数据，让智能体在既定权限内开展公司研究、信用风险评估和尽职调查。交易价格未披露。</p>
+<p class="src">来源：<a href="https://www.prnewswire.com/news-releases/wand-ai-acquires-quantillium-to-accelerate-autonomous-financial-intelligence-and-expand-its-ai-workforce-capabilities-302975555.html">PR Newswire</a>；<a href="https://agentdex.app/news/2026-12-30/">Agentdex</a>。</p></div>
+
+<div class="item"><h3>Entrust 收购权限管理公司 PlainID</h3><div class="meta">Agent News Daily，2026-12-30；Agentdex，2026-12-29</div>
+<p>身份安全公司 Entrust 收购 PlainID。PlainID 的软件在操作发生时实时检查人员、机器和 AI 智能体可以访问和执行的内容。Entrust 称 PlainID 保护超过 3500 万个身份。约 100 名 PlainID 员工将加入 Entrust，负责开发一个仍在开发中的 AI 智能体管控产品。交易价格未披露。</p>
+<p class="src">来源：<a href="https://agentnewsdaily.com/brief/2026-12-30">Agent News Daily</a>；<a href="https://agentdex.app/news/2026-12-30/">Agentdex</a>。</p></div>
+
+<div class="item"><h3>Genspark 作为 Microsoft Agent 365 首发合作伙伴，扩展企业知识应用</h3><div class="meta">VentureSquare 日文版，2026-12-29</div>
+<p>Genspark 作为 Microsoft 智能体管理平台 Microsoft Agent 365 的首发合作伙伴参与其中，并把组织知识管理产品 TeamBrain 与 AI 协作平台 GenTeam 连接起来，用于把企业内部的邮件、会议纪要等资料转化为可复用的业务资料。报道称 Genspark 企业客户超过 7000 家，年化收入超过 2.5 亿美元。</p>
+<p class="src">来源：<a href="https://www.venturesquare.net/jp/1140703/">VentureSquare</a>。</p></div>
+
+<div class="item"><h3>Palantir：Machinery 把流程状态建模为本体对象属性</h3><div class="meta">Foundry News，2026-12-30</div>
+<p>Foundry News 介绍，Machinery 用本体对象类型表示流程中的实体，例如理赔单、航班或员工，并要求对象具有记录状态的字符串属性，每个对象在任一时刻只处于一个状态。Machinery 的概览组件可在 Workshop 应用中展示流程图，选中节点或边后可输出对象集合供模块其他部分使用。Palantir 的发布说明页最新条目为 12 月 17 日。</p>
+<p class="src">来源：<a href="https://foundrynews.org/posts/palantirs-machinery-turns-event-logs-into-process-maps-on-the-ontology">Foundry News：Machinery</a>；<a href="https://palantir.com/docs/foundry/announcements/release-notes/2026/">Palantir 发布说明</a>。</p></div>
+
+<div class="item"><h3>Ontology 项目：近期无新增公告</h3><div class="meta">Ontology 官网新闻，2026-12-31 查阅</div>
+<p>Ontology 官网新闻页最新文章为 12 月 17 日发布的欧盟数字身份钱包相关内容，12 月 29 日其官方 X 介绍链下声誉数据与链上凭证验证的内容已在上期报道。本期未检索到 Ontology 项目在 12 月 30 日至 31 日的新公告。</p>
+<p class="src">来源：<a href="https://ont.io/news/">Ontology News</a>。</p></div>
+</section>
+
+<!-- S7 -->
+<section class="sec" id="s7">
+<h2>📊 AI 模型比较（Artificial Analysis 能力榜）</h2>
+<div class="item"><h3>Intelligence Index v5.1.1：前十名与上期一致，收录模型增至 106 个</h3><div class="meta">Artificial Analysis，2026-12-31 08:40 前后（UTC+8）读取</div>
+<p>本次从榜单读取到 106 个有综合分数且未标记弃用的模型配置，上期为 105 个。第一名仍是 Claude Opus 5.6（Max，默认回退），65.23 分。与上期保存的数据逐项比较，已有模型的综合分数均无变化。排名按模型与推理档位的组合计算；不同版本的分数不可直接比较。</p>
+<table><thead><tr><th>#</th><th>模型（推理档位）</th><th>Intelligence Index v5.1.1</th></tr></thead><tbody>
+<tr><td>1</td><td>Claude Opus 5.6 (Max, Default Fallback)</td><td>65.23</td></tr>
+<tr><td>2</td><td>Claude Opus 5.6 (Xhigh, Default Fallback)</td><td>62.06</td></tr>
+<tr><td>3</td><td>Claude Fable 5.2 (Max, Default Fallback)</td><td>61.89</td></tr>
+<tr><td>4</td><td>GPT-6.3 Astra (Max)</td><td>61.46</td></tr>
+<tr><td>5</td><td>Claude Opus 5.6 (High, Default Fallback)</td><td>61.20</td></tr>
+<tr><td>6</td><td>GPT-6.3 Astra (Persistent)</td><td>60.75</td></tr>
+<tr><td>7</td><td>Gemini 4 Neon (Xhigh)</td><td>59.39</td></tr>
+<tr><td>8</td><td>Claude Sonnet 5.6 (Max, Default Fallback)</td><td>59.31</td></tr>
+<tr><td>9</td><td>Claude Fable 5.2 (Xhigh, Default Fallback)</td><td>59.04</td></tr>
+<tr><td>10</td><td>GPT-6.3 Astra (Xhigh)</td><td>58.93</td></tr>
+</tbody></table>
+<p class="src">来源：<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 模型榜单</a>。</p></div>
+
+<div class="item"><h3>Coding Agent Index v2.1：107 个组合，分数与上期一致</h3><div class="meta">Artificial Analysis，2026-12-31（UTC+8）读取</div>
+<p>Coding Agent Index v2.1 评估编程智能体框架与模型的组合，由三项基准组成。本次共 107 个组合，与上期保存的数据相比，组合和分数均无变化。</p>
+<table><thead><tr><th>#</th><th>智能体 - 模型</th><th>Coding Agent Index v2.1</th></tr></thead><tbody>
+<tr><td>1</td><td>Perplexity CLI - Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)</td><td>60.22</td></tr>
+<tr><td>2</td><td>GitHub Copilot - Copilot Fusion (max)</td><td>60.14</td></tr>
+<tr><td>3</td><td>Claude Code - Claude Opus 5.6 (Max, Default Fallback)</td><td>59.80</td></tr>
+<tr><td>4</td><td>Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback)</td><td>59.75</td></tr>
+<tr><td>5</td><td>Antigravity CLI - Gemini 4 Neon (Xhigh)</td><td>58.81</td></tr>
+<tr><td>41</td><td>DSH - DeepSeek V4.1 Flash 1214 (Max)</td><td>48.99</td></tr>
+</tbody></table>
+<p class="src">来源：<a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis Coding Agents</a>。</p></div>
+
+<div class="item"><h3>Terminal-Bench 4.1 与 Agentic 工作流评估</h3><div class="meta">Artificial Analysis，2026-12-31（UTC+8）读取</div>
+<p>Terminal-Bench 4.1 前三名：Claude Opus 5.6 (Max, Default Fallback)（73.7%）、Kimi K3.1 Pro (Max)（69.2%）、Claude Opus 5.6 (Xhigh, Default Fallback)（68.7%）。</p>
+<p>自动化工作流 AutomationBench-AA：Claude Opus 5.6 (Max, Default Fallback)（91.8%）、Gemini 4 Neon (Xhigh)（89.3%）、Gemini 4 Neon (High)（87.3%）。收件箱任务 AA-InboxBench：GPT-6.3 Astra (Max)（60.0%）、Claude Opus 5.6 (Max, Default Fallback)（53.3%）、Gemini 4 Neon (Xhigh)（40.0%）。</p>
+<p>知识工作评估 GDPval-AA：Muse Wonder Full (Max)（1858.4）、Kimi K3.1 Pro (Max)（1856.8）、Claude Fable 5.2 (Max, Default Fallback)（1833.0），这一项为评分而非百分比。以上各项前三名与上期一致。</p>
+<p class="src">来源：<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 模型榜单</a>。</p></div>
+
+<div class="item"><h3>近期新模型：中国电信 Xing4.1-flash 于 12 月 30 日加入榜单</h3><div class="meta">Artificial Analysis Changelog，2026-12-30；榜单 2026-12-31 读取</div>
+<p>Artificial Analysis 更新日志显示，12 月 30 日新增模型 Xing4.1-flash，厂商为中国电信人工智能（China Telecom AI）。榜单数据标注其为开放权重、推理模型，参数字段为 285，上下文窗口 100 万 token，页面未列出 API 价格。同日更新日志中的其他条目为第三方托管平台上架已有模型。</p>
+<table><thead><tr><th>模型</th><th>Intelligence Index v5.1.1</th><th>综合排名</th><th>Terminal-Bench 4.1</th><th>AutomationBench-AA</th></tr></thead><tbody>
+<tr><td>Xing4.1-flash</td><td>32.63</td><td>71 / 106</td><td>50.0%</td><td>70.4%</td></tr>
+</tbody></table>
+<p class="src">来源：<a href="https://artificialanalysis.ai/changelog">Artificial Analysis Changelog</a>；<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 模型榜单</a>。</p></div>
+
+<div class="item"><h3>主流模型 API 定价（美元 / 百万 token）</h3><div class="meta">Artificial Analysis，2026-12-31（UTC+8）读取</div>
+<p>与上期保存的数据相比，表内模型价格均无变化。</p>
+<table><thead><tr><th>模型</th><th>厂商</th><th>输入</th><th>输出</th></tr></thead><tbody>
+<tr><td>Claude Opus 5.6 (Max, Default Fallback)</td><td>Anthropic</td><td>4</td><td>20</td></tr>
+<tr><td>Claude Fable 5.2 (Max, Default Fallback)</td><td>Anthropic</td><td>8</td><td>40</td></tr>
+<tr><td>GPT-6.3 Astra (Max)</td><td>OpenAI</td><td>8</td><td>40</td></tr>
+<tr><td>Gemini 4 Neon (Xhigh)</td><td>Google</td><td>3</td><td>15</td></tr>
+<tr><td>Claude Sonnet 5.6 (Max, Default Fallback)</td><td>Anthropic</td><td>2</td><td>10</td></tr>
+<tr><td>Kimi K3.2 Flash (Max)</td><td>Kimi</td><td>0.3</td><td>1.2</td></tr>
+<tr><td>Ling 3.3 Flash</td><td>InclusionAI</td><td>0.35</td><td>1.4</td></tr>
+<tr><td>DeepSeek V4.1 Flash 1214 (Max)</td><td>DeepSeek</td><td>0.3</td><td>1.2</td></tr>
+<tr><td>Qwen4 Max</td><td>Alibaba</td><td>1.5</td><td>4.5</td></tr>
+<tr><td>Tencent Hy4 Flash</td><td>Tencent</td><td>0.07</td><td>0.281</td></tr>
+<tr><td>Xing4.1-flash</td><td>China Telecom AI</td><td>未列出</td><td>未列出</td></tr>
+</tbody></table>
+<p class="src">来源：<a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis 模型榜单</a>。</p></div>
+
+<div class="insight"><strong>模型能力洞察：</strong>年末榜单变化主要来自新增模型，而不是已有模型的分数调整。新收录的 Xing4.1-flash 综合分 32.63，Terminal-Bench 4.1 为 50.0%，但页面没有价格，暂时无法与同类轻量模型比较成本。企业选型时，可继续按具体工作流基准分别比较，并等待新模型补齐价格信息。</div>
+</section>
+
+<!-- S8 -->
+<section class="sec" id="s8">
+<h2>🚀 新兴 AI Agent 产品与产品形态</h2>
+<div class="item"><h3>a) 新产品发现：腾讯「小元」以独立应用提供跨应用代办</h3><div class="meta">21世纪经济报道，2026-12-30</div>
+<p>小元于 12 月 29 日上架，需邀请码使用。它可以代打电话订座、跟踪商品价格、提醒缴费，并在共享屏幕场景下识别页面、分步引导操作。记者实测称，所有对话须在同一窗口内进行，不能另开新对话；下单、拨打电话等关键动作需用户逐次确认。</p>
+<p class="src">来源：<a href="https://m.21jingji.com/article/20261230/herald/4674327001e767be1a4ee5de454c8029.html">21世纪经济报道</a>。</p></div>
+
+<div class="item"><h3>a) 新产品发现：Hindsight AI 发布面向长期目标的开源智能体团队平台 Flywheel</h3><div class="meta">AiThority；AI Agent Store 每日新闻，2026-12-30</div>
+<p>Hindsight AI 发布采用 MIT 许可的 Flywheel，用于让持续运行的智能体团队围绕业务结果工作。用户可以设定「每周十次合格销售会议」之类的目标，审批计划和智能体，再查看实验、成本和工具调用。它可在本地配合 Claude Code 或 Codex CLI 运行，需要 Node.js 22.19 及以上版本，以及已有的模型订阅或 API 密钥。</p>
+<p class="src">来源：<a href="https://aithority.com/machine-learning/hindsight-ai-launches-flywheel-an-open-source-platform-for-outcome-driven-agent-teams/">AiThority</a>；<a href="https://aiagentstore.ai/ai-agent-news/daily/2026-12-30">AI Agent Store</a>。</p></div>
+
+<div class="item"><h3>b) 产品形态变化：Channel Corporation 的个人智能体 MOMO 计划 2027 年 1 月推出</h3><div class="meta">AI Agent Store，2026-12-30</div>
+<p>Channel Corporation 表示，其个人智能体 MOMO 将于 2027 年 1 月推出，通过电话、消息、网站和外部服务完成日常事务。目前仅向申请者和受邀者开放早期体验，计划中的九家合作伙伴涉及电商、旅行、医疗、住房和教育。价格、上线地区和具体审批控制尚未披露。</p>
+<p class="src">来源：<a href="https://aiagentstore.ai/ai-agent-news/daily/2026-12-30">AI Agent Store</a>。</p></div>
+
+<div class="item"><h3>b) 产品形态变化：Everli 计划让个人 AI 助手完成每周食品杂货采购</h3><div class="meta">LiveAIWire，2026-12-30；Everli 于 2026-12-29 宣布</div>
+<p>意大利食品杂货平台 Everli 表示正在开发相关技术，让用户已有的 AI 助手整理购物清单、比较零售商的商品和优惠、选择配送安排，并按用户设定的规则下单；实际拣货和配送仍由人工完成。公司说明这是在开发中的技术，并非所有用户都能立即使用的成品服务。Everli 于 12 月 28 日宣布加入 Anthropic 的 Claude Partner Network。</p>
+<p class="src">来源：<a href="https://liveaiwire.com/2026/12/everli-ai-weekly-grocery-shopping-agent.html">LiveAIWire</a>。</p></div>
+
+<div class="item"><h3>c) 新增功能：Google Antigravity 支持远程会话分叉和交互式 MCP 应用</h3><div class="meta">Agentdex，引述 Google Antigravity 官方 X，2026-12-29</div>
+<p>Google Antigravity 于 12 月 29 日宣布网页端和桌面端的四项更新：桌面端可在侧边面板预览远程智能体生成的文件；网页端可把进行中的远程会话分叉到新的沙箱，保留当前代码和文件，让两个智能体并行尝试不同方案；远程网页对话可显示交互式 MCP 应用；插件市场安装的插件可在桌面端和网页端同步，带钩子的同步插件在桌面端启用前会暂停等待本地审核。</p>
+<p class="src">来源：<a href="https://agentdex.app/news/2026-12-30/">Agentdex Model Pulse #50</a>；<a href="https://x.com/antigravity/status/2138005673271075090">Google Antigravity 官方 X</a>。</p></div>
+
+<div class="item"><h3>c) 新增功能：飞书 AI 同事支持会议中实时语音互动</h3><div class="meta">飞书「AI 同事」更新日志，2026-12-28</div>
+<p>在飞书会议中，AI 同事可以边听边处理任务并参与讨论，开麦后可与其实时语音交流，用于记录进展、总结、翻译和语音对练。复杂任务可交给后台处理，完成后通过会议弹幕反馈结果。该功能仅适用于团队成员类型的 AI 同事，同一场会议只能邀请一位开启会中实时互动的 AI 同事。同期更新还包括：把 AI 同事添加为日程参会人时可触发预设的自动任务。</p>
+<p class="src">来源：<a href="https://www.feishu.cn/hc/zh-CN/articles/742029600499">飞书 AI 同事更新日志</a>。</p></div>
+
+<div class="item"><h3>d) 使用方式：豆包工作「创作」入口用点选代替提示词</h3><div class="meta">AIBase，2026-12-30</div>
+<p>用户点击客户端左上角侧边栏进入「创作」，通过选择技能和效果参考生成商品套图、达人带货视频和商品模特图，并可配置创作模式、模型、图片比例、生成张数和视频时长。生成资产按生成历史、画布和素材分类保存，便于复用和二次编辑。</p>
+<p class="src">来源：<a href="https://news.aibase.cn/news/43185">AIBase</a>。</p></div>
+
+<div class="item"><h3>d) 使用方式：WorkBuddy、Grok、Manus、Genspark 更新情况</h3><div class="meta">各产品更新日志，2026-12-31 查阅</div>
+<p>WorkBuddy 更新日志最新版本仍为 12 月 29 日灰度发布的 5.14.2，上期已介绍。Grok 更新日志最新条目仍为 12 月 29 日的 Grok Build 2.0.31。Genspark 第三方整理的更新记录最新为 12 月 16 日。Manus 的 Persistent Mode 已在上期介绍，本期未找到其后的新功能公告。</p>
+<p class="src">来源：<a href="https://www.workbuddy.cn/docs/workbuddy/Changelog">WorkBuddy 更新日志</a>；<a href="https://grok.com/product/changelog">Grok 更新日志</a>；<a href="https://usefulai.com/tools/genspark/updates">Useful AI：Genspark 更新</a>。</p></div>
+</section>
+
+<!-- S9 -->
+<section class="sec" id="s9">
+<h2>⚙️ Agent Harness、运行架构与新技术</h2>
+<div class="item"><h3>运行质量：编程智能体框架如何报告被中断的工具调用</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文研究编程智能体的工具调用被停止、崩溃或超时打断后，框架向模型报告了什么。被中断的调用可能已经完成或仍在运行，框架如果丢弃调用记录，或在没有证据时断言失败，模型可能重复执行有副作用的操作。作者提出，框架应在历史中保留每一个已开始的调用，并如实报告已知信息。使用自动化中断测试平台 HarnessCheck，作者发现 15 个编程框架（16 个版本）在 226 个测试场景中有 144 个违反这一原则。作者给出的最小修复是：恢复时保留调用记录，并把缺乏依据的错误替换为说明结果未知、建议检查状态的停止或崩溃消息。论文摘要未给出代码仓库地址，是否已公开实现待核实。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46686">arXiv：Tell Only What You Know</a>。</p></div>
+
+<div class="item"><h3>能力扩展：SEAMS 让智能体运行框架在自我改进时自适应调整修改范围</h3><div class="meta">arXiv，2026-12-28</div>
+<p>SEAMS 通过执行反馈自动优化智能体运行框架，并同时调整可修改的范围。它先把框架拆成细粒度的可编辑目标，再通过独立探测选择初始修改范围，随后根据编辑反馈和修复需要冻结或解冻组件。论文称，在三个基础模型上，SEAMS 相比最强基线把 Terminal-Bench 2.1 的 Pass@1 提高 3.37 至 4.49 个百分点。结果为作者自报，摘要未说明代码是否公开。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.44407">arXiv：SEAMS</a>。</p></div>
+
+<div class="item"><h3>多智能体与自我改进：Vercel 开源框架 eve 发布 1.31.0</h3><div class="meta">AICoder，引述 GitHub 发布，2026-12-30 09:50（UTC+8）</div>
+<p>Vercel 的开源持久化智能体框架 eve 发布 1.31.0，把 agent()、agent({ models }) 和 agentRouter() 统一为可恢复的委托工具，失败或取消的多轮委托任务会正确结束，而不是停留在运行状态。配套的 @eve/self-improvement@0.10.0 新增记录人工纠偏对应工具和失败特征的字段，并把自我改进流程扩展为自动分诊，每个周期最多按影响排序 10 个问题。代码在 GitHub 公开。</p>
+<p class="src">来源：<a href="https://aicoder.com/zh/news">AICoder</a>；<a href="https://github.com/vercel/eve/releases">GitHub：vercel/eve Releases</a>。</p></div>
+
+<div class="item"><h3>多智能体：Qwen Code v0.35.0 上线多会话 Swarm 面板</h3><div class="meta">AICoder，引述 GitHub 发布，2026-12-30 13:02（UTC+8）</div>
+<p>阿里通义开源编码智能体 Qwen Code 发布 v0.35.0。Web Shell 新增由守护进程优先驱动的多会话 Swarm 编排和实时面板（experimental.swarm）；托管智能体队列消息支持在一轮进行中打断流式输出并立即送达；同时上线可审计、可回滚的 SKILL.md 工作区安装机制。官方标注无已知破坏性变更。</p>
+<p class="src">来源：<a href="https://aicoder.com/zh/news">AICoder</a>；<a href="https://github.com/QwenLM/qwen-code/releases">GitHub：QwenLM/qwen-code Releases</a>。</p></div>
+
+<div class="item"><h3>上下文管理：OpenCode 2.7.0 在压缩检查点中保留子智能体和进行中的任务</h3><div class="meta">Agentdex，2026-12-29</div>
+<p>OpenCode 于 12 月 29 日发布 v2.7.0。Code Mode 脚本可以通过 fetch 调用允许列表中的 OpenCode API 路由，由新的 opencode_api 权限控制；子智能体会等待后台工作完成后再汇报；压缩检查点会保留子智能体和进行中的任务。若干原先的实验性功能改为始终开启，升级时需要检查配置。代码开源。</p>
+<p class="src">来源：<a href="https://agentdex.app/news/2026-12-30/">Agentdex Model Pulse #50</a>；<a href="https://opencode.ai/changelog">OpenCode 更新日志</a>。</p></div>
+
+<div class="item"><h3>运行架构：Hugging Face huggingface_hub v2.9.0 隔离智能体凭证</h3><div class="meta">AICoder，2026-12-30 23:47（UTC+8）</div>
+<p>Hugging Face 发布 huggingface_hub v2.9.0。以智能体身份登录时，令牌单独保存，不再覆盖用户个人令牌；新增的 --profile 和 HF_PROFILE 优先于 HF_TOKEN，且不会回退，用于防止智能体使用宿主凭证。注销时会调用服务端吊销接口。沙箱任务把排队等待时间拆分为独立的 --scheduling-timeout。</p>
+<p class="src">来源：<a href="https://aicoder.com/zh/news">AICoder</a>；<a href="https://github.com/huggingface/huggingface_hub/releases">GitHub：huggingface_hub Releases</a>。</p></div>
+
+<div class="item"><h3>DeepSeek Harness：最新版本仍为 v0.4.1-alpha.1</h3><div class="meta">DeepSeek Harness GitHub Releases，2026-12-31 查阅</div>
+<p>DeepSeek Harness 发布页显示，最新版本仍是 12 月 29 日发布的 v0.4.1-alpha.1，上期已介绍其智能体模式统一和子智能体权限调整。本期未发现更新的版本。</p>
+<p class="src">来源：<a href="https://github.com/deepseek-ai/deepseek-harness/releases">DeepSeek Harness Releases</a>。</p></div>
+</section>
+
+<!-- S10 -->
+<section class="sec" id="s10">
+<h2>🧠 Agent 记忆、企业知识与本体驱动执行</h2>
+<div class="item"><h3>记忆机制：不完整的记忆模式可能导致写入时误删有效信息</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文研究由代码而非模型决定新陈述替换哪些旧内容的智能体记忆系统。作者使用可分别调整规则和模式的开源记忆层 Vayl 进行实验。使用三个真实抽取模型时，只按名称声明字段，对列表而言比不声明更差：丢失的有效条目分别从 6.1% 升至 16.7%、从 0.6% 升至 38.3%、从 31.7% 升至 82.2%；加入别名并标记列表字段后，丢失率降至 0%、0% 和 1.7%。在 200 条真实变化事实上，结果则好坏不一。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46553">arXiv：The Cost of Incomplete Schemas</a>。</p></div>
+
+<div class="item"><h3>可信交互：多租户智能体记忆中的「片段真实、事件失真」问题</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文指出，即使访问控制有效，且每个检索到的片段都能追溯到真实记录，智能体组合这些片段后回忆出的事件仍可能跨越保密边界拼凑出不存在的事实。在两个开放权重模型的 14,400 个回答中，保持边界的检索没有产生跨边界的无效回忆（0/2,400），跨边界检索则有 2,378/2,400（99.1%）产生无效回忆。这一比例以证据已进入上下文为前提。作者认为，可靠的事后核验需要存储系统提供片段是否属于同一边界的可信信号。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46914">arXiv：MnemBound</a>。</p></div>
+
+<div class="item"><h3>可信交互：MemResidue 衡量记忆更新后残留的风险</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文提出「记忆残留」概念：当前任务结果安全，但记忆中仍保留与风险来源相关的内容。测试在第一个任务后隐藏原始来源，并比较保留或移除记忆载体的分支。保留载体会使第二代残留在回答轨道和执行轨道分别增加 12.2 和 5.8 个百分点。作者说明，这些诊断把写入的状态与行为分开测量，并不能确定未来是否会造成危害。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.47006">arXiv：MemResidue</a>。</p></div>
+
+<div class="item"><h3>企业知识理解：知识存储格式影响智能体的准确率和 token 用量</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文在 DNA 甲基化领域比较同一智能体使用不同知识存储格式的表现。作者构建了包含 13 万多个实体、76.6 万多条边的多层异构知识图谱 MethylGraph。在事实相同的条件下，普通问题上 MethylGraph 与 SQL 的准确率接近（97.7% 对 98.3%），token 用量少 32%；在跨越多种关系类型的长路径问题上，MethylGraph 准确率为 100%，SQL 为 47.7%，token 用量少 83%。作者表示将公开基准和代码。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46034">arXiv：MethylGraph 存储格式研究</a>。</p></div>
+
+<div class="item"><h3>动态知识：时序查询重写用于长程记忆问答</h3><div class="meta">arXiv，2026-12-29</div>
+<p>论文把检索视为对问题的部分执行，提出无需训练的 Temporal Query Rebasing（TQR），根据记忆系统已经完成的检索结果，重新表述剩余需要回答的历史问题。论文称，使用 Qwen3-4B 时，TQR 在 Git Commits、Wiki Revisions 和 bAbI 上分别比最强基线高 6.28、6.70 和 21.19 个百分点。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.45998">arXiv：After the Lookup</a>。</p></div>
+
+<div class="item"><h3>知识到行动：Palantir Machinery 把流程状态与动作关联到本体对象</h3><div class="meta">Foundry News，2026-12-30</div>
+<p>Machinery 把流程状态保存为本体对象的字符串属性，并把导致状态转换的动作导入流程图。Palantir 文档称，借助 AIP 的大模型能力，Machinery 可作为编排多步骤 AIP 工作流中多个自动化的框架，并支持人工实时介入监督。日志对象通常比流程对象滞后一次构建和一次索引，约两到五分钟。</p>
+<p class="src">来源：<a href="https://foundrynews.org/posts/palantirs-machinery-turns-event-logs-into-process-maps-on-the-ontology">Foundry News：Machinery</a>。</p></div>
+</section>
+
+<!-- S11 -->
+<section class="sec" id="s11">
+<h2>💡 今日推荐阅读</h2>
+<div class="item"><h3>Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls</h3><div class="meta">arXiv，2026-12-29</div>
+<p>推荐理由：论文用 226 个中断场景检查了 15 个编程智能体框架，指出恢复时丢失调用记录或误报失败会诱导模型重复执行有副作用的操作。对设计长任务恢复和动作审计的团队，可以直接参考其「保留记录、如实报告」的原则。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46686">arXiv：Tell Only What You Know</a>。</p></div>
+
+<div class="item"><h3>The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems</h3><div class="meta">arXiv，2026-12-29</div>
+<p>推荐理由：论文用可控实验说明，记忆写入规则依赖字段定义，模式不完整时可能删除有效信息。适合在为企业智能体设计记忆字段、别名和列表更新规则时参考。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.46553">arXiv：The Cost of Incomplete Schemas</a>。</p></div>
+</section>
+
+<footer class="foot">
+<p>本早报由狙击日报自动生成</p>
+<p>生成时间：2026-12-31 08:46（UTC+8）</p>
+</footer>
+</div>
+</body>
+</html>
